@@ -1,0 +1,189 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<div class="banner-con-boton auto-altura" style="background-image: url('assets/vehiculos/banner.png');">
+  <h4 class="badge bg-warning" style="color: #ffffff; font-size: 3.5rem; font-weight: bold;">
+    <span [ngClass]="{ typing: typing }" class="text">{{ displayedText }}</span>
+  </h4>
+  <br>
+  <p class="descripcion-banner">
+      Este módulo te permite gestionar de forma integral el registro de choferes y vehículos, asegurando un control detallado y organizado de la información logística.
+      <br><br>
+      Facilita el seguimiento, la asignación y la actualización de datos esenciales, optimizando los procesos internos y mejorando la eficiencia operativa del sistema de transporte.  </p>
+      <br>
+  <button class="btn-abrir-formulario" (click)="mostrarDialog = true">
+    Registrar Chofer y Vehículo
+  </button>
+</div>
+
+<!-- DIALOG PERSONALIZADO -->
+<p-dialog header="Registro de Chofer y Vehículo"
+  [(visible)]="mostrarDialog"
+  class="mi-dialog-personalizado"
+  [modal]="true"
+  [style]="{ zIndex: '99999' }"
+  [style]="{width: '90vw', maxWidth: '1200px'}"
+  [contentStyle]="{overflow: 'visible', background: '#f4f6f8', borderRadius: '20px', padding: '2rem'}"
+  [dismissableMask]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [showHeader]="true"
+  [styleClass]="'custom-dialog'">
+
+  <div class="pantalla-dividida">
+
+    <!-- LADO IZQUIERDO -->
+    <div class="lado lado-izquierdo">
+      <ng-container *ngIf="mostrarChofer; else imagenChofer">
+        <!-- FORMULARIO CHOFER -->
+        <div class="contenedor-formulario">
+          <div class="form-title">
+            <h2><i class="fa-solid fa-user"></i>ㅤDatos del Chofer</h2>
+          </div>
+          <br>
+          <form [formGroup]="vehiculo_chofer_Form" class="form-grid">
+            <div class="form-group">
+              <label>Nombre <span class="text-danger">(*)</span></label>
+              <input style="font-weight: bold;" formControlName="nombre" placeholder="Ingrese el nombre del chofer" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Apellido Paterno <span class="text-danger">(*)</span></label>
+              <input style="font-weight: bold;" formControlName="paterno" placeholder="Ingrese el ap. paterno" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Apellido Materno <span class="text-danger">(*)</span></label>
+              <input style="font-weight: bold;" formControlName="materno" placeholder="Ingrese el ap. materno" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Nro. de Celular <span class="text-danger">(*)</span></label>
+              <input
+                style="font-weight: bold;"
+                formControlName="celular"
+                placeholder="Ingrese el nro. de celular"
+                type="tel"
+                maxlength="8"
+                (input)="soloNumeros($event)"
+              />
+            </div>
+          </form>
+        </div>
+      </ng-container>
+
+      <ng-template #imagenChofer>
+  <div class="contenedor-imagen-formulario">
+    <img [src]="imagenVehiculoSeleccionado" alt="vehiculo" class="imagen-lado-vehiculo" [@imagenAnimada] />
+
+    <div class="form-group-mini">
+      <div class="color-selector">
+        <div
+          *ngFor="let color of coloresDisponibles"
+          class="color-option"
+          [ngStyle]="{ 'background-color': color.hex }"
+          [class.seleccionado]="vehiculo_chofer_Form.get('colorVehiculo')?.value === color.nombre"
+          (click)="seleccionarColor(color.nombre)">
+        </div>
+      </div>
+    </div>
+
+    <div class="contenedor-formulario mini-formulario-mantenimiento" style="margin-top: 10px;">
+<h2 class="form-title" style="text-align: center; width: 100%;">Fechas de Mantenimiento</h2>
+      <form [formGroup]="vehiculo_chofer_Form" class="form-grid-mini">
+        <div class="form-group-mini">
+          <label>Próximo</label><br>
+          <input style="font-weight: bold; margin-left: 10px;" type="date" formControlName="fechaProximo" />
+        </div>
+        <div class="form-group-mini">
+          <label>Último</label>
+          <input style="font-weight: bold; margin-left: 10px;" type="date" formControlName="fechaUltimo" />
+        </div>
+      </form>
+    </div>
+
+  </div>
+</ng-template>
+
+
+
+
+    </div>
+
+    <!-- LADO DERECHO -->
+    <div class="lado lado-derecho">
+      <ng-container *ngIf="!mostrarChofer; else imagenVehiculo">
+        <!-- FORMULARIO VEHICULO -->
+        <div class="contenedor-formulario">
+          <div class="form-title">
+            <h2><i class="fa-solid fa-car"></i>ㅤDatos del Vehículo</h2>
+          </div>
+          <br>
+          <form [formGroup]="vehiculo_chofer_Form" class="form-grid">
+            <div class="form-group">
+              <label>Número de Placa <span class="text-danger">(*)</span></label>
+              <input style="font-weight: bold;" formControlName="placa" placeholder="Ingrese el número de Placa" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Número de Chasis <span class="text-danger">(*)</span></label>
+              <input style="font-weight: bold;" formControlName="chasis" placeholder="Ingrese el número de Chasis" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Marca del Vehículo <span class="text-danger">(*)</span></label>
+              <input style="font-weight: bold;" formControlName="marca" placeholder="Ingrese la Marca del Vehículo" type="text" />
+            </div>
+            <div class="form-grid-2col">
+              <div class="form-group">
+                <label>Modelo del Vehículo <span class="text-danger">(*)</span></label>
+                <input style="font-weight: bold;" formControlName="modelo" placeholder="Ingrese el Modelo" type="text" />
+              </div>
+
+              <div class="form-group">
+                <label>Tipo de Vehículo <span class="text-danger">(*)</span></label>
+                <select formControlName="tipo" style="font-weight: bold; padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: none; color: black;">
+                  <option style="font-weight: bold;" value="">Seleccione el tipo</option>
+                  <option style="font-weight: bold;" value="Auto">Auto</option>
+                  <option style="font-weight: bold;" value="Camioneta">Camioneta</option>
+                  <option style="font-weight: bold;" value="Camión">Camión</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+      </ng-container>
+      <ng-template #imagenVehiculo>
+        <div>
+          <img src="assets/vehiculos/chofer.png" alt="chofer" class="imagen-lado" [@imagenAnimada] />
+        </div>
+      </ng-template>
+    </div>
+
+  </div>
+
+<div class="boton-contenedor botones-navegacion" style="display: flex; align-items: center; justify-content: space-between;">
+
+  <!-- Botón limpiar a la derecha -->
+  <div style="flex: 1; text-align: right;">
+    <button class="btn-navegacion rojo" (click)="limpiarFormulario()">
+      <i class="fa-solid fa-rotate-right"></i>
+    </button>
+  </div>
+
+  <!-- Botones centrales -->
+  <div style="flex: 1; display: flex; justify-content: center; gap: 1rem;">
+    <button class="btn-navegacion verde" (click)="siguientePaso()">
+      <span *ngIf="mostrarChofer">&gt;</span>
+      <span *ngIf="!mostrarChofer">&lt;</span>
+      {{ mostrarChofer ? ' Siguiente' : 'Anterior ' }}
+    </button>
+
+    <button class="btn-navegacion azul" (click)="completarRegistro()">Completar Registro</button>
+  </div>
+
+  <!-- Espacio vacío para balancear flex -->
+  <div style="flex: 1;"></div>
+</div>
+
+
+</p-dialog>
+
+
+<app-footer></app-footer>

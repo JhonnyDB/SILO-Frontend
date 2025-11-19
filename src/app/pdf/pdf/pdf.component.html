@@ -1,0 +1,37 @@
+<div id="pdf-content">
+  <!-- Cabecera -->
+  <div class="header-container">
+    <img src="assets/logo_censo_ine.jfif" alt="Logo" class="logo" />
+    <div>
+      <h1 class="title">Lista de Materiales con Stock Bajo o Igual a 100</h1>
+      <p class="subtitle">Estos son los materiales con bajo stock. Por favor, considere realizar nuevas órdenes.</p>
+    </div>
+  </div>
+
+  <!-- Tabla de Materiales -->
+  <table class="material-table">
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nombre del Material</th>
+        <th>Stock</th>
+        <th>Color</th>
+        <th>Descripción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let material of materialesConAlertas">
+        <td>{{ material.codigo_de_material }}</td>
+        <td>{{ material.nombre_de_material }}</td>
+        <td>{{ material.stock }}</td>
+        <td>{{ material.color }}</td>
+        <td>{{ material.detalle_de_material }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pie de Página -->
+  <div class="footer">
+    <p>Generado el: {{ currentDate }}</p>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<div class="session-timer">
+  <!-- El icono siempre visible, pero el texto solo cuando se hace clic -->
+  <p *ngIf="showTimeLeft">Tiempo de sesión: {{ timeLeft }} segundos‎ ‎ ‎ </p>
+  <i class="fas fa-clock" [class.warning]="timeLeft <= 5" (click)="toggleTimeLeft()"></i>
+
+</div>

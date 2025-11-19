@@ -1,0 +1,343 @@
+.banner-con-boton {
+  background-size: cover;
+  background-position: center right;
+  height: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-left: 4rem;
+  gap: 1.5rem; /* Espacio entre título, descripción y botón */
+}
+
+.descripcion-banner {
+  border-left: 4px solid #447846;
+  border-radius: 5px;
+  padding-left: 1rem;
+  color: #000000;
+  font-weight: bold;
+  font-size: 15px;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+.btn-abrir-formulario {
+  background-color: #ad4539;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-abrir-formulario:hover {
+  background-color: #ad645c;
+}
+
+.header-text h4 {
+  font-size: 2.5rem; /* Manteniendo un buen tamaño para el título */
+  margin-bottom: 20px;
+}
+
+span.text.typing {
+  color: white;
+}
+
+
+.pantalla-dividida {
+  display: flex;
+  flex-direction: row;
+}
+
+.lado {
+  flex: 1;
+  padding: 3rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #c1c1c1;
+  overflow-y: auto;
+}
+
+.imagen-lado {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+
+.lado-derecho {
+  border-right: none;
+}
+
+.contenedor-formulario {
+  background: rgba(198, 204, 198, 0.452);
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 500px;
+  width: 100%;
+}
+
+.contenedor-formulario h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lado-derecho .contenedor-formulario h2 {
+  color: white;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 15px;
+  transition: border 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px #bfdbfe;
+}
+
+.boton-contenedor {
+  text-align: center;
+  padding: 2rem;
+  background: #f3f4f6;
+}
+
+.botones-navegacion {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: #f3f4f6;
+}
+
+.btn-navegacion {
+  font-weight: bold;
+  font-size: 15px;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+/* Botón verde */
+.btn-navegacion.verde {
+  background-color: #569573d3;
+  color: white;
+}
+
+.btn-navegacion.verde:hover {
+  transform: scale(1.05);
+}
+
+/* Botón azul */
+.btn-navegacion.azul {
+  background-color: #5178b6b4;
+  color: white;
+}
+
+.btn-navegacion.azul:hover {
+  transform: scale(1.05);
+}
+
+.form-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.form-title {
+  background: rgb(138, 144, 132);
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+  text-align: center; /* centrado horizontal */
+   justify-content: center; /* Solo si estás usando flexbox */
+  width: 100%;
+}
+
+.form-title h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+
+::ng-deep .p-dialog {
+  border-radius: 1rem !important;
+  background-color: #fefefe !important;
+}
+
+::ng-deep .mi-dialog-personalizado .p-dialog-header {
+  background-color: #567B60;
+  color: white;
+  font-weight: bold;
+  font-size: 30px;
+  padding: 1cm;
+}
+
+
+::ng-deep .mi-dialog-personalizado .p-dialog-header .p-dialog-title {
+  color: white;
+}
+
+::ng-deep .mi-dialog-personalizado .p-dialog-header .p-dialog-header-icon {
+  color: white !important;
+}
+
+::ng-deep .mi-dialog-personalizado .p-dialog-content {
+  background-color: #f9fafb !important;
+}
+
+::ng-deep .p-dialog-mask {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  transition: opacity 0.3s ease;
+}
+
+.contenedor-imagen-formulario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.imagen-lado-vehiculo {
+  width: 480px;        /* O el tamaño que prefieras */
+  height: 180px;
+  object-fit: contain; /* O usa 'cover' si quieres que rellene completamente */
+  border-radius: 1rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.contenedor-formulario h2 {
+  font-size: 1.5rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Para poner ambos inputs en una misma fila */
+.form-grid-mini {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.form-group-mini {
+  display: flex;
+  flex: 1;  /* para que ocupen el mismo espacio */
+}
+
+.form-group-mini label {
+  margin-bottom: 0.1rem;
+  color: #141414;
+  font-weight: 600;
+}
+
+.form-group-mini input {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.3rem;
+  border: 1px solid #ccc;
+}
+
+.color-selector {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.color-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #949494;
+  transition: border 0.3s;
+}
+
+.color-option:hover {
+  border: 2px solid #aaa;
+}
+
+.color-option.seleccionado {
+  border: 3px solid #3c3c3c;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+/* styles.css o styles.scss */
+.swal2-container {
+  z-index: 99000 !important; /* mayor que baseZIndex=10000 del p-dialog */
+}
+* .body .html {
+  z-index: 999999;
+}
+
+.btn-navegacion.rojo {
+  background-color: #e74c3c;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-navegacion.rojo:hover {
+  background-color: #c0392b;
+}
+
+
+/* Estilos para el p-dialog personalizado */
+::ng-deep .mi-dialog-personalizado .p-dialog-header-close {
+  background-color: #e53935 !important; /* rojo */
+  color: white !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  border: none !important;
+  transition: background-color 0.3s ease !important;
+  font-weight: bold;
+}
+
+::ng-deep .mi-dialog-personalizado .p-dialog-header-close:hover {
+  background-color: #b71c1c !important; /* rojo más oscuro */
+  color: white !important;
+}

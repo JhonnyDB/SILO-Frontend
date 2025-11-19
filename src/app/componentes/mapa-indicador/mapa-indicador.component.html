@@ -1,0 +1,455 @@
+<div style="  width: auto;  margin: 0;  padding: 0;  box-sizing: border-box;  border-radius: 8px;  /* Eliminamos el border sólido y usamos solo sombra difusa */  box-shadow: 0 0 20px rgba(0, 0, 0, 0.219); /* sombra más oscura y difuminada */">
+  <div class="map-card" style="  background: #fff;  border-radius: 12px;  box-shadow: 0 4px 12px rgba(0,0,0,0.15);  padding: 25px;  display: flex;  flex-direction: column;  gap: 30px;  width: 100%;">
+    <div style="display:flex; flex-wrap:wrap; gap:20px; width:100%;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding:15px; background:#d2d2d25f; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+      <h1 style="flex:1 1 300px; margin:0; font-family:'Arial', sans-serif; font-size:24px; font-weight:bold; word-break:break-word;">
+        <span style="background-color:#507D4F; color:white; padding:8px 20px; border-radius:6px; display:inline-block;">
+          CONTROL Y SEGUIMIENTO DE USUARIOS
+        </span>
+      </h1>
+      <div style="display:flex; flex-wrap:wrap; gap:15px; flex:1 1 auto; justify-content:flex-end; min-width:300px;">
+        <div style="display:flex; align-items:center; gap:10px; flex:1 1 180px; min-width:180px;">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#507D4F; color:white; border-radius:5px; font-size:16px;">
+            <i class="fa fa-building"></i>
+          </span>
+          <select id="deptoSelect" [(ngModel)]="deptoSeleccionado" (change)="onDeptoChange()"
+            style="flex:1; padding:8px 12px; border-radius:6px; border:1px solid #ccc; font-size:15px; font-weight:bold; background:white;">
+            <option style="font-weight: bold;" value="">== Seleccionar Depto ==</option>
+            <option style="font-weight: bold;" *ngFor="let d of listaDepartamentos" [value]="d">{{ d }}</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex:1 1 180px; min-width:180px;">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#507D4F; color:white; border-radius:5px; font-size:16px;">
+            <i class="fa fa-layer-group"></i>
+          </span>
+          <select id="agSelect" [(ngModel)]="agSeleccionado" (change)="onAgChange()"
+            style="flex:1; padding:8px 12px; border-radius:6px; border:1px solid #ccc; font-size:15px; font-weight:bold; background:white;">
+            <option style="font-weight: bold;" value="">== Seleccionar AG ==</option>
+            <option style="font-weight: bold;" *ngFor="let ag of listaAG" [value]="ag">{{ ag }}</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex:1 1 180px; min-width:180px;">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#507D4F; color:white; border-radius:5px; font-size:16px;">
+            <i class="fa fa-map-marker-alt"></i>
+          </span>
+          <select id="aeSelect" [(ngModel)]="aeSeleccionado" (change)="cargarMapa()"
+            style="flex:1; padding:8px 12px; border-radius:6px; border:1px solid #ccc; font-size:15px; font-weight:bold; background:white;">
+            <option style="font-weight: bold;" value="">== Seleccionar AE ==</option>
+            <option style="font-weight: bold;" *ngFor="let ae of listaAE" [value]="ae.ae_unico">{{ ae.ae_unico }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:25px; width:100%;">
+    <div style="flex:1 1 400px; display:flex; flex-direction:column; gap:20px;">
+      <div style="background:#f9f9f9; border-radius:12px; padding:25px; box-shadow:0 4px 12px rgba(0,0,0,0.1); max-width:900px; margin:0 auto; font-family:'Arial', sans-serif;">
+        <h1 style="text-align:center; margin-bottom:25px;">
+          <span style="display:inline-block; background:#507D4F; color:white; padding:5px 15px; border-radius:8px; font-weight:bold; font-size:17px;">
+            Seguimiento por Departamento
+          </span>
+        </h1>
+        <div style="display:flex; gap:15px; flex-wrap:wrap; margin-bottom:20px; justify-content:center;">
+          <div style="flex:1 1 200px; padding:12px; border:1px solid #000; border-radius:8px; background:#f8d7da; text-align:center;">
+            <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">Departamento</div>
+            <div style="font-weight:bold; font-size:15px;">
+              {{ deptoSeleccionado || 'Debe seleccionar un Departamento para Seleccionar una AG' }}
+            </div>
+          </div>
+          <div style="flex:1 1 200px; padding:12px; border:1px solid #000; border-radius:8px; background:#d9ead3; text-align:center;">
+            <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">AG</div>
+            <div style="font-weight:bold; font-size:15px;">
+              {{ agSeleccionado || 'Seleccione una AG para ver El Detalle' }}
+            </div>
+          </div>
+        </div>
+        <div *ngIf="datos.ag; else mensajeAG">
+          <div style="margin-bottom:20px; padding:15px; border:1px solid #000; border-radius:8px; background:white;">
+            <p style="font-weight:bold; font-size:15px; color:#000;">
+              AG: <span style="background-color:#d9ead3; padding:2px 6px; border-radius:4px;">{{ datos.ag.properties.ag_unico }}</span>
+            </p>
+            <p style="font-weight:bold; font-size:15px; color:#000;">
+              AEs en este AG: {{ datos.ag.properties.ae_unicos.join(', ') }}
+            </p>
+          </div>
+          <div style="margin-bottom:20px; padding:15px; border:1px solid #000; border-radius:8px; background:white;">
+            <h3 style="margin-bottom:12px; font-weight:bold; font-size:15px; color:#000; text-align:center;">
+              Resumen por Roles AG
+            </h3>
+            <div style="display:flex; flex-wrap:wrap; gap:15px; justify-content:center;">
+              <div
+                style="flex:1 1 120px; padding:12px; border:1px solid #000; border-radius:8px; text-align:center;"
+                [ngStyle]="{
+                  'background-color': datos.ag.properties.resumen_roles.empadronadores.cantidad > 0 ? '#d9ead3' : '#f8d7da'
+                }"
+              >
+                <div style="font-weight:bold; font-size:18px; color:#000;">
+                  {{ datos.ag.properties.resumen_roles.empadronadores.cantidad }}
+                </div>
+                <div style="font-weight:bold; font-size:15px; color:#000;">Empadronador</div>
+              </div>
+              <div
+                style="flex:1 1 120px; padding:12px; border:1px solid #000; border-radius:8px; text-align:center;"
+                [ngStyle]="{
+                  'background-color': datos.ag.properties.resumen_roles.jefes_ag.cantidad > 0 ? '#d9ead3' : '#f8d7da'
+                }"
+              >
+                <div style="font-weight:bold; font-size:18px; color:#000;">
+                  {{ datos.ag.properties.resumen_roles.jefes_ag.cantidad }}
+                </div>
+                <div style="font-weight:bold; font-size:15px; color:#000;">Jefe Agropecuario</div>
+              </div>
+            </div>
+          </div>
+        <div style="padding:15px; border:1px solid #000; border-radius:8px; background:white; overflow-x:auto; width:100%; max-width:900px; margin:auto;">
+            <h3 style="margin-bottom:12px; font-weight:bold; font-size:15px; color:#000; text-align:center;">
+              Detalle de Usuarios AG
+            </h3>
+            <table style="border-collapse:collapse; width:100%; font-size:15px; border:1px solid #000;">
+              <thead style="background:#d9ead3; color:#000; font-weight:bold; font-size:15px;">
+                <tr>
+                  <th style="border:1px solid #000; padding:8px;">Nombres</th>
+                  <th style="border:1px solid #000; padding:8px;">Paterno</th>
+                  <th style="border:1px solid #000; padding:8px;">Materno</th>
+                  <th style="border:1px solid #000; padding:8px;">Celular</th>
+                  <th style="border:1px solid #000; padding:8px;">CI</th>
+                  <th style="border:1px solid #000; padding:8px;">Cargo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let u of datos.ag.properties.usuarios_detalle"
+                  (click)="cargarMapa(u.aut_us_ci)"
+                  style="cursor:pointer; font-weight:bold; font-size:15px; color:#000;"
+                  onmouseover="this.style.backgroundColor='#f9f9f9';"
+                  onmouseout="this.style.backgroundColor='transparent';"
+                >
+                  <td style="border:1px solid #000; padding:6px;">{{ u.aut_us_nombres }}</td>
+                  <td style="border:1px solid #000; padding:6px;">{{ u.aut_us_paterno }}</td>
+                  <td style="border:1px solid #000; padding:6px;">{{ u.aut_us_materno }}</td>
+                  <td style="border:1px solid #000; padding:6px;">{{ u.aut_us_celular }}</td>
+                  <td style="border:1px solid #000; padding:6px;">{{ u.aut_us_ci }}</td>
+                  <td style="border:1px solid #000; padding:6px;">{{ u.car_sigla }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+        <ng-template #mensajeAG>
+        </ng-template>
+        <div *ngIf="datos.ae; else mensajeAE">
+          <div style="margin-bottom:20px; padding:15px; border:1px solid #000; border-radius:8px; background:white;">
+            <p style="font-weight:bold; font-size:15px; color:#000;">
+              MPIO: {{ datos.ae.properties.mpio }} | AG:
+              <span style="background-color:#d9ead3; padding:2px 6px; border-radius:4px;">
+                {{ datos.ae.properties.ag_unico }}
+              </span>
+            </p>
+            <p style="font-weight:bold; font-size:15px; color:#000;">
+              AE: <span style="background-color:#d9ead3; padding:2px 6px; border-radius:4px;">{{ datos.ae.properties.ae_unico }}</span>
+            </p>
+          </div>
+          <div style="margin-bottom:20px; padding:15px; border:1px solid #000; border-radius:8px; background:white;">
+            <h3 style="margin-bottom:12px; font-weight:bold; font-size:15px; color:#000; text-align:center;">
+              Resumen por Roles AE
+            </h3>
+            <div style="display:flex; flex-wrap:wrap; gap:15px; justify-content:center;">
+              <div
+                style="flex:1 1 120px; padding:12px; border:1px solid #000; border-radius:8px; text-align:center;"
+                [ngStyle]="{
+                  'background-color': datos.ae.properties.resumen_roles.empadronadores.cantidad > 0 ? '#d9ead3' : '#f8d7da'
+                }"
+              >
+                <div style="font-weight:bold; font-size:18px; color:#000;">
+                  {{ datos.ae.properties.resumen_roles.empadronadores.cantidad }}
+                </div>
+                <div style="font-weight:bold; font-size:15px; color:#000;">
+                  Empadronador
+                </div>
+              </div>
+              <div
+                style="flex:1 1 120px; padding:12px; border:1px solid #000; border-radius:8px; text-align:center;"
+                [ngStyle]="{
+                  'background-color': datos.ae.properties.resumen_roles.jefes_ag.cantidad > 0 ? '#d9ead3' : '#f8d7da'
+                }"
+              >
+                <div style="font-weight:bold; font-size:18px; color:#000;">
+                  {{ datos.ae.properties.resumen_roles.jefes_ag.cantidad }}
+                </div>
+                <div style="font-weight:bold; font-size:15px; color:#000;">
+                  Jefe Agropecuario
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:15px; border:1px solid #000; border-radius:8px; background:white; overflow-x:auto;">
+            <h3 style="margin-bottom:12px; font-weight:bold; font-size:15px; color:#000; text-align:center;">
+              Detalle de Usuarios
+            </h3>
+            <table style="border-collapse:collapse; width:100%; font-size:15px; border:1px solid #000;">
+              <thead style="background:#d9ead3; color:#000; font-weight:bold; font-size:15px;">
+                <tr>
+                  <th style="border:1px solid #000; padding:8px;">Nombres</th>
+                  <th style="border:1px solid #000; padding:8px;">Paterno</th>
+                  <th style="border:1px solid #000; padding:8px;">Materno</th>
+                  <th style="border:1px solid #000; padding:8px;">Celular</th>
+                  <th style="border:1px solid #000; padding:8px;">CI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let u of datos.ae.properties.usuarios_detalle"
+                  (click)="cargarMapa(u.aut_us_ci)"
+                  style="cursor:pointer; font-weight:bold; font-size:15px; color:#000;"
+                  onmouseover="this.style.backgroundColor='#f9f9f9';"
+                  onmouseout="this.style.backgroundColor='transparent';"
+                >
+                  <td style="border:1px solid #000; padding:6px;">{{ u.aut_us_nombres }}</td>
+                  <td style="border:1px solid #000; padding:6px;">{{ u.aut_us_paterno }}</td>
+                  <td style="border:1px solid #000; padding:6px;">{{ u.aut_us_materno }}</td>
+                  <td style="border:1px solid #000; padding:6px;">{{ u.aut_us_celular }}</td>
+                  <td style="border:1px solid #000; padding:6px;">{{ u.aut_us_ci }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <ng-template #mensajeAE>
+        </ng-template>
+      </div>
+    </div>
+    <div style="flex:2 1 500px; display:flex; flex-direction:column; gap:20px;">
+      <div style="background:white; border:1px solid #ffffff00; border-radius:10px; padding:10px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        <div id="mapContainer" style="height:500px; width:100%; border-radius:8px;"></div>
+      </div>
+      <div style="background:white; border:1px solid #000; border-radius:10px; padding:15px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+        <h3 style="margin:10px 0; font-weight:bold; color:#000; text-align:center; font-size:15px;">
+          Historial de Movimientos
+        </h3>
+        <div *ngIf="getTotalMovimientos() > 0; else noMovs" style="overflow-x:auto;">
+          <table style="border-collapse:collapse; width:100%; font-size:15px; border:1px solid #000;">
+            <thead style="background:#f0f0f0; color:#000; font-weight:bold; font-size:15px;">
+              <tr>
+                <th style="border:1px solid #000; padding:8px;">Código</th>
+                <th style="border:1px solid #000; padding:8px;">Tipo</th>
+                <th style="border:1px solid #000; padding:8px;">Acción</th>
+                <th style="border:1px solid #000; padding:8px;">Fecha</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let arr of getMovimientosPorTipo()">
+                <tr *ngIf="arr.value.length > 0">
+                  <td colspan="4" style="background:#d9ead3; color:#000; font-weight:bold; text-align:center; padding:8px; font-size:15px;">
+                    {{ getNombreTipo(arr.key) }}
+                  </td>
+                </tr>
+                <tr *ngFor="let m of arr.value">
+                  <td style="border:1px solid #000; padding:6px; font-weight:bold; font-size:15px;">
+                    {{ m.codigo_unico_ag || m.codigo_unico_ae || m.codigo_unico_co || m.codigo_unico_jag || m.codigo_unico_extra }}
+                  </td>
+                  <td style="border:1px solid #000; padding:6px; font-weight:bold; font-size:15px;">
+                    {{ m.tipo_de_accion }}
+                  </td>
+                  <td style="border:1px solid #000; padding:6px; font-weight:bold; font-size:15px;">
+                    {{ m.estado_caratula }}
+                  </td>
+                  <td style="border:1px solid #000; padding:6px; font-weight:bold; font-size:15px;">
+                    {{ (m.fecha_hora_recepcion || m.fecha_hora_envio) | date:'short' }}
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+        <ng-template #noMovs>
+          <div style="display:flex; align-items:center; justify-content:center; background:#fff3cd; color:#856404; padding:10px; border-radius:5px; font-weight:bold; font-size:15px;">
+            <span style="margin-right:8px; font-size:18px;">&#9888;</span>
+            {{ usuarioActual?.nombres || 'El usuario' }} no tiene movimientos registrados / Seleccione un usuario.
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+    <div style="background:#f9f9f9; border-radius:10px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.1); max-width:800px; margin:0 auto; font-family:Arial, sans-serif;">
+      <h1 style="text-align:center; font-family:'Arial', sans-serif; margin-bottom:25px;">
+        <span style="display:inline-block; background-color:#507D4F; color:white; padding:8px 20px; border-radius:6px; font-weight:bold; font-size:24px;">
+          {{ deptoSeleccionado ? ('REPORTE DE ' + deptoSeleccionado.toUpperCase()) + ' - VENDIMIA' : 'REPORTE GENERAL DE USUARIOS - VENDIMIA' }}
+        </span>
+      </h1>
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:15px; margin-bottom:25px;">
+          <div style="flex:1 1 150px; border:1px solid #507D4F; border-radius:8px; padding:15px; text-align:center; background:#FAFAFA;">
+            <div style="font-weight:bold; color:#507D4F; margin-bottom:8px;">Total Usuarios</div>
+            <div style="font-size:18px; font-weight:bold; color:#000000;">
+              {{ resumenActual?.total }}
+            </div>
+          </div>
+          <div style="flex:1 1 150px; border:1px solid #507D4F; border-radius:8px; padding:15px; text-align:center; background:#F5F8F5;">
+            <div style="font-weight:bold; color:#a19f4d; margin-bottom:8px;">Empadronadores</div>
+            <div style="font-size:18px; font-weight:bold; color:#000000;">
+              {{ resumenActual?.empadronadores.cantidad }} ({{ resumenActual?.empadronadores.porcentaje }}%)
+            </div>
+          </div>
+          <div style="flex:1 1 150px; border:1px solid #507D4F; border-radius:8px; padding:15px; text-align:center; background:#F5F8F5;">
+            <div style="font-weight:bold; color:#4f687d; margin-bottom:8px;">Jefes AG</div>
+            <div style="font-size:18px; font-weight:bold; color:#000000;">
+              {{ resumenActual?.jefes_ag.cantidad }} ({{ resumenActual?.jefes_ag.porcentaje }}%)
+            </div>
+          </div>
+          <div style="flex:1 1 150px; border:1px solid #507D4F; border-radius:8px; padding:15px; text-align:center; background:#FAFAFA;">
+            <div style="font-weight:bold; color:#963535; margin-bottom:8px;">Sin Rol</div>
+            <div style="font-size:18px; font-weight:bold; color:#000000;">
+              {{ resumenActual?.sin_rol.cantidad }} ({{ resumenActual?.sin_rol.porcentaje }}%)
+            </div>
+          </div>
+        </div>
+        <h2 style="text-align:left; font-family:'Arial', sans-serif; margin-bottom:15px;">
+          <span style="display:inline-block; background-color:#507D4F; color:white; padding:3px 10px; border-radius:5px; font-weight:bold; font-size:15px;">
+            Desglose por Cargos
+          </span>
+        </h2>
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:15px; margin-bottom:25px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <span style="font-weight:bold; color:#000000;">Empadronadores:</span>
+            <span *ngFor="let sigla of ['EMPD','EMPM','EMPB']"
+                  style="padding:6px 12px; border-radius:5px; border:1px solid #507D4F; font-weight:bold; color:#507D4F; background:#F5F8F5;">
+              {{ sigla }}: {{ resumenActual?.desglose[sigla] || 0 }}%
+            </span>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <span style="font-weight:bold; color:#000000;">Jefes Agropecuarios:</span>
+            <span *ngFor="let sigla of ['JFAA','JFAB']"
+                  style="padding:6px 12px; border-radius:5px; border:1px solid #507D4F; font-weight:bold; color:#507D4F; background:#F5F8F5;">
+              {{ sigla }}: {{ resumenActual?.desglose[sigla] || 0 }}%
+            </span>
+          </div>
+        </div>
+        <ngx-charts-bar-vertical
+          [view]="[700, 350]"
+          [results]="generalChartSiglas"
+          [xAxis]="true"
+          [yAxis]="true"
+          [xAxisLabel]="'Sigla'"
+          [yAxisLabel]="'Porcentaje'"
+          [yScaleMax]="100"
+          [animations]="true"
+          style="width:100%; height:350px; margin:0 auto;">
+        </ngx-charts-bar-vertical>
+      </div>
+
+    <div style="display:flex; gap:20px; margin:20px;">
+      <div *ngIf="filteredUsuarios?.resumen?.roles?.length"
+          style="flex:1; padding:15px; border:1px solid #ddd; border-radius:8px; background:#507D4F21; font-family:Arial, sans-serif; font-size:15px; font-weight:bold;">
+        <h2 style="text-align:left; margin-bottom:15px; color:#363636; font-weight: bold;">GESTIÓN DE USUARIOS - SILO</h2>
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li *ngFor="let r of filteredUsuarios.resumen.roles"
+              style="position:relative; padding:8px 12px; margin-bottom:8px; background:#fff; border:1px solid #ccc; border-radius:6px; display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:center; z-index:2; position:relative;">
+              <span>{{ r.nombre }}</span>
+              <span>{{ r.cantidad }} ({{ r.porcentaje }}%)</span>
+            </div>
+            <div
+              style="position:absolute; top:0; left:0; height:100%; border-radius:6px; background:#84ffca; opacity:0.3; z-index:1;"
+              [style.width.%]="r.porcentaje || 0">
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:15px; padding:15px; border:1px solid #ddd; border-radius:8px; background:#fff; font-family:Arial, sans-serif; font-size:15px; font-weight:bold; max-width:400px;">
+        <div style="font-size:15px; font-weight:bold; padding:6px 10px; background:#507D4F; border-radius:6px; color:#ffffff; text-align:center;">
+          FILTROS DE USUARIO
+        </div>
+        <hr style="border:1px solid #ddd; margin:0;">
+        <button (click)="onSincronizarUsuarios()"
+                style="margin-top:10px; padding:10px; border:none; border-radius:6px; background:#ae5151; color:#fff; font-weight:bold; cursor:pointer;">
+          Sincronizar Usuarios - Vendimia
+        </button>
+        <hr style="border:1px solid #ddd; margin:0;">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label style="background:#fef3c7; padding:6px 10px; border-radius:6px; font-size:15px; font-weight:bold; color:#333; display:inline-block;">
+            Filtrar por Departamento
+          </label>
+          <small style="color:#666; font-size:15px; font-weight:bold;">Selecciona un departamento para filtrar la lista de usuarios</small>
+          <select [(ngModel)]="filtroDepartamento" (change)="filtrarUsuarios()"
+                  style="padding:8px; border-radius:6px; border:1px solid #ccc; font-size:15px; font-weight:bold;">
+            <option style="font-weight:bold;" value="">Todos los departamentos</option>
+            <option style="font-weight:bold;" *ngFor="let depto of listaDepartamentos" [value]="depto">{{ depto }}</option>
+          </select>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label style="background:#fef3c7; padding:6px 10px; border-radius:6px; font-size:15px; font-weight:bold; color:#333; display:inline-block;">
+            Buscar Usuario
+          </label>
+          <small style="color:#666; font-size:15px; font-weight:bold;">Busca por nombre completo, CI, celular o rol</small>
+          <input type="text" placeholder="Nombre completo, CI, Celular, Rol ..." [(ngModel)]="filtroTexto"
+            (input)="filtrarUsuarios()"
+            style="padding:8px; border-radius:6px; border:1px solid #ccc; font-size:15px; font-weight:bold;">
+        </div>
+
+      </div>
+    </div>
+
+    <ng-container *ngFor="let r of rolesLista; let rolIndex = index">
+      <ng-container *ngIf="getUsuariosPagina(r, rolIndex).length > 0">
+        <div style="margin-bottom:20px;">
+          <p style="background:#d8ffdb90;color:#000000;padding:8px 12px;border-radius:6px;border:1px solid #ddd;font-size:15px;font-weight:bold;margin-bottom:10px;">
+            {{ r }}
+          </p>
+          <table style="width:100%;border-collapse:collapse;font-size:15px;font-weight:bold;margin-bottom:10px;">
+            <thead>
+              <tr style="background:#507D4F; color:#ffffff; text-align:center;">
+                <th style="padding:8px; border:1px solid #ccc;">#</th>
+                <th style="padding:8px; border:1px solid #ccc;">NOMBRE COMPLETO</th>
+                <th style="padding:8px; border:1px solid #ccc;">CELULAR</th>
+                <th style="padding:8px; border:1px solid #ccc;">CI</th>
+                <th style="padding:8px; border:1px solid #ccc;">DEPARTAMENTO</th>
+                <th style="padding:8px; border:1px solid #ccc;">CARGO</th>
+                <th style="padding:8px; border:1px solid #ccc;">ROL</th>
+                <th style="padding:8px; border:1px solid #ccc;">EDITAR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let u of getUsuariosPagina(r, rolIndex); let i=index" style="border:1px solid #ccc;">
+                <td style="padding:8px;border:1px solid #ccc; text-align: center;">{{ (pagina[rolIndex] || 0)*5 + i + 1 }}</td>
+                <td [ngStyle]="{'background-color': !(u.nombres && u.ap_paterno && u.ap_materno) ? '#f8d7da' : 'transparent'}"
+                    style="padding:8px;border:1px solid #ccc;">
+                  {{ (u.nombres || 'N/A') + ' ' + (u.ap_paterno || 'N/A') + ' ' + (u.ap_materno || 'N/A') }}
+                </td>
+                <td [ngStyle]="{'background-color': !u.celular ? '#f8d7da' : 'transparent'}"
+                    style="padding:8px;border:1px solid #ccc;">{{ u.celular || 'N/A' }}</td>
+                <td [ngStyle]="{'background-color': !u.ci ? '#f8d7da' : 'transparent'}"
+                    style="padding:8px;border:1px solid #ccc;">{{ u.ci || 'N/A' }}</td>
+                <td [ngStyle]="{'background-color': !u.departamento ? '#f8d7da' : 'transparent'}"
+                    style="padding:8px;border:1px solid #ccc;">{{ u.departamento || 'N/A' }}</td>
+                <td [ngStyle]="{'background-color': !u.car_sigla ? '#f8d7da' : 'transparent'}"
+                    style="padding:8px;border:1px solid #ccc;">{{ u.car_sigla || 'N/A' }}</td>
+                <td [ngStyle]="{'background-color': !u.nombre_rol ? '#f8d7da' : '#fef3c7'}"
+                    style="padding:8px;border:1px solid #ccc;border-radius:4px;text-align:center;">
+                  {{ u.nombre_rol || 'N/A' }}
+                </td>
+                <td style="padding:8px; text-align:center;">
+                  <button (click)="editarUsuario(u)"
+                          style="padding:6px 12px; border-radius:6px; border:none; background:#507D4F; color:#fff; font-weight:bold;">
+                    Editar
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="display:flex; gap:10px; justify-content:center; margin-bottom:20px;">
+            <button (click)="anterior(rolIndex)" [disabled]="pagina[rolIndex] === 0"
+              style="padding:6px 12px;border-radius:6px;border:1px solid #ccc;background:#fef3c7;font-weight:bold;font-size:15px;">
+              Anterior
+            </button>
+            <button (click)="siguiente(rolIndex)" [disabled]="(pagina[rolIndex]+1)*5 >= (filteredUsuarios.agrupados[r] || []).length"
+              style="padding:6px 12px;border-radius:6px;border:1px solid #ccc;background:#fef3c7;font-weight:bold;font-size:15px;">
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+
+</div>

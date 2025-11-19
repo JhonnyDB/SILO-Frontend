@@ -1,0 +1,467 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<div style="margin: 0 1cm; font-size: 15px; font-weight: bold; font-family: 'Arial', sans-serif;">
+
+
+  <div class="d-flex justify-content-between align-items-center mb-4 p-3"
+      style="background-color: #eaeaea; margin-top: 1rem; border-radius: 10px;">
+    <div style="
+      background-color: #f8f9fa;
+      border-left: 5px solid #e53935;
+      padding: 12px 16px;
+      font-size: 15px;
+      color: #333;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    ">
+      En este apartado puedes
+      <span style="color: #e53935; font-weight: bold;">descargar las carátulas</span>
+      en formato PDF y visualizar las
+      <span style="font-weight: bold;">cajas y bolsas en distribución.</span>
+    </div>
+
+    <div class="d-flex align-items-center" style="gap: 12px;">
+      <div class="input-group" style="width: 400px;">
+        <span class="input-group-text" style="background-color: #7d4f4f; border: none; color: white; width: 3rem; justify-content: center;">
+          <i class="fa fa-search" aria-hidden="true"></i>
+        </span>
+        <input
+          type="text"
+          [(ngModel)]="filtroCodigo"
+          placeholder="Buscar por código"
+          class="form-control fw-bold"
+          style="font-size: 15px;"
+          aria-label="Buscar por código"
+        />
+      </div>
+    </div>
+  </div>
+
+<div style="display: flex; align-items: flex-start; gap: 1cm; margin-bottom: 10px; padding: 20px; background-color: #ffffff; border-radius: 8px;">
+
+  <div style="display: flex; flex-direction: column; margin-bottom: 10px;">
+    <span style="color: #000000; font-weight: bold; margin-bottom: 9px;">Seleccionar Departamento</span>
+      <select [(ngModel)]="departamentoSeleccionado" (change)="actualizarResumen()"
+        style="padding: 8px 12px; font-size: 15px; border-radius: 6px; border: 1px solid #555; font-weight: bold; min-width: 380px; background-color: #ffffff; color: #000000;">
+        <option [ngValue]="0" style="font-weight: bold;"> Todos los departamentos</option>
+        <option *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento" style="font-weight: bold;">
+          {{ dep.nombre_departamento }}
+        </option>
+      </select>
+  </div>
+
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="color: #000000; font-weight: bold; margin-bottom: 5px;">CARATULAS</span>
+    <button
+      (click)="abrirCaratulas()"
+      style="
+        background-color: #b71c1c;
+        color: rgb(255, 255, 255);
+        padding: 12px 24px;
+        font-size: 15px;
+        border: none;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      "
+      onmouseover="this.style.transform='scale(1.05)'"
+      onmouseout="this.style.transform='scale(1)'"
+    >
+      <i class="fa fa-file-pdf" style="font-size: 18px;"></i>
+      Descargar
+    </button>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="color: #000000; font-weight: bold; margin-bottom: 5px;">ACTA</span>
+    <button
+      (click)="abrirActa()"
+      style="
+        background-color: #b71c1c;
+        color: rgb(255, 255, 255);
+        padding: 12px 24px;
+        font-size: 15px;
+        border: none;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      "
+      onmouseover="this.style.transform='scale(1.05)'"
+      onmouseout="this.style.transform='scale(1)'"
+    >
+      <i class="fa fa-file-pdf" style="font-size: 18px;"></i>
+      Descargar
+    </button>
+  </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="color: #000000; font-weight: bold; margin-bottom: 5px;">LISTADO</span>
+    <button
+      (click)="abrirListado()"
+      style="
+        background-color: #b71c1c;
+        color: rgb(255, 255, 255);
+        padding: 12px 24px;
+        font-size: 15px;
+        border: none;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      "
+      onmouseover="this.style.transform='scale(1.05)'"
+      onmouseout="this.style.transform='scale(1)'"
+    >
+      <i class="fa fa-file-pdf" style="font-size: 18px;"></i>
+      Descargar
+    </button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <span style="color: #000000; font-weight: bold; margin-bottom: 5px;">EXCEL</span>
+    <button
+      (click)="abrirListadoExcel()"
+      style="
+        background-color: #507D4F;
+        color: rgb(255, 255, 255);
+        padding: 12px 24px;
+        font-size: 15px;
+        border: none;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      "
+      onmouseover="this.style.transform='scale(1.05)'"
+      onmouseout="this.style.transform='scale(1)'"
+    >
+      <i class="fa fa-file-excel" style="font-size: 18px;"></i>
+      Descargar
+    </button>
+  </div>
+
+  <table style="border-collapse: collapse; table-layout: fixed; width: 100%; text-align: center; border-radius: 5px; overflow: hidden;">
+    <thead>
+      <tr style="background-color: #507D4F; font-weight: bold; color: #fff;">
+        <th style="padding: 10px 15px; border: 3px solid #3d3d3d; border-top-left-radius: 5px;">Cajas</th>
+        <th style="padding: 10px 15px; border: 3px solid #3d3d3d;">Bolsas</th>
+        <th style="padding: 10px 15px; border: 3px solid #3d3d3d;">Cajas Extra</th>
+        <th style="padding: 10px 15px; border: 3px solid #3d3d3d;">Cajas CO</th>
+        <th style="padding: 10px 15px; border: 3px solid #3d3d3d; border-top-right-radius: 5px;">Cajas JAG</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngIf="resumenFiltrado.length > 0; else sinDatos">
+        <tr *ngFor="let res of resumenFiltrado" style="font-weight: bold;">
+          <td style="background-color: #fff; color: #000; padding: 8px 15px; border: 3px solid #3d3d3d; border-bottom-left-radius: 5px;">{{ res.cajas }}</td>
+          <td style="background-color: #fff; color: #000; padding: 8px 15px; border: 3px solid #3d3d3d;">{{ res.bolsas }}</td>
+          <td style="background-color: #fff; color: #000; padding: 8px 15px; border: 3px solid #3d3d3d;">{{ res.cajasExtra }}</td>
+          <td style="background-color: #fff; color: #000; padding: 8px 15px; border: 3px solid #3d3d3d;">{{ res.cajasCO }}</td>
+          <td style="background-color: #fff; color: #000; padding: 8px 15px; border: 3px solid #3d3d3d; border-bottom-right-radius: 5px;">{{ res.cajasJAG }}</td>
+        </tr>
+      </ng-container>
+      <ng-template #sinDatos>
+        <tr>
+          <td colspan="5" style="background-color: #fff; color: #941518; font-weight: bold; padding: 15px; border: 3px solid #3d3d3d;">
+            No se encontraron registros para este departamento
+          </td>
+        </tr>
+      </ng-template>
+    </tbody>
+  </table>
+</div>
+
+<div class="row my-4" style="font-weight: bold; font-size: 15px;">
+  <div class="col-12 d-flex justify-content-center">
+    <div class="card shadow-sm rounded-3" style="border: 3px solid #507D4F; max-width: 900px; width: 100%;">
+      <div class="card-header d-flex justify-content-between align-items-center"
+        style="background-color: #507D4F; color: white; font-weight: bold; font-size: 25px; padding: 1rem 1.5rem;">
+        <span>Selección de cajas</span>
+      </div>
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center" style="gap: 10px;">
+          <input class="form-check-input" type="checkbox" (change)="seleccionarTodas($event)" style="width: 20px; height: 20px;">
+          <label class="form-check-label" style="font-weight: bold; font-size: 15px;">Seleccionar Todo</label>
+        </div>
+        <select class="form-select" style="width: 400px; font-weight: bold; font-size: 15px;" [(ngModel)]="estadoSeleccionado">
+          <option style="font-weight: bold; font-size: 15px;" value="" disabled>Seleccione estado</option>
+          <option style="font-weight: bold; font-size: 15px;" *ngFor="let estado of estadosPermitidos" [value]="estado">{{ estado }}</option>
+        </select>
+        <button class="btn btn-success" style="font-weight: bold; font-size: 15px; background-color: red; border: none;" (click)="actualizarEstadoItems(estadoSeleccionado)">
+          Confirmar cambio
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <div *ngIf="!cargando && cajasConBolsas.length === 0" class="alert alert-warning text-center">
+    No se encontraron cajas ni materiales en Distribucion. ⚠️
+  </div>
+
+  <ng-container *ngIf="cajasConBolsasFiltradas().length > 0; else sinCajas">
+    <div *ngFor="let caja of cajasConBolsasFiltradas()"
+        class="card mb-4 shadow-sm rounded-3 overflow-hidden"
+        style="border: 3px solid #507D4F;">
+      <div class="card-header d-flex justify-content-between align-items-center"
+          style="background-color: #507D4F; color: white; font-weight: bold; font-size: 25px; padding: 1rem 1.5rem;">
+        <div class="d-flex align-items-center gap-2">
+          <input type="checkbox" (change)="toggleSeleccion(caja.codigo_unico, $event)"
+                [checked]="cajasSeleccionadas.includes(caja.codigo_unico)" style="width: 20px; height: 20px;">
+          <span style="font-weight: bold;">{{ caja.codigo_unico }}</span>
+          <span class="badge bg-light text-dark ms-3"
+                style="font-size: 16px; font-weight: bold; padding: 0.35rem 0.75rem; border-radius: 8px;">
+            {{ caja.estado }}
+          </span>
+        </div>
+        <button class="btn btn-danger btn-sm d-flex align-items-center gap-2"
+                style="font-weight: bold; padding: 0.375rem 0.75rem; background-color: red;"
+                (click)="abrirPDF(caja.codigo_unico)">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span style="font-weight: bold; background-color: red; font-size: 15px;">Descargar PDF</span>
+        </button>
+      </div>
+
+
+    <div class="row g-0">
+      <div class="col-md-4 p-3 border-end" style="border-color: #507D4F !important;">
+        <p style="font-weight: bold; font-size: 15px; margin-bottom: 0.5rem;">
+          Departamento: <span style="font-weight: bold;">{{ caja.nombre_departamento }}</span>
+        </p>
+        <h6 style="color: #507D4F; font-weight: bold; font-size: 15px; margin-top: 1.5rem; margin-bottom: 1rem;">
+          Materiales en la Caja
+        </h6>
+        <ul class="list-group">
+          <li *ngFor="let mat of caja.materiales"
+              class="list-group-item d-flex justify-content-between align-items-center"
+              [ngStyle]="{
+                'background-color': mat.observacion ? '#f8d7da' : 'white',
+                'cursor': mat.observacion ? 'pointer' : 'default',
+                'font-weight': 'bold',
+                'font-size': '15px'
+              }"
+              (click)="mat.observacion && abrirDetalleObservacion(mat.observacion, mat.material)">
+            <span>{{ mat.material }}</span>
+            <span class="badge"
+                  [ngStyle]="{
+                    'background-color': mat.observacion ? '#ffa837' : '#507D4F',
+                    'color': 'white',
+                    'font-weight': 'bold',
+                    'font-size': '15px'
+                  }">
+              {{ mat.cantidad }}
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-md-8 p-3">
+        <h6 style="color: #507D4F; font-weight: bold; font-size: 15px;">Bolsas</h6>
+          <div class="row" style="padding-left: 10px; padding-right: 10px;">
+            <ng-container *ngIf="caja.bolsas?.length > 0; else sinBolsas">
+              <div *ngFor="let bolsa of caja.bolsas" class="col-sm-6 col-lg-4 mb-3">
+                <div class="card h-100" style="border: 3px solid #507D4F; border-radius: 10px; overflow: hidden;">
+                  <div class="card-header d-flex justify-content-between align-items-center"
+                      style="background-color: #507D4F; color: white; font-weight: bold; font-size: 15px; padding: 0.5rem 1rem;">
+                    <span>{{ bolsa.codigo_unico }}</span>
+                    <small style="
+                      background-color: white;
+                      color: #507D4F;
+                      padding: 2px 8px;
+                      border-radius: 6px;
+                      font-weight: bold;
+                      font-size: 15px;
+                      white-space: nowrap;
+                    ">
+                      {{ bolsa.nombre_municipio || 'Sin municipio' }}
+                    </small>
+                  </div>
+                  <ul class="list-group list-group-flush">
+                    <li *ngFor="let mat of bolsa.materiales"
+                        class="list-group-item d-flex justify-content-between align-items-center"
+                        [ngStyle]="{
+                          'background-color': mat.observacion ? '#f8d7da' : 'white',
+                          'cursor': mat.observacion ? 'pointer' : 'default',
+                          'font-weight': 'bold',
+                          'font-size': '15px'
+                        }"
+                        (click)="mat.observacion && abrirDetalleObservacion(mat.observacion, mat.material)">
+                      {{ mat.material }}
+                      <span class="badge"
+                            [ngStyle]="{
+                              'background-color': '#ffa837',
+                              'color': 'black',
+                              'font-weight': 'bold',
+                              'font-size': '15px'
+                            }">
+                        {{ mat.cantidad }}
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </ng-container>
+            <ng-template #sinBolsas>
+              <div class="col-12"
+                  style="
+                    padding: 20px 10px;
+                    border: 1px dashed #507D4F;
+                    border-radius: 10px;
+                    background-color: #e8f1e9;
+                    color: #507D4F;
+                    font-weight: bold;
+                    font-size: 15px;
+                    text-align: center;
+                    ">
+                No hay bolsas Registradas
+              </div>
+            </ng-template>
+          </div>
+
+        <div class="row" style="margin-top: 2rem;">
+          <div class="col-md-4">
+            <h6 style="color: #4a76a8; font-weight: bold; font-size: 15px; margin-bottom: 1rem;">Caja Extra</h6>
+            <ng-container *ngIf="caja.caja_extra; else faltaCajaExtra">
+              <div class="card mb-3" style="border: 3px solid #4a76a8; border-radius: 10px; overflow: hidden;">
+                <div class="card-header" style="background-color: #4a76a8; color: white; font-weight: bold; font-size: 15px;">
+                  {{ caja.caja_extra.codigo_unico }}
+                </div>
+                <ul class="list-group list-group-flush">
+                  <li *ngFor="let mat of caja.caja_extra.materiales"
+                      class="list-group-item d-flex justify-content-between align-items-center"
+                        [ngStyle]="{
+                            'background-color': mat.observacion ? '#f8d7da' : 'white',
+                            'cursor': mat.observacion ? 'pointer' : 'default',
+                            'font-weight': 'bold',
+                            'font-size': '15px'
+                          }"
+                          (click)="mat.observacion && abrirDetalleObservacion(mat.observacion, mat.material)">
+                    {{ mat.material }}
+                    <span class="badge bg-warning text-dark" style="font-weight: bold; font-size: 15px;">
+                      {{ mat.cantidad }}
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </ng-container>
+            <ng-template #faltaCajaExtra>
+              <div style="padding: 20px; border: 1px dashed #4a76a8; border-radius: 10px; background-color: #e8f1e9; color: #4a76a8; font-weight: bold; font-size: 15px; text-align: center">
+                Falta Caja Extra
+              </div>
+            </ng-template>
+          </div>
+
+          <div class="col-md-4">
+            <h6 style="color: #3070b3; font-weight: bold; font-size: 15px; margin-bottom: 1rem;">Centro Operativo</h6>
+            <ng-container *ngIf="caja.caja_co; else faltaCentroOperativo">
+              <div class="card mb-3" style="border: 3px solid #3070b3; border-radius: 10px; overflow: hidden;">
+                <div class="card-header" style="background-color: #3070b3; color: white; font-weight: bold; font-size: 15px;">
+                  {{ caja.caja_co.codigo_unico }}
+                </div>
+                <ul class="list-group list-group-flush">
+                  <li *ngFor="let mat of caja.caja_co.materiales"
+                      class="list-group-item d-flex justify-content-between align-items-center"
+                        [ngStyle]="{
+                            'background-color': mat.observacion ? '#f8d7da' : 'white',
+                            'cursor': mat.observacion ? 'pointer' : 'default',
+                            'font-weight': 'bold',
+                            'font-size': '15px'
+                          }"
+                          (click)="mat.observacion && abrirDetalleObservacion(mat.observacion, mat.material)">
+                    {{ mat.material }}
+                    <span class="badge bg-warning text-dark" style="font-weight: bold; font-size: 15px;">
+                      {{ mat.cantidad }}
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </ng-container>
+            <ng-template #faltaCentroOperativo>
+              <div style="padding: 20px; border: 1px dashed #3070b3; border-radius: 10px; background-color: #e1ebf7; color: #3070b3; font-weight: bold; font-size: 15px; text-align: center;">
+                Falta Centro Operativo
+              </div>
+            </ng-template>
+          </div>
+
+          <div class="col-md-4">
+            <h6 style="color: #b33030; font-weight: bold; font-size: 15px; margin-bottom: 1rem;">Bolsa Jefe AG</h6>
+            <ng-container *ngIf="caja.caja_jag; else faltaCajaJefeAG">
+              <div class="card" style="border: 3px solid #b33030; border-radius: 10px; overflow: hidden;">
+                <div class="card-header" style="background-color: #b33030; color: white; font-weight: bold; font-size: 15px;">
+                  {{ caja.caja_jag.codigo_unico }}
+                </div>
+                <ul class="list-group list-group-flush">
+                  <li *ngFor="let mat of caja.caja_jag.materiales"
+                      class="list-group-item d-flex justify-content-between align-items-center"
+                        [ngStyle]="{
+                            'background-color': mat.observacion ? '#f8d7da' : 'white',
+                            'cursor': mat.observacion ? 'pointer' : 'default',
+                            'font-weight': 'bold',
+                            'font-size': '15px'
+                          }"
+                          (click)="mat.observacion && abrirDetalleObservacion(mat.observacion, mat.material)">
+                    {{ mat.material }}
+                    <span class="badge bg-warning text-dark" style="font-weight: bold; font-size: 15px;">
+                      {{ mat.cantidad }}
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </ng-container>
+            <ng-template #faltaCajaJefeAG>
+              <div style="padding: 20px; border: 1px dashed #b33030; border-radius: 10px; background-color: #f7e1e1; color: #b33030; font-weight: bold; font-size: 15px; text-align: center;">
+                Falta Bolsa Jefe AG
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</ng-container>
+
+<ng-template #sinCajas>
+  <div
+    style="
+      margin: 2rem 0;
+      padding: 30px;
+      border: 3px dashed #7d4f4f;
+      border-radius: 10px;
+      background-color: #f8f0f0;
+      text-align: center;
+      font-weight: bold;
+      font-size: 15px;
+      color: #941518;
+    ">
+    No hay cajas registradas para este departamento o código ingresado.
+  </div>
+</ng-template>
+
+
+</div>
+
+<app-footer></app-footer>

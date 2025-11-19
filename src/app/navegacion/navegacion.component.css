@@ -1,0 +1,166 @@
+/* navegacion.component.css */
+.navbar {
+  background-color: #507D4F ; /* Color de fondo */
+  padding: 5px 30px; /* Espaciado superior/inferior y lateral */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para dar profundidad */
+}
+
+.menu {
+  list-style: none;
+  display: flex; /* Menú horizontal */
+  padding: 0;
+  margin: 0;
+  justify-content: space-between; /* Espacio uniforme entre los elementos */
+  width: 100%; /* Asegura que ocupe todo el ancho disponible */
+}
+
+.menu-item {
+  position: relative; /* Para el submenú */
+  flex: 1; /* Asegura que cada elemento ocupe el mismo espacio */
+  text-align: left; /* Centra el contenido */
+}
+
+.menu-link {
+  color: white; /* Color del texto */
+  text-decoration: none; /* Sin subrayado */
+  padding: 10px 0; /* Espaciado superior e inferior */
+  font-size: 15px; /* Tamaño de fuente */
+  border-radius: 5px; /* Bordes redondeados */
+  transition: background-color 0.3s, transform 0.2s; /* Transiciones suaves */
+  display: flex; /* Flex para alinear ícono y texto */
+  justify-content: center; /* Centrar contenido horizontalmente */
+  align-items: center; /* Centrar contenido verticalmente */
+}
+
+.menu-link i {
+  margin-right: 12px; /* Espacio entre el ícono y el texto */
+}
+
+.menu-link:hover {
+  background-color: rgba(55, 83, 53, 0.203); /* Fondo al pasar el mouse */
+  transform: scale(1.05); /* Efecto de desplazamiento */
+}
+
+.submenu {
+  display: none; /* Ocultar submenús por defecto */
+  position: absolute; /* Posición del submenú */
+  background-color: #507D4F; /* Color de fondo del submenú */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-top: 1px;
+  border-radius: 5px; /* Bordes redondeados para el submenú */
+  box-shadow: 0 2px 4px #567B60; /* Sombra del submenú */
+  z-index: 1000; /* Asegurar que esté encima */
+  font-size: 15px ;
+}
+
+.menu-item:hover .submenu {
+  display: block; /* Mostrar submenú al pasar el mouse */
+  animation: fadeIn 0.3s; /* Efecto de entrada */
+}
+
+.submenu-item {
+  padding: 10px 15px; /* Espaciado interno para los elementos del submenú */
+}
+
+.submenu-link {
+  color: white; /* Color del texto del submenú */
+  text-decoration: none; /* Sin subrayado */
+  transition: background-color 0.3s; /* Transición suave */
+  display: block; /* Permite que el elemento ocupe todo el ancho disponible */
+  width: 100%; /* Asegura que el elemento ocupe todo el ancho del contenedor padre */
+  padding: 10px; /* Ajusta el padding según sea necesario */
+  text-align: left; /* Alineación del texto, ajusta si es necesario */
+}
+
+.submenu-link:hover {
+  background-color: rgba(243, 243, 243, 0.12); /* Fondo al pasar el mouse en el submenú */
+}
+
+/* Animación para el submenú */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Estilo para botón hamburguesa */
+.hamburger {
+  display: none;
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .menu {
+    flex-direction: column;
+    display: none;
+    width: 100%;
+    background-color: #507D4F;
+  }
+
+  .menu.responsive {
+    display: flex;
+  }
+
+  .menu-item {
+    text-align: left;
+  }
+
+  .submenu {
+    position: static;
+    box-shadow: none;
+  }
+
+  .submenu-link {
+    padding-left: 30px; /* Sangría para submenús */
+  }
+}
+
+@media (max-width: 768px) {
+  .submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+
+  .submenu.expand {
+    max-height: 500px; /* Suficiente para contener todos los subitems */
+    opacity: 1;
+  }
+
+  .submenu-toggle {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .arrow {
+    transition: transform 0.3s ease;
+    margin-left: 10px;
+  }
+
+  .arrow.open {
+    transform: rotate(180deg);
+  }
+}
+

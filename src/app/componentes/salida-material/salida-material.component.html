@@ -1,0 +1,638 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+<br />
+<div class="container-banner">
+  <div class="main-banner">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="header-text">
+          <h4 class="badge bg-warning" style="color: #ffffff; font-size: 3.5rem; font-weight: bold;">
+            <span [ngClass]="{ typing: typing }" class="text">{{
+              displayedText
+            }}</span>
+          </h4>
+          <div class="container my-4">
+            <div class="d-flex align-items-center mb-4">
+            </div>
+            <p class="mb-4 p-3" style="
+                color: #000000;
+                background-color: #eaeaea;
+                border-left: 10px solid #5f8665;
+                border-radius: 8px;
+                font-size: 15px;
+              ">
+                Este formulario está diseñado para facilitar la modificación de la información relacionada con las salidas de material registradas en el sistema. Al seleccionar una salida específica, podrás actualizar los detalles correspondientes, asegurando que los datos sean precisos y estén completamente actualizados. Esto garantiza un control eficiente y transparente sobre los materiales gestionados.
+            </p>
+            <br />
+            <div class="main-button">
+              <button type="button" style="font-weight: bold" icon="pi pi-pencil" class="btn btn-primary" (click)="showDialog()">
+                ABRIR FORMULARIO
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center">
+        <img src="assets/logo_censo_ine.jfif" alt="Banner de Usuarios" class="img-fluid" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  [(visible)]="display"
+  (onHide)="hideDialog()"
+  [modal]="true"
+  [closable]="false"
+  [style]="{ width: '1550px', borderRadius: '20px' }"
+  [contentStyle]="{
+    'max-height': '80vh',
+    'overflow-y': 'auto',
+  }"
+  class="dialog-custom shadow-custom"
+>
+  <div class="p-dialog-header">
+    <div class="d-flex justify-content-between align-items-center w-100">
+      <div>
+        <h2 style="font-size: 50px; " class="display-4 fw-bold mb-10">
+          Salida de Materiales
+        </h2>
+      </div>
+      <button (click)="display = false" class="btn btn-danger close-button">
+        <i class="fa fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="row" style="
+      padding: 30px;
+      background-color: #fff;
+      border-radius: 8px;
+    ">
+    <div class="col-md-6">
+      <form (ngSubmit)="createEntrada()">
+        <!-- Sección Proveedor y Responsable -->
+        <div class="section-header">
+          <span class="section-title">INFORMACIÓN DE AREA RECEPTORA Y AREA PROVEEDORA</span>
+          <div class="divider"></div>
+        </div>
+
+        <div class="row mb-4">
+
+          <!-- Usuario Proveedor -->
+          <div class="col-md-6" >
+            <div class="form-floating form-floating-outline w-100" >
+              <select class="form-select"
+                      id="id_usuario"
+                      [(ngModel)]="nuevaEntrada.id_usuario"
+                      name="id_usuario"
+                      style="font-weight: bold; font-size: 15px;"
+                      required
+                      (change)="selectUsuario()"
+                      [disabled]="usuarioProveedorBloqueado"
+                      [ngClass]="{ 'has-value': nuevaEntrada.id_usuario }">
+                <option style="font-weight: bold;" value="" disabled selected>== Seleccione un usuario ==</option>
+                <option *ngFor="let usuario of listaUsuariosLogistica" [value]="usuario.id_usuario" style="font-weight: bold;">
+                  {{ usuario.nombre_completo }}
+                </option>
+              </select>
+              <label for="id_usuario">
+                Responsable de área Proveedora
+                <span class="text-danger">(*)</span>
+              </label>
+            </div>
+          </div>
+          <!-- Usuario Receptor -->
+          <div class="col-md-6">
+            <div class="form-floating form-floating-outline">
+              <select class="form-select"
+                      id="id_usuario_receptor"
+                      [(ngModel)]="nuevaEntrada.id_usuario_receptor"
+                      name="id_usuario_receptor"
+                      style="font-weight: bold; font-size: 15px;"
+                      required
+                      (change)="selectUsuarioReceptor()"
+                      [disabled]="usuarioReceptorBloqueado"
+                      [ngClass]="{ 'has-value': nuevaEntrada.id_usuario_receptor }">
+                <option style="font-weight: bold;" value="" disabled selected>== Seleccione un usuario receptor ==</option>
+                <option *ngFor="let usuario_receptor of listaUsuariossinLogistica"
+                        [value]="usuario_receptor.id_usuario"
+                        style="font-weight: bold;"
+                        [ngClass]="{ 'selected-option': usuario_receptor.id_usuario === nuevaEntrada.id_usuario_receptor }">
+                  {{ usuario_receptor.nombre_completo }}
+                </option>
+              </select>
+              <label for="id_usuario_receptor">
+                Responsable de área Receptora
+                <span class="text-danger">(*)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <div class="form-floating form-floating-outline">
+              <select class="form-select"
+                id="id_departamento"
+                [(ngModel)]="nuevaEntrada.id_departamento"
+                name="id_departamento"
+                style="font-weight: bold; font-size: 15px;"
+                disabled
+                [ngClass]="{ 'has-value': nuevaEntrada.id_departamento }">
+                  <option style="font-weight: bold;" value="" disabled selected>== Seleccione un departamento ==</option>
+                  <option *ngFor="let departamento of departamentos" style="font-weight: bold;" [value]="departamento.id_departamento">
+                    {{ departamento.nombre_departamento }}
+                  </option>
+                </select>
+              <label for="id_departamento">Departamento <span class="text-danger">(*)</span></label>
+            </div>
+          </div>
+
+            <div class="col-md-6 form-custom position-relative mb-3 form-floating  form-floating-outline" >
+              <input
+                type="text"
+                class="form-control"
+                id="motivo"
+                name="motivo"
+                placeholder=" "
+                [(ngModel)]="nuevaEntrada.motivo"
+                required
+                [ngClass]="{ 'has-value': nuevaEntrada.motivo }"
+                style="font-weight: bold; font-size: 15px;"
+              />
+              <label class="custom-label" for="motivo">
+                Motivo <span class="text-danger">(*)</span>
+              </label>
+            </div>
+
+        </div>
+
+      <div class="col mb-3">
+        <div style="flex: 1">
+          <div class="form-floating form-custom">
+            <input
+              type="text"
+              class="form-control"
+              id="destino-material"
+              placeholder="Escribe el destino"
+              [(ngModel)]="nuevaEntrada.destino"
+              name="destino"
+              style="border-radius: 8px; font-weight: bold; font-size: 15px;"
+            />
+            <label for="destino-material" class="custom-label">
+              Descripción de Salida de Material <span class="text-danger"> ... </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+
+        <div class="section-header">
+          <span class="section-title">INFORMACIÓN DEL MATERIAL</span>
+          <div class="divider"></div>
+        </div>
+
+
+            <!-- CONTENEDOR DE FILA -->
+          <div style="display: flex; gap: 16px; align-items: flex-start; width: 100%; position: relative;">
+
+              <!-- Dropdown Header -->
+            <div style="position: relative;" #dropdownContainer>
+                <div class="dropdown-header"
+                    (click)="toggleDropdown()"
+                    style="
+                      background-color: #ffffff;
+                      color: #000000;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      font-size: 15px;
+                      font-weight: bold;
+                      border: 1px solid #21212122;
+                      padding: 10px 16px;
+                      width: 220px;
+                    ">
+                  Tipos de Material <span class="text-danger">(*)</span>
+                </div>
+
+                <!-- Dropdown flotante fuera del flujo -->
+                <div class="tipo-material-popup" *ngIf="isDropdownOpen"
+                    style="
+                      position: absolute;
+                      top: 90%;
+                      left: 0;
+                      z-index: 999;
+                      background-color: #ffffff;
+                      border-radius: 6px;
+                      border: 1px solid #ccc;
+                      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                      padding: 12px;
+                      max-height: 150px;
+                      overflow-y: auto;
+                      width: 370px;
+                    ">
+                  <div *ngIf="listaTiposMaterial.length > 0; else noResults">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                      <ng-container *ngFor="let tipo_material of listaTiposMaterial">
+                        <div *ngIf="tipo_material.tipo_de_material.toLowerCase().includes(searchTipoMaterial.toLowerCase())"
+                            (click)="toggleTipoMaterial(tipo_material.id_tipo_de_material)"
+                            style="
+                              border-radius: 6px;
+                              padding: 8px 12px;
+                              font-size: 15px;
+                              font-weight: bold;
+                              text-align: left;
+                              cursor: pointer;
+                              transition: 0.2s ease-in-out;
+                              background-color: #f1f5f3;
+                              font-size: 15px;
+                            "
+                            [ngStyle]="{
+                              'background-color': nuevaEntrada.id_tipo_de_material.includes(tipo_material.id_tipo_de_material)
+                                ? '#507D4F'
+                                : '#f1f5f3',
+                              'color': nuevaEntrada.id_tipo_de_material.includes(tipo_material.id_tipo_de_material)
+                                ? '#fff'
+                                : '#000'
+                            }">
+                          {{ tipo_material.tipo_de_material }}
+                        </div>
+                      </ng-container>
+                    </div>
+                  </div>
+                  <ng-template #noResults>
+                    <div class="text-center text-muted" style="font-size: 15px; font-weight: bold;">
+                      No se encontraron tipos de material.
+                    </div>
+                  </ng-template>
+                </div>
+              </div>
+
+            <!-- Buscador de material -->
+            <div style="flex: 1">
+              <div class="form-floating form-custom">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="buscar-material"
+                  placeholder="Escribe algo"
+                  (input)="filterMateriales($event)"
+                  [disabled]="!isBuscarMaterialEnabled"
+                  style="border-radius: 8px; font-weight: bold; font-size: 15px;"
+                />
+                <label for="buscar-material" class="custom-label">
+                  Buscar ... <span class="text-danger">(*)</span>
+                </label>
+              </div>
+            </div>
+
+
+              <!-- Selector de material -->
+              <div style="flex: 0 0 320px;">
+                <div class="form-floating">
+                  <select [(ngModel)]="nuevaEntrada.id_material"
+                          id="id_material"
+                          name="id_material"
+                          class="form-select"
+                          required
+                          (ngModelChange)="onMaterialChange()"
+                          style="border-radius: 8px; font-weight: bold; font-size: 15px;"
+                          [ngClass]="{ 'has-value': nuevaEntrada.id_material }">
+                    <option value="" style="font-weight: bold;">Seleccione un material</option>
+                    <option *ngFor="let material of listaFiltradaMateriales"
+                            style="font-weight: bold;"
+                            [value]="material.id_material">
+                      {{ material.nombre_de_material }}
+                    </option>
+                  </select>
+                  <label for="id_material">Material <span class="text-danger">(*)</span></label>
+                </div>
+              </div>
+
+            </div>
+
+
+            <br>
+
+<div class="row mb-4 g-3 align-items-end">
+
+  <!-- Clasificación -->
+<div class="col-md-4">
+  <div class="form-floating">
+    <select
+      [(ngModel)]="nuevaEntrada.clasificacion"
+      id="clasificacion"
+      name="clasificacion"
+      class="form-select"
+      required
+      disabled
+      style="border-radius: 8px; font-size: 15px; font-weight: bold;"
+      [ngClass]="{ 'has-value': nuevaEntrada.clasificacion }"
+    >
+      <option style="font-weight: bold;" value="Bueno">NUEVO</option>
+      <option style="font-weight: bold;" value="Regular">USADO</option>
+    </select>
+    <label for="clasificacion">Estado del Material <span class="text-danger">(*)</span></label>
+  </div>
+</div>
+
+
+
+  <!-- Cantidad -->
+  <div class="col-md-2">
+   <div class="form-floating" style="position: relative;">
+      <input type="number"
+             class="form-control"
+             id="cantidad_de_materiales"
+             [(ngModel)]="nuevaEntrada.cantidad_de_materiales"
+             name="cantidad_de_materiales"
+             placeholder="Cantidad"
+             required
+             style="font-weight: bold; font-size: 15px;"
+             [ngClass]="{ 'has-value': nuevaEntrada.cantidad_de_materiales }"
+      >
+      <label for="cantidad_de_materiales"
+             style="position: absolute; top: 10%; font-size: 0.755rem; color: #000000; transform: translateY(-50%);">
+        Cantidad <span class="text-danger">(*)</span>
+      </label>
+    </div>
+  </div>
+
+<!-- Stock Bueno -->
+<div class="col-md-2">
+  <div>
+    <label class="form-label">Bueno</label>
+    <div class="d-flex align-items-center gap-2 p-2 border rounded" style="background-color: #c7d3e0;">
+      <i class="fa fa-check-circle" style="color: #3a7ca5;"></i>
+      <span class="fw-bold" style="color: #2f4f6f;">{{ stock_bueno }}</span>
+    </div>
+  </div>
+</div>
+
+<!-- Stock Regular -->
+<div class="col-md-2">
+  <div>
+    <label class="form-label">Regular</label>
+    <div class="d-flex align-items-center gap-2 p-2 border rounded" style="background-color: #f7e9d9;">
+      <i class="fa fa-refresh" style="color: #c38f1f;"></i>
+      <span class="fw-bold" style="color: #7e5f15;">{{ stock_regular }}</span>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Botón Agregar -->
+  <div class="col-md-2 text-center">
+    <button type="submit"
+            class="btn d-flex align-items-center justify-content-center w-100"
+            style="
+              background-color: #507D4F;
+              color: white;
+              padding: 0.6rem 1.2rem;
+              border-radius: 8px;
+              font-weight: bold;
+              font-size: 1rem;
+              transition: background-color 0.3s ease, transform 0.2s ease;
+            ">
+      <i class="fa fa-plus me-2"></i> Agregar
+    </button>
+  </div>
+
+</div>
+
+      </form>
+    </div>
+
+      <style>
+        .section-header {
+          display: flex;
+          align-items: center;
+          margin-bottom: 20px;
+        }
+
+        .section-title {
+          background-color: #507D4F;
+          color: white;
+          padding: 8px 15px;
+          font-size: 16px;
+          font-weight: bold;
+          border-radius: 5px;
+        }
+
+        .divider {
+          flex-grow: 1;
+          height: 2px;
+          background-color: #ddd;
+          margin-left: 10px;
+        }
+
+        .form-label {
+          font-size: 16px;
+          font-weight: bold;
+          margin-bottom: 10px;
+        }
+
+        .tipo-material-container {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px;
+          padding: 10px;
+          background-color: #f5f5f5;
+          border: 1px solid #ddd;
+          border-radius: 10px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .tipo-material {
+          padding: 15px 20px;
+          font-size: 16px;
+          font-weight: bold;
+          background-color: #fff;
+          border: 1px solid #ddd;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+
+        .tipo-material:hover {
+          background-color: #e9f5ec;
+          border-color: #bbb;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tipo-material.selected {
+          background-color: rgb(225, 237, 226);
+          color: rgb(24, 24, 24);
+          border-color: #c3d0c3;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .stock-box {
+          display: flex;
+          align-items: center;
+          font-size: 16px;
+          padding: 12px;
+          border-radius: 8px;
+          color: #fff;
+          font-weight: bold;
+          margin-bottom: 10px;
+        }
+
+        .total-stock {
+          background-color: #64879d;
+        }
+
+        .good-stock {
+          background-color: #649d78;
+        }
+
+        .regular-stock {
+          background-color: #9d9964;
+        }
+
+        .bad-stock {
+          background-color: #9d6464;
+        }
+
+        .btn-submit {
+          padding: 14px 22px;
+          font-size: 16px;
+          font-weight: bold;
+          background-color: #83a789;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          width: 38%;
+          transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+          background-color: #5f8665;
+          color: white;
+        }
+      </style>
+
+
+    <div class="col-md-6">
+      <!-- Lista de entradas -->
+      <div class="col-md-12">
+        <!-- Título de la lista de entradas -->
+        <h4 class="mb-4 text-center" style="
+            font-size: 24px;
+            font-weight: bold;
+            color: #507D4F;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+          ">
+          Lista de Salidas Agregadas
+        </h4>
+
+        <div *ngIf="listaEntradas.length === 0" class="alert alert-warning text-center" role="alert" style="
+            font-size: 15px;
+            border-radius: 10px;
+            background-color: #6a9d643c;
+            border-color: #6a9d643c;
+            color: rgb(0, 0, 0);
+          ">
+          No hay salidas agregadas.
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <table
+              style="
+                width: 100%;
+                border-collapse: collapse;
+                background-color: #e9f7f1;
+                box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+                border-radius: 5px;
+                overflow: hidden;
+              "
+            >
+              <!-- Encabezados de la tabla -->
+              <thead>
+                <tr
+                  style="
+                    background-color: #ededed;
+                    color: rgb(42, 42, 42);
+                    text-align: left;
+                    font-size: 16px;
+                  "
+                >
+                  <th style="padding: 10px;">#</th>
+
+                  <th style="padding: 10px;">Material</th>
+                  <th style="padding: 10px;">Cantidad</th>
+                  <th style="padding: 10px;">Estado</th>
+                  <th style="padding: 10px; text-align: center;">Acción</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr
+                  *ngFor="let entrada of listaEntradas; let i = index"
+                  style="
+                    transition: background-color 0.3s ease, transform 0.2s ease;
+                    text-align: left;
+                    font-size: 15px;
+                  "
+                  (mouseenter)="onMouseEnter($event)"
+                  (mouseleave)="onMouseLeave($event)"
+                >
+                  <td style="padding: 10px; color: #737f70;">{{ i + 1 }}</td>
+                  <td style="padding: 10px; color: #737f70;">
+                    {{ getCodigoMaterial(+entrada.id_material) }}
+                  </td>
+                  <td style="padding: 10px; color: #737f70;">
+                    {{ entrada.cantidad_de_materiales }}
+                  </td>
+                  <td style="padding: 10px; color: #737f70;">{{ entrada.clasificacion }}</td>
+                  <td style="padding: 10px; text-align: center;">
+                    <button
+                      (click)="eliminarEntrada(i)"
+                      style="
+                        background-color: #c03b3b;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        padding: 8px 16px;
+                        font-size: 15px;
+                        cursor: pointer;
+                        transition: background-color 0.3s ease, transform 0.2s ease;
+                      "
+                      onmouseover="this.style.backgroundColor='#db7373c9'; this.style.transform='scale(1.05)';"
+                      onmouseout="this.style.backgroundColor='#c03b3b'; this.style.transform='scale(1)';"
+                    >
+                      Eliminar
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button (click)="pagarEntrada()" class="btn btn-lg" style="
+              padding: 10px 30px;
+              font-size: 1rem;
+              font-weight: bold;
+              background-color: #507D4F;
+              color: rgb(255, 255, 255);
+              border: none;
+              border-radius: 10px;
+            ">
+            REGISTRAR SALIDAS
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</p-dialog>
+
+<app-lista-salida></app-lista-salida>
+
+<app-footer></app-footer>

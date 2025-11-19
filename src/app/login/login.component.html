@@ -1,0 +1,62 @@
+<div class="background-container">
+  <video autoplay loop muted class="background-video">
+    <source src="assets/login-page.mp4" type="video/mp4">
+  </video>
+
+  <!-- Contenedor del Login -->
+  <div class="container login-container">
+    <div class="form-container sign-in">
+      <form (ngSubmit)="onLogin()">
+        <div class="header">
+          <h1 class="title">LOGÍSTICA <i class="fa-solid fa-leaf"></i></h1>
+        </div>
+                <br>
+        <span class="description">
+          Para el inicio de sesión ingresa tu Correo Institucional y Contraseña
+        </span>
+        <hr>
+
+        <!-- Correo -->
+        <div class="input-container">
+          <label for="email"><i class="fas fa-envelope"></i> Correo Institucional:</label>
+          <input type="email" id="email" placeholder="Correo Electrónico" [(ngModel)]="correo_institucional" name="email" required>
+        </div>
+        <br>
+
+        <!-- Contraseña -->
+        <div class="input-container">
+          <label for="password"><i class="fas fa-lock"></i> Contraseña:</label>
+          <div class="password-wrapper">
+            <input [type]="showPassword ? 'text' : 'password'" id="password" placeholder="Contraseña" [(ngModel)]="password" name="password" required>
+            <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+              <i class="{{ showPassword ? 'fas fa-eye-slash' : 'fas fa-eye' }}"></i>
+            </button>
+          </div>
+        </div>
+        <br>
+        <button type="submit" class="login-button"><i class="fa-solid fa-arrow-right-to-bracket"></i> Iniciar Sesión</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contenedor del lado derecho -->
+  <div class="info-container">
+    
+    <div class="header-container">
+      <div class="logo-box logo-censo-box">
+        <img src="assets/logo_censo_ine.jfif" alt="Logo censo" class="logo_censo">
+      </div>
+      <div class="logo-box logo-sistema-box">
+        <img src="assets/SILO.jfif" alt="Logo sistema" class="logo">
+      </div>
+    </div>
+        
+    <div class="description-box">
+      <p><i class="fas fa-info-circle"></i> Bienvenido al sistema de logística, una plataforma diseñada para la gestión eficiente de materiales, entradas, salidasy despachos. 
+        <br>
+        <br>
+        Optimizando los procesos administrativos con herramientas avanzadas de control y monitoreo, gestiona de manera centralizada el inventario y seguimiento de productos en tiempo real 
+        coordina el flujo de entradas y salidas con reportes detallados y automatizados.</p>
+    </div>
+  </div>
+</div>

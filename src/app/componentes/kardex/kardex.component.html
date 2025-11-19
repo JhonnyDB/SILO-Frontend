@@ -1,0 +1,230 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<div class="container-banner">
+  <div class="main-banner">
+    <div class="header-text mb-4 px-4 py-3 shadow-sm rounded bg-white">
+      <div class="d-flex align-items-center flex-wrap" style="width: 100%">
+          <div style="flex: 0 0 30%;">
+            <h4 class="titulo-historial text-start"
+                style="font-weight: bold; font-size: 22px; margin: 0; color: #ffffff;">
+              <span style="
+                background-color: #e0bf63;
+                padding: 8px 16px;
+                border-radius: 4px;
+                text-transform: uppercase;
+              ">
+                Historial de Movimientos
+              </span>
+            </h4>
+          </div>
+          <div class="d-flex flex-wrap align-items-center justify-content-end gap-3" style="flex: 0 0 70%;">
+            <div class="filtro-item d-flex align-items-center" style="gap: 8px;">
+              <span class="icono-filtro" style="background-color: #507D4F; color: white; padding: 8px; border-radius: 6px;">
+                <i class="fa fa-search" style="font-size: 15px;"></i>
+              </span>
+              <input type="text" placeholder="Buscar..." [(ngModel)]="searchText" (input)="filtrarEntradas()"
+                style="padding: 8px 12px; font-weight: bold; border: 1.5px solid #ccc; border-radius: 8px; width: 250px;" />
+            </div>
+            <div class="filtro-item d-flex align-items-center" style="gap: 8px;">
+              <span class="icono-filtro" style="background-color: #507D4F; color: white; padding: 8px; border-radius: 6px;">
+                <i class="fa fa-calendar" style="font-size: 15px;"></i>
+              </span>
+              <input type="date" [(ngModel)]="fechaInicio" (change)="filtrarEntradas()"
+                style="padding: 8px 12px; border-radius: 8px; border: 1.5px solid #ccc;" />
+            </div>
+            <div class="filtro-item d-flex align-items-center" style="gap: 8px;">
+              <span class="icono-filtro" style="background-color: #507D4F; color: white; padding: 8px; border-radius: 6px;">
+                <i class="fa fa-calendar-check" style="font-size: 15px;"></i>
+              </span>
+              <input type="date" [(ngModel)]="fechaFin" (change)="filtrarEntradas()"
+                style="padding: 8px 12px; border-radius: 8px; border: 1.5px solid #ccc;" />
+            </div>
+            <div class="filtro-item d-flex align-items-center" style="gap: 8px;">
+              <span class="icono-filtro" style="background-color: #507D4F; color: white; padding: 8px; border-radius: 6px;">
+                <i class="fa fa-exchange-alt" style="font-size: 15px;"></i>
+              </span>
+              <select class="form-select" [(ngModel)]="tipoAccion" (change)="filtrarEntradas()"
+                style="font-weight: bold; font-size: 15px; padding: 8px 12px; border-radius: 8px; border: 1.5px solid #ccc;">
+                <option style="font-weight: bold;" value="">TODOS</option>
+                  <option style="font-weight: bold;" value="ENTRADA_DE_MATERIAL">ENTRADA </option>
+                  <option style="font-weight: bold;" value="SALIDA_DE_MATERIAL">SALIDA </option>
+                  <option style="font-weight: bold;" value="REINGRESO_DE_MATERIAL">REINGRESO </option>
+              </select>
+            </div>
+            <button class="btn btn-outline-danger fw-bold" (click)="limpiarFechas()"
+              style="display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 8px;">
+              <i class="fa fa-times-circle"></i> Limpiar
+            </button>
+            <button (click)="exportarExcel()"
+              style="
+                background-color: #507D4F;
+                color: #ffffff;
+                border: none;
+                border-radius: 8px;
+                height: 40px;
+                width: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px;
+                transition: background-color 0.3s ease;
+              ">
+              <i class="fa fa-file-excel"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!cargando && !error" class="table-wrapper principal-wrapper">
+        <table class="full-width-table principal-table">
+          <thead>
+            <tr>
+              <th>Nro.</th>
+              <th>Material</th>
+              <th>Tipo</th>
+              <th>Acción</th>
+              <th>Cantidad</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Motivo</th>
+              <th>Origen</th>
+              <th>Destino</th>
+              <th>Opciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let item of paginatedHistorial; let i = index">
+              <tr>
+                <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+                <td>{{ item.nombre_de_material }}</td>
+                <td>{{ item.tipo_de_material }}</td>
+                <td>{{ item.tipo_de_accion }}</td>
+                <td>{{ item.cantidad_de_materiales }}</td>
+                <td>{{ item.fecha_solicitud | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ item.fecha_solicitud | date: 'HH:mm:ss' }}</td>
+                <td>{{ item.motivo || '-' }}</td>
+                <td>{{ item.departamento_origen }}</td>
+                <td>{{ item.departamento_destino }}</td>
+                <td>
+                  <button
+                    (click)="verDesglose(item.id_material, item.nombre_de_material, item.departamento_origen, item.departamento_destino)"
+                    [ngStyle]="{
+                      'background-color': desglosesAbiertos.has(item.id_material + '_' + item.departamento_origen + '_' + item.departamento_destino) ? '#E06666' : '#4C76AD',
+                      'color': 'white',
+                      'border': 'none',
+                      'border-radius': '6px',
+                      'padding': '6px 12px',
+                      'font-weight': 'bold',
+                      'cursor': 'pointer',
+                      'transition': '0.3s'
+                    }"
+                  >
+                    {{ desglosesAbiertos.has(item.id_material + '_' + item.departamento_origen + '_' + item.departamento_destino)
+                        ? 'Cerrar'
+                        : 'Ver Desglose' }}
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="desglosesAbiertos.has(item.id_material + '_' + item.departamento_origen + '_' + item.departamento_destino)">
+                <td colspan="11" style="padding: 25px;">
+                  <div class="movimientos-wrapper">
+                    <div class="movimientos-header">
+                      <h4>{{ item.nombre_de_material }}</h4>
+                      <span>
+                        SALDO FINAL:
+                        <strong>{{ getSaldoFinal(item.id_material + '_' + item.departamento_origen + '_' + item.departamento_destino) || '-' }}</strong>
+                      </span>
+                    </div>
+                    <table class="movimientos-table-2">
+                      <thead>
+                        <tr>
+                          <th>Nro.</th>
+                          <th>Acción</th>
+                          <th>Origen</th>
+                          <th>Destino</th>
+                          <th>Fecha</th>
+                          <th>Hora</th>
+                          <th>Entrada</th>
+                          <th>Salida</th>
+                          <th>Reingreso</th>
+                          <th>Saldo</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let mov of movimientosPorFila[item.id_material + '_' + item.departamento_origen + '_' + item.departamento_destino]; let j = index">
+                          <td>{{ j + 1 }}</td>
+                          <td>{{ mov.tipo_de_accion }}</td>
+                          <td>{{ mov.departamento_origen }}</td>
+                          <td>{{ mov.departamento_destino }}</td>
+                          <td>{{ mov.fecha_solicitud | date: 'dd/MM/yyyy' }}</td>
+                          <td>{{ mov.fecha_solicitud | date: 'HH:mm:ss' }}</td>
+                          <td [ngStyle]="{
+                            'background-color': mov.tipo_de_accion.toUpperCase().includes('ENTRADA') ? '#d4f7d4' : 'transparent'
+                          }">
+                            {{ mov.tipo_de_accion.toUpperCase().includes('ENTRADA') ? mov.cantidad_de_materiales : 0 }}
+                          </td>
+                          <td [ngStyle]="{
+                            'background-color': mov.tipo_de_accion.toUpperCase().includes('SALIDA') ? '#f7d4d4' : 'transparent'
+                          }">
+                            {{ mov.tipo_de_accion.toUpperCase().includes('SALIDA') ? mov.cantidad_de_materiales : 0 }}
+                          </td>
+                          <td [ngStyle]="{
+                            'background-color': mov.tipo_de_accion.toUpperCase().includes('REINGRESO') ? '#e0d88ed5' : 'transparent'
+                          }">
+                            {{ mov.tipo_de_accion.toUpperCase().includes('REINGRESO') ? mov.reingreso : 0 }}
+                          </td>
+                          <td style="background-color:#d4e6f7;">{{ mov.saldo }}</td>
+                        </tr>
+                        <tr *ngIf="movimientosPorFila[item.id_material + '_' + item.departamento_origen + '_' + item.departamento_destino]?.length === 0">
+                          <td colspan="10" class="no-data-message">
+                            <i class="fa fa-exclamation-triangle" style="color: #ddd7a1d5; margin-right: 8px;"></i>
+                            No se encontraron movimientos.
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+            <tr *ngIf="paginatedHistorial.length === 0">
+              <td colspan="11" class="no-data-message">
+                <i class="fa fa-exclamation-triangle" style="color: #cd3f3fd5; margin-right: 8px;"></i>
+                No se encontraron registros.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="!cargando && !error && historial.length" class="pagination-container">
+        <div class="entries-per-page">
+          <label for="limit">MOSTRAR:</label>
+          <div class="select-wrapper">
+            <select id="limit" [(ngModel)]="numberToShow" (change)="updatePagination()">
+              <option *ngFor="let opt of pageOptions" [value]="opt">{{ opt }}</option>
+            </select>
+          </div>
+          <span class="ms-2">de {{ historial.length }} registros</span>
+        </div>
+        <div class="pagination-controls">
+          <button class="pagination-button" (click)="goToFirstPage()" [disabled]="currentPage === 1" title="Primera página">
+            <i class="fa fa-angle-double-left"></i>
+          </button>
+          <button class="pagination-button" (click)="goToPreviousPage()" [disabled]="currentPage === 1" title="Página anterior">
+            <i class="fa fa-angle-left"></i>
+          </button>
+          <span class="mx-2">Página {{ currentPage }} de {{ totalPages }}</span>
+          <button class="pagination-button" (click)="goToNextPage()" [disabled]="currentPage === totalPages" title="Página siguiente">
+            <i class="fa fa-angle-right"></i>
+          </button>
+          <button class="pagination-button" (click)="goToLastPage()" [disabled]="currentPage === totalPages" title="Última página">
+            <i class="fa fa-angle-double-right"></i>
+          </button>
+        </div>
+      </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

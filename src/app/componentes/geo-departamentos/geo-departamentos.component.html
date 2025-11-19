@@ -1,0 +1,150 @@
+
+
+  <div class="contenedor-principal" style="display: flex; flex-wrap: wrap; gap: 20px; color: #222; padding: 20px; background: #ffffff;">
+    <div class="columna-izquierda" style="flex: 1 1 35%; min-width: 350px; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <label for="depto" style="font-weight: bold; font-size: 16px; display: block; margin-bottom: 10px;">Seleccionar Departamento:</label>
+      <select id="depto" [(ngModel)]="deptoSeleccionado" (change)="onDepartamentoChange()"
+              style="width: 100%; padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 15px; background-color: #fafafa; cursor: pointer; font-weight: bold;">
+        <option style="font-weight: bold;" value="">-- Todos los departamentos --</option>
+        <option *ngFor="let d of departamentos" style="font-weight: bold;" [value]="d">{{ d }}</option>
+      </select>
+      <div id="map" style="height: 700px; width: 100%; margin-top: 10px; border-radius: 10px; overflow: hidden; border: 2px solid #ddd;"></div>
+    </div>
+    <div class="columna-derecha" style="flex: 1 1 60%; min-width: 400px; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <div style="background-color: #FFF9C4; padding: 10px 20px; border-radius: 8px; display: inline-block; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 20px;">
+    <h1 style="font-size: 22px; font-weight: bold; color: #3f3f3f; margin: 0;">
+      TIPOS DE MATERIALES
+    </h1>
+  </div>
+
+  <div class="lista-tipos" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; font-family: Arial, sans-serif;">
+    <button (click)="toggleSeleccionarTodos()" style="padding: 10px 18px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer;">
+      {{ tiposSeleccionados.length === tiposMateriales.length ? 'Desmarcar Todos' : 'Seleccionar Todos' }}
+    </button>
+    <button *ngFor="let tipo of tiposMateriales"
+            [class.activo]="tiposSeleccionados.includes(tipo)"
+            (click)="seleccionarTipo(tipo)"
+            style="display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; border: none; cursor: pointer;"
+            [ngStyle]="{ 'background-color': tiposSeleccionados.includes(tipo) ? '#507D4F' : '#e3f2ed', 'color': tiposSeleccionados.includes(tipo) ? '#fff' : '#1f5c4d', 'font-weight': 'bold'}">
+      <span [ngStyle]="{ 'background-color': coloresTipo[tipo] || '#ccc', 'width': '14px', 'height': '14px', 'border-radius': '50%', 'display': 'inline-block', 'border': '2px solid #fff'}"></span>
+      {{ tipo }}
+    </button>
+  </div>
+
+    <div *ngIf="indicadores"
+        style="background: #f9fcfa; border-radius: 12px; padding: 25px; margin-bottom: 30px; border-left: 6px solid #507D4F;">
+      <h4 style="font-size: 18px; font-weight: bold; color: #5c1f1f; margin-bottom: 20px;">
+        {{ indicadores?.resumen?.departamento || 'GENERAL' }}
+        <span *ngIf="tiposSeleccionados.length" style="color: #7d4f4f;">
+          - {{ tiposSeleccionados.join(', ') }}
+        </span>
+      </h4>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 20px;">
+        <div *ngFor="let item of resumenItems"
+            [ngStyle]="{ 'background-color': '#fff', 'border-radius': '14px', 'padding': '25px 20px', 'box-shadow': '0 6px 16px rgba(0,0,0,0.08)', 'text-align': 'center', 'position': 'relative', 'transition': 'transform 0.3s', 'cursor': 'default', 'display': 'flex', 'flex-direction': 'column', 'align-items': 'center', 'gap': '10px'}">
+          <div [ngStyle]="{ 'font-size': '32px', 'font-weight': 'bold', 'color': item.color, 'background': 'rgba(' + getPastelRGB(item.color) + ',0.25)', 'border-radius': '8px', 'padding': '10px 0', 'width': '100%', 'transition': 'all 0.3s ease'}">
+            {{ item.displayValue }}{{ item.isPercent ? '%' : '' }}
+          </div>
+          <div style="font-size: 15px; color: #555; font-weight: 600; text-align: center;">{{ item.label }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 6px 10px; gap: 10px; flex-wrap: wrap; font-family: Arial, sans-serif; background-color: #ffffff; border-radius: 5px;">
+        <div style="background-color: #FFF9C4; padding: 10px 20px; border-radius: 8px; display: inline-block; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+          <h1 style="font-size: 22px; font-weight: bold; color: #3f3f3f; margin: 0; ">
+            LISTADO DE MATERIALES
+          </h1>
+        </div>
+        <button
+          (click)="exportarExcel()"
+          style=" background-color: #507d4f; color: white; border: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; ">
+          <i class="fa fa-file-excel-o"></i> Exportar a Excel
+        </button>
+      <div style="position: relative; width: 400px;">
+        <input type="text" placeholder="Buscar..." [(ngModel)]="searchText"
+            style="width: 100%; padding: 6px 30px 6px 10px; border-radius: 5px; border: 1px solid #ccc; font-weight: bold; font-family: Arial, sans-serif;">
+        <i class="fa fa-search" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #555;"></i>
+      </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08);">
+        <thead style="background: #507D4F; color: #fff; text-align: left;">
+          <tr>
+            <th style="padding: 10px;">N°</th>
+            <th style="padding: 10px;">Departamento</th>
+            <th style="padding: 10px;">Nombre</th>
+            <th style="padding: 10px;">Enviados</th>
+            <th style="padding: 10px;">Recepcionados</th>
+            <th style="padding: 10px;">Retorno</th>
+            <th style="padding: 10px;">Llenos</th>
+            <th style="padding: 10px;">Vacíos</th>
+            <th style="padding: 10px;">Reingresos</th>
+            <th style="padding: 10px;">Faltantes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of filteredTabla; let i = index"
+              [ngStyle]="{ 'background-color': i % 2 === 0 ? '#f8f8f8' : '#ffffff' }"
+              style="border-bottom: 1px solid #ddd; transition: background 0.2s;">
+            <td style="padding: 10px;">{{ (page - 1) * pageSize + i + 1 }}</td>
+            <td style="padding: 10px;">{{ m.departamento }}</td>
+            <td style="padding: 10px;">{{ m.nombre_material }}</td>
+            <td style="padding: 10px;">{{ m.enviados }}</td>
+            <td style="padding: 10px;">{{ m.recepcionados }}</td>
+            <td style="padding: 10px;">{{ m.retorno }}</td>
+            <td style="padding: 10px;">{{ m.llenos }}</td>
+            <td style="padding: 10px;">{{ m.vacios }}</td>
+            <td style="padding: 10px;">{{ m.reingresos }}</td>
+            <td style="padding: 10px; font-weight: bold; color: #c62828;">{{ m.faltantes_despacho }}</td>
+          </tr>
+          <tr style="font-weight: bold; background-color: #e1f5fe;">
+            <td style="padding: 10px;" colspan="3">TOTALES</td>
+            <td style="padding: 10px;">{{ totalesFiltrados.enviados }}</td>
+            <td style="padding: 10px;">{{ totalesFiltrados.recepcionados }}</td>
+            <td style="padding: 10px;">{{ totalesFiltrados.retorno }}</td>
+            <td style="padding: 10px;">{{ totalesFiltrados.llenos }}</td>
+            <td style="padding: 10px;">{{ totalesFiltrados.vacios }}</td>
+            <td style="padding: 10px;">{{ totalesFiltrados.reingresos }}</td>
+            <td style="padding: 10px; color: #c62828; background-color: #ffcdd2;">
+              {{ totalesFiltrados.faltantes_despacho }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top: 20px; display: flex; justify-content: center; gap: 6px; align-items: center; flex-wrap: wrap;">
+      <button (click)="page = 1" [disabled]="page === 1"
+              style="width: 40px; height: 40px; border-radius: 5px; background-color: #507D4F; color: #fff; font-weight: bold; border: none; display: flex; align-items: center; justify-content: center;"> <i class="fa fa-angle-double-left"></i>
+      </button>
+      <button (click)="page = page - 1" [disabled]="page === 1"
+              style="width: 40px; height: 40px; border-radius: 5px; background-color: #507D4F; color: #fff; font-weight: bold; border: none; display: flex; align-items: center; justify-content: center;"> <i class="fa fa-angle-left"></i>
+      </button>
+      <ng-container *ngIf="page > 1">
+        <button (click)="page = page - 1"
+                style="width: 40px; height: 40px; border-radius: 5px; border: 1px solid #ccc; background-color: #fff; color: #000; font-weight: bold; display: flex; align-items: center; justify-content: center;"> {{ page - 1 }}
+        </button>
+      </ng-container>
+      <button disabled
+              style="width: 40px; height: 40px; border-radius: 5px; border: 1px solid #c55858; background-color: #c55858; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center;"> {{ page }}
+      </button>
+      <ng-container *ngIf="page < totalPages">
+        <button (click)="page = page + 1"
+                style="width: 40px; height: 40px; border-radius: 5px; border: 1px solid #ccc; background-color: #fff; color: #000; font-weight: bold; display: flex; align-items: center; justify-content: center;"> {{ page + 1 }}
+        </button>
+      </ng-container>
+      <button (click)="page = page + 1" [disabled]="page === totalPages"
+              style="width: 40px; height: 40px; border-radius: 5px; background-color: #507D4F; color: #fff; font-weight: bold; border: none; display: flex; align-items: center; justify-content: center;"> <i class="fa fa-angle-right"></i>
+      </button>
+      <button (click)="page = totalPages" [disabled]="page === totalPages"
+              style="width: 40px; height: 40px; border-radius: 5px; background-color: #507D4F; color: #fff; font-weight: bold; border: none; display: flex; align-items: center; justify-content: center;"> <i class="fa fa-angle-double-right"></i>
+      </button>
+    </div>
+    <div style="margin-top: 10px; text-align: right; font-size: 15px; color: #555;">
+      Mostrando {{ filteredTabla.length }} de {{ totalFiltered }} resultados
+    </div>
+  </div>
+</div>
+
+

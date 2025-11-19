@@ -1,0 +1,316 @@
+* .body .html {
+  z-index: 999999;
+}
+
+
+.container-banner {
+  max-width: 1900px; /* Ancho máximo del contenedor */
+  margin: 0 auto; /* Centrando el contenedor en la página */
+  border-radius: 10px 10px;
+}
+
+.main-banner {
+  min-height: 400px; /* Aumenté un poco la altura mínima */
+  padding: 60px 40px; /* Ajusté el padding para un mejor espaciado */
+}
+
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+
+.header-text h4 {
+  font-size: 2.5rem; /* Manteniendo un buen tamaño para el título */
+  margin-bottom: 20px;
+}
+
+span.text.typing {
+  color: white;
+}
+
+.main-button {
+  margin-top: 20px; /* Espacio adicional para el botón */
+}
+
+.main-button button {
+  background-color: #507D4F; /* Color de fondo */
+  color: #ffffff; /* Color del texto */
+  font-size: 16px; /* Ajustando el tamaño de la fuente del botón */
+  padding: 12px 24px; /* Ajuste de padding */
+  border-radius: 5px; /* Bordes más redondeados */
+  border: none; /* Sin borde */
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; /* Transición suave */
+  cursor: pointer; /* Cambiar el cursor al pasar el mouse */
+}
+
+.main-button button:hover {
+  background-color: #507D4F; /* Color de fondo al pasar el mouse */
+  color: #ffffff; /* Cambiar color del texto al pasar el mouse */
+  transform: translateY(-3px); /* Efecto de elevación al pasar el mouse */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); /* Sombra para el efecto de elevación */
+}
+
+.main-banner .header-text {
+  max-width: 600px;
+}
+
+.typing {
+  border-right: 2px solid;
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.my-4 {
+  color: #507D4F;
+}
+
+
+.dialog-custom {
+  background-color: #fff; /* Fondo blanco */
+  border-radius: 8px; /* Bordes redondeados */
+}
+
+
+.dialog-custom .p-dialog-header {
+  background-color: #507D4F; /* Fondo negro */
+  color: #fff; /* Texto blanco */
+  padding: 40px ; /* Espaciado */
+}
+
+.dialog-custom .p-dialog-header .p-dialog-header-close {
+  color: #fff; /* Color blanco para el botón de cerrar */
+  font-size: 20px; /* Tamaño de fuente del botón de cerrar */
+  background: none; /* Sin fondo */
+  border: none; /* Sin borde */
+}
+
+.highlight {
+  border: 2px solid #5F8665; /* Borde verde */
+  box-shadow: 0 0 10px 2px #5F8665; /* Sombra verde */
+}
+
+
+
+/* Estilos para la animación */
+.form-floating .form-select:focus ~ label,
+.form-floating .form-select.has-value ~ label {
+  top: 0.2rem;
+  font-size: 0.75rem;
+  color: #000000;
+  font-weight: bold;
+}
+
+.form-floating .form-select {
+  padding-top: 1.5rem;
+}
+
+.form-floating label {
+  position: absolute;
+  font-weight: bold;
+
+  top: 50%;
+  left: 0;
+  right: 0;
+  font-size: 1rem;
+  color: #000000;
+  pointer-events: none;
+  transition: 0.3s ease all;
+  transform: translateY(-50%);
+}
+
+.form-floating .form-select:focus ~ label {
+  color: #000000;
+}
+
+
+/* Evitar la animación de subida */
+.form-custom .form-control:focus + .custom-label,
+.form-custom .has-value + .custom-label {
+  top: 0.2rem;  /* Solo mueve el label ligeramente hacia arriba */
+  color: #000000;  /* Color del label cuando está enfocado o tiene valor */
+  font-weight: bold;
+
+}
+
+.form-custom .custom-label {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  right: 0.75rem;
+  color: #000000;
+  background-color: #00000000;
+  font-weight: bold;
+  font-size: 15PX;
+  transform: translateY(-50%);
+  transition: all 0.2s ease;
+}
+
+.form-custom .form-control:not(:placeholder-shown) + .custom-label,
+.form-custom .form-control:focus + .custom-label {
+  font-size: 0.755rem;
+  color: #000000;
+  font-weight: bold;
+  top: 0.2rem;  /* Posicionar el label en la parte superior */
+}
+
+.text-obligatorio {
+  color: red;
+  font-weight: bold;
+}
+
+/* Contenedor principal */
+.dropdown-container {
+  position: relative;
+  width: 100%;
+  margin: 10px 0;
+}
+
+
+/* Aumentar el tamaño solo de la cabecera del contenedor */
+.dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 20px 15px; /* Aumenta el padding para hacer más grande la cabecera */
+  height: 60px; /* Establece una altura fija para hacerlo más largo */
+  border: 2px solid #aec4b1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dropdown-header:hover {
+  background-color: #d7ebe1;
+  border-color: #8fbfa9;
+}
+/* Ventana emergente */
+.tipo-material-popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  margin-top: 5px;
+  width: 100%; /* Asegura que ocupe el 100% del contenedor padre */
+  /* max-width: 1850px; /* Si deseas que tenga un límite similar */
+  max-height: 300px;
+  overflow-y: auto;
+  border: 2px solid #aec4b1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+}
+
+/* Estilo para cada opción dentro de la ventana emergente */
+.tipo-material {
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.tipo-material:hover {
+  background-color: #f1f1f1;
+}
+
+.tipo-material.selected {
+  background-color: #aec4b1;
+  color: #ffffff;
+}
+
+/* Scroll personalizado */
+.tipo-material-popup::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tipo-material-popup::-webkit-scrollbar-thumb {
+  background-color: #aec4b1;
+  border-radius: 4px;
+}
+
+.tipo-material-popup::-webkit-scrollbar-thumb:hover {
+  background-color: #8fbfa9;
+}
+
+.search-bar {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  border: 2px solid #aec4b1;
+  border-radius: 8px;
+  outline: none;
+  background-color: #f9f9f9;
+  transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: #42584e;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: #8fbfa9;
+  pointer-events: none;
+}
+
+.selected-option {
+  font-weight: bold;
+}
+
+
+
+/* Estilos para el botón */
+.custom-btn {
+  height: 3.5rem;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  border-color: #507D4F;
+  color: #507D4F;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Efecto hover para el botón */
+.custom-btn:hover {
+  background-color: #507D4F;  /* Color de fondo al hacer hover */
+  color: white;               /* Cambia el color del texto (icono) a blanco */
+  border-color: #3c6634;      /* Cambia el color del borde al hacer hover */
+}
+
+::ng-deep .p-dialog-mask {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  transition: opacity 0.3s ease;
+}
+
+::ng-deep .dialog-custom .p-dialog {
+  border-radius: 20px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+::ng-deep .dialog-custom .p-dialog-content {
+  border: none;  padding: 1rem;
+  background-color: #fefefe;
+}
+
+::ng-deep .dialog-custom .p-dialog-header {
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}

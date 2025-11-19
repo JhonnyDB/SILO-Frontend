@@ -1,0 +1,362 @@
+/* Contenedor principal */
+.container {
+  max-width: 2300px;
+  margin: 0 auto;
+  padding: 40px;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Título */
+.title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+  text-transform: uppercase;
+}
+
+/* Distribución principal */
+.content {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Filtros */
+.filters {
+  background: #f8f8f8;
+  border: 3px solid #ccc;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Título de Filtros */
+.filter-header {
+  background-color: #7a7a7a8f;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centrar el título horizontalmente */
+  align-items: center; /* Centrar el contenido verticalmente */
+  font-weight: bold;
+}
+
+.filter-header h3 {
+  margin-top: 15px;
+  font-size: 30px; /* Hacer el título más grande */
+  font-weight: bold;
+}
+
+
+.filter-header i {
+  font-size: 24px; /* Aumentar tamaño del icono */
+
+}
+.filter-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center; /* Centrar los filtros horizontalmente */
+}
+
+.filter-item {
+  flex: 1;
+}
+
+.filter-item label {
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.filter-item input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #aaa;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: #fff;
+  font-weight: bold;
+
+  transition: border-color 0.3s;
+}
+
+.filter-item input:focus {
+  border-color: #577C5B;
+  outline: none;
+}
+
+
+/* Tabla */
+.table-wrapper {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  border: 3px solid #ddd;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  overflow-x: auto;
+    align-items: center;
+
+}
+
+.full-width-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.full-width-table th,
+.full-width-table td {
+  padding: 15px;
+  border: 2px solid #bbb;
+  font-size: 16px;
+  text-align: center; /* Centrado horizontal */
+  vertical-align: middle; /* Centrado vertical */
+}
+
+.full-width-table th {
+  background: #507D4F;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.full-width-table tr:nth-child(even) {
+  background: #f5f5f5;
+}
+
+.full-width-table tr:hover {
+  background: #e2e2e2;
+  cursor: pointer;
+}
+
+/* Bordes redondeados en tabla */
+.full-width-table th:first-child,
+.full-width-table td:first-child {
+  border-left: 3px solid #ddd;
+  border-radius: 10px 0 0 10px;
+}
+
+.full-width-table th:last-child,
+.full-width-table td:last-child {
+  border-right: 3px solid #ddd;
+  border-radius: 0 10px 10px 0;
+}
+
+/* Botones */
+.btn-primary,
+.btn-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  color: white;
+}
+
+.btn-primary {
+  background: #507D4F;
+}
+
+.btn-primary:hover {
+  background: #799c73;
+}
+
+.btn-download {
+  background: #CB0606;
+}
+
+.btn-download:hover {
+  background: #aa0505;
+}
+
+.btn-primary i,
+.btn-download i {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.btn-download {
+  background: #CB0606;
+  color: white;
+  padding: 8px 12px;
+  font-size: 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.3s;
+}
+
+.btn-download:hover {
+  background: #cb0606c0;
+  color: white;
+}
+
+.btn-download i {
+  font-size: 16px;
+}
+
+/* Centrar botones dentro de las celdas de la tabla */
+.center-buttons {
+  text-align: center;
+}
+
+.center-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  color: white;
+}
+
+.center-buttons .btn-primary {
+  background: #507D4F;
+}
+
+.center-buttons .btn-primary:hover {
+  background: #799c73;
+}
+
+.center-buttons .btn-download {
+  background: #CB0606;
+}
+
+.center-buttons .btn-download:hover {
+  background: #aa0505;
+}
+
+.center-buttons i {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.entries-per-page {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.entries-per-page label {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.entries-per-page select {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: #507D4F;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.pagination-button:disabled {
+  background-color: #d6d6d6;
+  cursor: not-allowed;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background-color: #6fa26e7e;
+}
+
+.pagination-button i {
+  font-size: 16px;
+}
+.filter-item {
+  display: flex;
+  flex-direction: column; /* Alineación vertical (label encima del botón) */
+  align-items: center; /* Centrado horizontal */
+  justify-content: center; /* Centrado vertical */
+}
+.btn-clear-filters {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #a4cc9d; /* Fondo gris claro */
+  border: 2px solid #ccc; /* Borde gris */
+  border-radius: 40%; /* Botón redondo */
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+}
+
+.btn-clear-filters i {
+  font-size: 28px;
+  color: #555; /* Color del ícono */
+}
+
+.btn-clear-filters:hover {
+  background-color: #e0e0e0; /* Fondo gris más oscuro */
+  border-color: #a8a8a8; /* Cambiar el color del borde al pasar el mouse */
+}
+
+.btn-clear-filters:active {
+  background-color: #d6d6d6; /* Fondo aún más oscuro al hacer clic */
+  border-color: #666; /* Borde más oscuro al hacer clic */
+}
+
+.no-data-message {
+  text-align: center;
+  color: #000000;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+}
+
+.no-data-message .icon-question {
+  margin-right: 8px;
+  font-size: 25px;
+  color: #bb4d4d;
+  vertical-align: middle;
+}

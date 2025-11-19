@@ -1,0 +1,115 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<div class="table-wrapper">
+
+  <h2 style="text-align: center; margin-bottom: 20px; font-size: 28px; font-weight: bold;">
+    <span style="
+      display: inline-block;
+      padding: 5px 15px;
+      background-color: #E0BF63;
+      color: #fff;
+      border-radius: 8px;
+      box-shadow: 1px 2px 5px rgba(0,0,0,0.2);
+      text-transform: uppercase;
+    ">
+      MARCO MULTIPLE - REALIZADO
+    </span>
+  </h2>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+    <input type="text"
+        placeholder="Buscar po Departamento, Codigo etc ..."
+        [(ngModel)]="searchText"
+        (ngModelChange)="filterDetalle()"
+        style="padding: 10px 15px; width: 550px; border-radius: 8px; border: 1px solid #ccc; font-weight: bold;">
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button (click)="seleccionarContenedor(1)"
+              style="padding: 10px 15px; background-color: #567B60; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; min-width: 120px;">
+        CAJA
+      </button>
+      <button (click)="seleccionarContenedor(2)"
+              style="padding: 10px 15px; background-color: #567B60; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; min-width: 120px;">
+        BOLSA
+      </button>
+      <button (click)="seleccionarContenedor(5)"
+              style="padding: 10px 15px; background-color: #567B60; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; min-width: 140px;">
+        CENTRO OPERATIVO
+      </button>
+      <button (click)="seleccionarContenedor(6)"
+              style="padding: 10px 15px; background-color: #567B60; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; min-width: 120px;">
+        CAJA EXTRA
+      </button>
+      <button (click)="seleccionarContenedor(7)"
+              style="padding: 10px 15px; background-color: #567B60; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; min-width: 140px;">
+        BOLSA JEFE AG
+      </button>
+    </div>
+  </div>
+
+    <div class="table-wrapper">
+      <table class="full-width-table">
+        <thead>
+          <tr>
+            <th>Nro.</th>
+            <th>Departamento</th>
+            <th>Municipio</th>
+            <th>Código Único</th>
+            <th *ngFor="let col of columnasMateriales">{{ col }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of paginatedDetalle; let i = index">
+            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+            <td>{{ item.nombre_departamento }}</td>
+            <td>{{ item.nombre_municipio }}</td>
+            <td>{{ item.codigo_unico }}</td>
+            <td *ngFor="let col of columnasMateriales">
+              <span [ngStyle]="{'color': item[col] ? 'black' : '#ff4d4d'}">
+                {{ item[col] ? item[col] : 'N/A' }}
+              </span>
+            </td>
+          </tr>
+          <tr *ngIf="filteredDetalle.length > 0" style="font-weight: bold; background-color: #f8d7da;">
+            <td colspan="4" style="text-align: center;">TOTAL</td>
+            <td *ngFor="let col of columnasMateriales">
+              {{ totalesMateriales[col] || 0 }}
+            </td>
+          </tr>
+          <tr *ngIf="filteredDetalle.length === 0">
+            <td [attr.colspan]="4 + columnasMateriales.length" class="no-data-message">
+              No se encontraron registros. ⚠️
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  <div class="pagination-container" *ngIf="filteredDetalle.length > 0">
+    <div class="entries-per-page">
+      <label for="itemsPerPage">MOSTRAR:</label>
+      <div class="select-wrapper">
+        <select id="itemsPerPage" [(ngModel)]="itemsPerPage" (change)="updatePagination()">
+          <option *ngFor="let opt of pageOptions" [value]="opt">{{ opt }}</option>
+        </select>
+      </div>
+      <span>de {{ filteredDetalle.length }} registros</span>
+    </div>
+    <div class="pagination-controls">
+      <button class="pagination-button" (click)="goToFirstPage()" [disabled]="currentPage === 1">
+        <i class="fa fa-angle-double-left"></i>
+      </button>
+      <button class="pagination-button" (click)="goToPreviousPage()" [disabled]="currentPage === 1">
+        <i class="fa fa-angle-left"></i>
+      </button>
+      <span>Página {{ currentPage }} de {{ totalPages }}</span>
+      <button class="pagination-button" (click)="goToNextPage()" [disabled]="currentPage === totalPages">
+        <i class="fa fa-angle-right"></i>
+      </button>
+      <button class="pagination-button" (click)="goToLastPage()" [disabled]="currentPage === totalPages">
+        <i class="fa fa-angle-double-right"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

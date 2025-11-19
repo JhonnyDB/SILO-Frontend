@@ -1,0 +1,115 @@
+
+
+<div class="footer">
+  <br><br>
+  <div class="container">
+      <div class="row">
+          <!-- Sección Sobre Nosotros -->
+          <div class="col-md-6 col-lg-3">
+              <div class="footer-about">
+                  <h3>Sobre Nosotros</h3>
+                  <!-- Redes Sociales -->
+                  <div class="footer-social">
+                      <a href="https://www.tiktok.com/@ine_bolivia"><i class="fab fa-tiktok"></i></a>
+                      <a href="https://www.facebook.com/ineboliviaoficial"><i class="fab fa-facebook-f"></i></a>
+                      <a href="https://www.youtube.com/@INEBoliviaOficial"><i class="fab fa-youtube"></i></a>
+                      <a href="https://www.instagram.com/ineboliviaoficial/"><i class="fab fa-instagram"></i></a>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Sección Contacto -->
+          <div class="col-md-6 col-lg-3">
+              <div class="footer-contact">
+                  <h3>Contáctanos</h3>
+                  <p><i class="fa fa-map-marker-alt"></i> Oficina Central La Paz: Avenida José Carrasco Nº 1391 (Miraflores)</p>
+                  <p><i class="fa fa-phone-alt"></i> + (591) 68106559</p>
+                  <p><i class="fa fa-envelope"></i> Correo electrónico: info&#64;ine.gob.bo</p>
+                  <p><i class="far fa-clock"></i> Lunes a Viernes <br> 08:30 a 12:30 - 14:30 a 18:30 </p>
+              </div>
+          </div>
+
+          <!-- Sección Productos -->
+          <div class="col-md-6 col-lg-3">
+              <div class="footer-links">
+                  <h3>Gestión del Sistema</h3>
+                  <a href="#/materiales/ingreso">Gestión de Materiales</a>
+                  <a href="#/movimientos/entrada">Entrada de Material</a>
+                  <a href="#/movimientos/salida">Salida de Material</a>
+                  <a href="#/despacho">Despacho</a>
+                  <a href="#/asignar_reasignar">Asignaciòn / Reasignaciòn</a>
+              </div>
+          </div>
+
+          <!-- Sección Proyectos e Imágenes -->
+          <div class="col-md-6 col-lg-3">
+              <div class="footer-project">
+                  <h3>Nuestros Servicios</h3>
+                  <a href="#/despacho"><img src="assets/transporte.avif" alt="Acer"></a>
+                  <a href="#/materiales/tipo"><img src="assets/materiales.jpg" alt="Advance"></a>
+                  <a href="#/materiales/ingreso"><img src="assets/gestion-de-almacen.jpg" alt="Apple"></a>
+                  <a href="#/movimientos/entrada"><img src="assets/gestion-de-materiales.jfif" alt="Dell"></a>
+                  <a href="#/movimientos/salida"><img src="assets/salida-de-material.jfif" alt="HP"></a>
+                  <a href="#/dashboard/indicadores"><img src="assets/gestion-de-clientes.jfif" alt="Huawei"></a>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div class="container footer-newsletter" style="font-size: 15px; color: #b2deb0;">
+    <p>¿Qué opinas de la página? Envíanos tus comentarios, Dudas, Observaciones etc.</p>
+    <br>
+    <div class="row form" style="font-size: 12px;">
+      <div class="col-sm-4">
+        <input [(ngModel)]="nombre"
+          name="nombre"
+          class="form-control"
+          placeholder="Tu Nombre"
+          style="font-size: 15px; font-weight: bold;"
+          [readonly]="true">
+
+      </div>
+      <div class="col-sm-4">
+        <select [(ngModel)]="tipoMensaje" name="tipoMensaje" class="form-control" style="font-size: 15px; font-weight: bold; color: #4c4c4c;">
+          <option value="" disabled selected style="font-size: 15px; font-weight: bold;">Tipo de Mensaje</option>
+          <option value="Observación" style="font-size: 15px; font-weight: bold;">Observación</option>
+          <option value="Corrección" style="font-size: 15px; font-weight: bold;">Corrección</option>
+          <option value="Sugerencia" style="font-size: 15px; font-weight: bold;">Sugerencia</option>
+          <option value="Felicitación" style="font-size: 15px; font-weight: bold;">Felicitación</option>
+        </select>
+      </div>
+      <div class="col-sm-4">
+        <button (click)="enviarComentario()" class="btn btn-success"><b>Enviar</b></button>
+      </div>
+    </div>
+    <br>
+    <textarea *ngIf="nombre && tipoMensaje"
+              [(ngModel)]="comentario"
+              name="comentario"
+              class="form-control"
+              rows="3"
+              placeholder="Escribe tu comentario aquí..."
+              style="font-size: 15px; font-weight: bold;">
+    </textarea>
+  </div>
+
+  <div class="copyright">
+      <div class="container">
+          <div class="row align-items-center">
+              <div class="col-md-6">
+                  <div class="copy-text">
+                      <p >©2025 INE – Instituto Nacional de Estadística</p>
+                  </div>
+              </div>
+              <div class="col-md-6">
+                  <div class="copy-menu">
+                      <a href="https://www.ine.gob.bo/">Nosotros</a>
+                      <a href="https://www.ine.gob.bo/index.php/terminos-y-condiciones/">Términos y Condiciones</a>
+                      <a href="https://www.ine.gob.bo/index.php/event/estadisticas-de-participacion-politica-fuente-registro-administrativo-al-2020/">Política de Privacidad</a>
+                      <a href="https://www.ine.gob.bo/index.php/oficinas-departamentales/">Contacto</a>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+.container {
+  font-family: 'Montserrat', sans-serif;
+}
+
+h2 {
+  font-size: 2.5rem;
+  color: #000000;
+  font-weight: bold;
+}
+
+.card {
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-icon {
+  position: absolute;
+  top: 10px;
+  right: 50px;
+  font-size: 20rem;
+  color: #2da833;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #333;
+}
+
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table th {
+  background-color: #2da833;
+  color: white;
+  font-weight: 600;
+}
+
+.btn {
+  font-size: 1rem;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: white;
+}
+
+.btn-warning:hover {
+  background-color: #e0a800;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c82333;
+}

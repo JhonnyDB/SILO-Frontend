@@ -1,0 +1,186 @@
+<div class="container">
+  <h2 class="title">Lista de Salidas</h2>
+  <div class="content">
+    <div class="filters">
+      <div class="filter-header">
+        <h3><i class="fa fa-search"></i> BUSCAR ...</h3>
+      </div>
+      <div class="filter-item">
+        <input
+          type="text"
+          id="searchText"
+          [(ngModel)]="searchText"
+          (input)="filtrarEntradas()"
+          placeholder="Buscar por Código, Formulario... etc."
+        />
+      </div>
+      <br><br>
+      <div class="filter-row">
+        <div class="filter-item">
+          <label for="fechaInicio">FECHA INICIO:</label>
+          <input
+            type="date"
+            id="fechaInicio"
+            [(ngModel)]="fechaInicio"
+            (change)="filtrarEntradas()"
+          />
+        </div>
+        <div class="filter-item">
+          <label for="fechaFin">FECHA FIN:</label>
+          <input
+            type="date"
+            id="fechaFin"
+            [(ngModel)]="fechaFin"
+            (change)="filtrarEntradas()"
+          />
+        </div>
+        <div class="filter-item">
+          <label for="fechaFin">LIMPIAR</label>
+          <button
+            class="btn-clear-filters"
+            (click)="limpiarFechas()"
+            title="Limpiar fechas"
+          >
+            <i class="fa fa-eraser"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table class="full-width-table">
+        <thead>
+          <tr>
+            <th>Nro.</th>
+            <th>Número de Formulario</th>
+            <th>Usuario Despachante</th>
+            <th>Usuario Receptor</th>
+            <th>Fecha de Salida</th>
+            <th>Departamento</th>
+            <th>Motivo</th>
+            <th>Codigo Reingreso</th>
+            <th>PDF Reingreso</th>
+            <th>PDF Salida</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let entrada of paginatedEntradas; let i = index">
+            <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+            <td>{{ entrada['codigo_formulario'] }}</td>
+            <td>{{ entrada['nombre_usuario'] }}</td>
+            <td>{{ entrada['nombre_usuario_receptor'] }}</td>
+            <td>{{ entrada['fecha_solicitud'] | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ entrada['nombre_departamento'] }}</td>
+            <td>{{ entrada['motivo'] }}</td>
+            <td>
+              <ng-container *ngIf="entrada['reingresos_asociados']?.length > 0; else noReingreso">
+                <span *ngFor="let r of entrada['reingresos_asociados']; let last = last">
+                  {{ r }}<span *ngIf="!last">, </span>
+                </span>
+              </ng-container>
+              <ng-template #noReingreso>
+                <span style="
+                  background-color: #fff3cd;
+                  color: #856404;
+                  font-weight: bold;
+                  padding: 8px 16px;
+                  border-radius: 4px;
+                  display: inline-block;
+                ">N/A</span>
+              </ng-template>
+            </td>
+            <td>
+              <ng-container *ngIf="entrada['reingresos_asociados']?.length > 0; else noReingresoPDF">
+                <ng-container *ngFor="let r of entrada['reingresos_asociados']">
+                  <button
+                    (click)="abrirPdfReingreso(r)"
+                    style="
+                      background: linear-gradient(135deg, #d4edda, #d4edda);
+                      color: #155724;
+                      font-weight: bold;
+                      font-size: 15px;
+                      padding: 6px 12px;
+                      margin: 2px;
+                      border: none;
+                      border-radius: 6px;
+                      cursor: pointer;
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 6px;
+                      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+                    ">
+                    <i class="fa fa-file-pdf"></i> PDF
+                  </button>
+                </ng-container>
+              </ng-container>
+              <ng-template #noReingresoPDF>
+                <span style="
+                  background-color: #fff3cd;
+                  color: #856404;
+                  font-weight: bold;
+                  padding: 8px 16px;
+                  border-radius: 4px;
+                  display: inline-block;
+                ">N/A</span>
+              </ng-template>
+            </td>
+            <td class="center-buttons">
+              <a [href]="entrada['url_pdf']" target="_blank" class="btn btn-download">
+                <i class="fa fa-file-pdf"></i> PDF
+              </a>
+              <button (click)="verMateriales(entrada)"
+                      style="
+                        margin-top: 20px;
+                        background: linear-gradient(135deg, #ffeebd, #ffeebd);
+                        color: #5b5b5b;
+                        font-weight: bold;
+                        font-size: 15px;
+                        padding: 8px 14px;
+                        border: none;
+                        border-radius: 6px;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 6px;
+                        box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+                      ">
+                <i class="fa fa-box"></i> MATERIALES
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="paginatedEntradas.length === 0">
+            <td colspan="10" class="no-data-message">
+              <i class="fa fa-question-circle icon-question"></i>
+              No se encontraron registros de salidas de material.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <br>
+      <div class="pagination-container">
+        <div class="entries-per-page">
+          <label for="entriesPerPage">MOSTRAR:</label>
+          <div class="select-wrapper">
+            <select id="entriesPerPage" [(ngModel)]="numberToShow" (change)="updatePagination()">
+              <option *ngFor="let option of pageOptions" [value]="option">{{ option }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="pagination-controls">
+          <button class="pagination-button" (click)="goToFirstPage()" [disabled]="currentPage === 1" title="Primera página">
+            <i class="fa fa-angle-double-left"></i>
+          </button>
+          <button class="pagination-button" (click)="goToPreviousPage()" [disabled]="currentPage === 1" title="Página anterior">
+            <i class="fa fa-angle-left"></i>
+          </button>
+          <button class="pagination-button" (click)="goToNextPage()" [disabled]="currentPage === totalPages" title="Página siguiente">
+            <i class="fa fa-angle-right"></i>
+          </button>
+          <button class="pagination-button" (click)="goToLastPage()" [disabled]="currentPage === totalPages" title="Última página">
+            <i class="fa fa-angle-double-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<br>

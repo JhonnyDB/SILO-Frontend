@@ -1,0 +1,169 @@
+<div class="container">
+  <h2 class="title">Lista de Asignaciones</h2>
+  <div class="content">
+    <div class="filters">
+      <div class="filter-header">
+        <h3><i class="fa fa-search"></i> BUSCAR ...</h3>
+      </div>
+
+      <!-- Campo de búsqueda de texto -->
+      <div class="filter-item">
+        <input
+          type="text"
+          id="searchText"
+          [(ngModel)]="searchText"
+          (input)="filtrarAsignaciones()"
+          placeholder="Buscar por Departamento, Dispositivo... etc."
+        />
+      </div>
+
+      <br><br>
+
+      <!-- Filtros por rango de fechas -->
+      <div class="filter-row">
+        <div class="filter-item">
+          <label for="fechaInicio">FECHA INICIO:</label>
+          <input
+            type="date"
+            id="fechaInicio"
+            [(ngModel)]="fechaInicio"
+            (change)="filtrarAsignaciones()"
+          />
+        </div>
+        <div class="filter-item">
+          <label for="fechaFin">FECHA FIN:</label>
+          <input
+            type="date"
+            id="fechaFin"
+            [(ngModel)]="fechaFin"
+            (change)="filtrarAsignaciones()"
+          />
+        </div>
+        <div class="filter-item">
+          <label for="fechaFin">LIMPIAR</label>
+          <button
+            class="btn-clear-filters"
+            (click)="limpiarFechas()"
+            title="Limpiar fechas"
+          >
+            <i class="fa fa-eraser"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="full-width-table">
+        <thead>
+          <tr>
+            <th>Nro.</th>
+            <th>Departamento</th>
+            <th>Ver Detalle</th>
+            <th>Estado</th>
+            <th>Nombre Completo</th>
+            <th>Cargo</th>
+            <th>Cedula de Identidad</th>
+            <th>Acta de Asignacion</th>
+            <th>Ultima Asignacion</th>
+            <th>Respaldo, Foto, Acta de Asignacion</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let asignacion of paginatedAsignaciones; let i = index">
+            <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+            <td>{{ asignacion['departamento'] || 'N/A' }}</td>
+            <td>
+              <button (click)="verDetalle(asignacion)" 
+                      style="display: flex; align-items: center; gap: 6px; background: none; border: none; cursor: pointer; padding: 0; font-size: 15px; font-weight: bold; color:#333;">
+                <i class="fa fa-eye" 
+                  style="background-color: #bb3c3c; color: white; padding: 8px; border-radius: 10px; font-size: 15px;">
+                </i>
+                <span>Ver</span>
+              </button>
+            </td>
+            <td>
+              <span [ngClass]="getEstadoClass(asignacion['estado_asignacion'])">
+                {{ asignacion['estado_asignacion'] || 'N/A' }}
+              </span>
+            </td>
+            <td>{{ asignacion['usuario'] || 'N/A' }}</td>
+            <td>{{ asignacion['cargo'] || 'N/A' }}</td>
+            <td>{{ asignacion['ci'] || 'N/A' }}</td>
+            <td>
+              <button class="btn-pdf-report" 
+                      (click)="descargarPDF(asignacion.id_usuario, asignacion.estado_asignacion)">
+                <i class="fa fa-file-pdf"></i> PDF
+              </button>
+            </td>
+            <td>{{ asignacion['fecha_de_modificacion'] ? (asignacion['fecha_de_modificacion'] | date: 'dd/MM/yyyy') : 'N/A' }}</td>
+            <td class="center-buttons">
+              <label *ngIf="!asignacion.documento_subido" for="file-upload-{{i}}" class="btn-upload">
+                <i class="fa fa-upload"></i><i class="fa-solid fa-plus"></i>
+              </label>
+              <input *ngIf="!asignacion.documento_subido" type="file" id="file-upload-{{i}}" class="file-upload-input" (change)="onFileSelected($event, asignacion)" />
+              <div *ngIf="asignacion.documento_subido" class="button-group">
+                <button (click)="descargarRespaldo(asignacion.id_usuario)" class="btn-download_respaldo">
+                  <i class="fa fa-download" style="font-weight: bold;"></i>
+                </button>
+                <button (click)="borrarRespaldo(asignacion.id_usuario)" class="btn-delete_respaldo">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </div>
+            </td>
+            <td class="upload-buttons">
+              <button class="btn-reasignar" (click)="openReasignarModal(asignacion)"
+                      [disabled]="asignacion.estado_asignacion === 'DEVUELTO'"
+                      [ngClass]="{'disabled-button': asignacion.estado_asignacion === 'DEVUELTO'}">
+                Reasignar
+              </button>
+            </td>
+            <td class="upload-buttons">
+              <button class="btn-devolucion" (click)="devolucion(asignacion)"
+                      [disabled]="asignacion.estado_asignacion === 'DEVUELTO'"
+                      [ngClass]="{'disabled-button': asignacion.estado_asignacion === 'DEVUELTO'}">
+                Devolver
+              </button>
+            </td>
+          </tr>
+              <tr *ngIf="paginatedAsignaciones.length === 0">
+                <td colspan="14" class="no-data-message">
+                  <i class="fa fa-question-circle icon-question"></i>
+                  No se encontraron registros de asignaciones de material.
+                </td>
+              </tr>
+        </tbody>
+      </table>
+
+      <div class="pagination-wrapper" *ngIf="paginatedAsignaciones.length > 0">
+        <div class="entries-per-page">
+          <label for="entriesPerPage">MOSTRAR:</label>
+          <div class="select-wrapper">
+            <select id="entriesPerPage" [(ngModel)]="numberToShow" (change)="updatePagination()">
+              <option *ngFor="let option of pageOptions" [value]="option">{{ option }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="pagination-container">
+          <div class="pagination-controls">
+            <button class="pagination-button" (click)="goToFirstPage()" [disabled]="currentPage === 1" title="Primera página">
+              <i class="fa fa-angle-double-left"></i>
+            </button>
+            <button class="pagination-button" (click)="goToPreviousPage()" [disabled]="currentPage === 1" title="Página anterior">
+              <i class="fa fa-angle-left"></i>
+            </button>
+            <button class="pagination-button" (click)="goToNextPage()" [disabled]="currentPage === totalPages" title="Página siguiente">
+              <i class="fa fa-angle-right"></i>
+            </button>
+            <button class="pagination-button" (click)="goToLastPage()" [disabled]="currentPage === totalPages" title="Última página">
+              <i class="fa fa-angle-double-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<br>

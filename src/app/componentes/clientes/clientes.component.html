@@ -1,0 +1,132 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<br>
+
+<h2 class="text-center mb-4 display-4">Gestión de Clientes</h2>
+
+<div class="container mt-5">
+
+  <!-- Formulario para Agregar/Editar Cliente -->
+  <form [formGroup]="clienteForm" (ngSubmit)="saveCliente()" class="mb-4">
+    <div class="card p-4 position-relative">
+      <div class="form-icon">
+        <i class="fas fa-user"></i>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="nombres" class="h5">Nombres:</label>
+          <input
+            type="text"
+            formControlName="nombres"
+            class="form-control"
+            id="nombres"
+            placeholder="Ingrese los nombres del cliente"
+          />
+        </div>
+        <br>
+        <div class="form-group col-md-6">
+          <label for="apellido_paterno" class="h5">Apellido Paterno:</label>
+          <input
+            type="text"
+            formControlName="apellido_paterno"
+            class="form-control"
+            id="apellido_paterno"
+            placeholder="Ingrese el apellido paterno del cliente"
+          />
+        </div>
+        <br>
+        <div class="form-group col-md-6">
+          <label for="apellido_materno" class="h5">Apellido Materno:</label>
+          <input
+            type="text"
+            formControlName="apellido_materno"
+            class="form-control"
+            id="apellido_materno"
+            placeholder="Ingrese el apellido materno del cliente"
+          />
+        </div>
+        <br>
+        <div class="form-group col-md-6">
+          <label for="nro_de_documento" class="h5">Número de Documento:</label>
+          <input
+            type="text"
+            formControlName="nro_de_documento"
+            class="form-control"
+            id="nro_de_documento"
+            placeholder="Ingrese el número de documento"
+          />
+        </div>
+        <br>
+        <div class="form-group col-md-6">
+          <label for="correo" class="h5">Correo:</label>
+          <input
+            type="email"
+            formControlName="correo"
+            class="form-control"
+            id="correo"
+            placeholder="Ingrese el correo del cliente"
+          />
+        </div>
+        <br>
+        <div class="form-group col-md-6">
+          <label for="telefono" class="h5">Teléfono:</label>
+          <input
+            type="text"
+            formControlName="telefono"
+            class="form-control"
+            id="telefono"
+            placeholder="Ingrese el teléfono del cliente"
+          />
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary btn-lg" [disabled]="clienteForm.invalid">Guardar Cliente</button>
+        <button type="button" class="btn btn-secondary btn-lg ml-3" (click)="resetForm()">Cancelar</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Tabla de Clientes -->
+  <div class="card mt-4">
+    <div class="card-body">
+      <h5 class="card-title display-5 mb-3">Lista de Clientes</h5>
+      <p class="card-text mb-4">
+        Aquí puedes ver y administrar los clientes registrados en el sistema.
+      </p>
+      <table class="table table-bordered mt-3 text-center">
+        <thead class="thead-light">
+          <tr>
+            <th class="h6">ID</th>
+            <th class="h6">Nombre Completo</th>
+            <th class="h6">Número de Documento</th>
+            <th class="h6">Correo</th>
+            <th class="h6">Teléfono</th>
+            <th class="h6">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cliente of clientes">
+            <td>{{ cliente.id_cliente }}</td>
+            <td>{{ cliente.nombre_completo }}</td> <!-- Usar nombre_completo -->
+            <td>{{ cliente.nro_de_documento }}</td>
+            <td>{{ cliente.correo }}</td>
+            <td>{{ cliente.telefono }}</td>
+            <td class="d-flex justify-content-around">
+              <button (click)="editCliente(cliente)" class="btn btn-warning btn-sm">
+                <i class="fas fa-edit"></i> Editar
+              </button>
+              <button (click)="deleteCliente(cliente.id_cliente)" class="btn btn-danger btn-sm ml-2">
+                <i class="fas fa-trash-alt"></i> Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<app-footer></app-footer>

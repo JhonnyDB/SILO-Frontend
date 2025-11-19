@@ -1,0 +1,190 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    z-index: 1;
+
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+    flex: 0 0 auto;
+}
+
+.logo {
+    height: 60px;
+    width: auto;
+}
+
+.title {
+    flex: 1;
+    margin-top: 20px;
+    color: #507D4F;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.logout-button {
+    background-color: #7d4f4f;
+    color: #fff;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.logout-button:hover {
+    background-color: #a8d5ae;
+}
+
+
+/* Contenedor de la campanita */
+/* Contenedor de la campanita */
+.notification-container {
+  margin-left: 20px; /* Espacio entre la campanita y el logotipo */
+  margin-right: 20px; /* Espacio entre la campanita y el botón de cerrar sesión */
+}
+
+/* Estilos del botón de la campanita */
+.notification-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Estilos del número de alertas */
+.notification-badge {
+  font-size: 15px; /* Tamaño del número */
+  font-weight: bold;
+  color: white;
+  padding: 0.2em 0.5em;
+  background-color: #ff0000; /* Fondo rojo para la alerta */
+  border-radius: 50%; /* Hacer el fondo redondo */
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3); /* Sombra alrededor del número */
+}
+
+/* Estilos del botón de cerrar sesión */
+.logout-button {
+  background-color: #567B60;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 10px; /* Agregar un margen al botón de cerrar sesión */
+}
+
+.logout-button:hover {
+  background-color: #85ad85;
+}
+/* Cambiar color del icono de la campanita */
+.notification-icon {
+  color: #000000a4; /* El color que prefieras (ej. amarillo) */
+}
+
+/* También puedes cambiar el color cuando el usuario pasa el mouse por encima */
+.notification-button:hover .notification-icon {
+  color: #567B60; /* Color cuando se pasa el mouse (ej. naranja) */
+}
+
+/* Estilos para la lista de materiales */
+ul {
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  padding: 12px 15px;
+  background-color: #f8f9fa;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+li:hover {
+  background-color: #e9ecef;
+}
+
+/* Resaltar el texto de color dependiendo del stock */
+li span {
+  font-weight: bold;
+}
+
+li span[style*="color: #dc3545"] {
+  color: #dc3545 !important; /* Rojo para stock bajo */
+}
+
+li span[style*="color: #ffc107"] {
+  color: #ffc107 !important; /* Amarillo para stock moderado */
+}
+
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.spinner {
+  border: 8px solid #f3f3f3; /* Fondo del spinner */
+  border-top: 8px solid #507D4F; /* Color del spinner */
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-overlay p {
+  color: white;
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .logo-container {
+    display: none;
+  }
+
+  .title {
+    text-align: left;         /* Alineado a la izquierda */
+    margin-left: 10px;        /* Ocupa espacio del logo */
+    color: #567B60;
+    font-size: 35px;
+    font-weight: bold;
+  }
+
+  .title span {
+    display: none;            /* Oculta "ENTORNO DE PRUEBAS" */
+  }
+}

@@ -1,0 +1,43 @@
+<nav class="navbar">
+  <!-- Botón hamburguesa -->
+  <button class="hamburger" (click)="toggleMenu()">
+    ☰ ㅤㅤ Desplegar Menu
+  </button>
+
+  <!-- Menú principal -->
+  <ul class="menu" [class.responsive]="isMenuOpen">
+    <li *ngFor="let menu of menus; let i = index" class="menu-item">
+      <!-- Menú sin submenús -->
+      <a *ngIf="!menu.submenus || menu.submenus.length === 0" [routerLink]="menu.ruta" class="menu-link">
+        <i [ngClass]="menu.icono"></i>
+        {{ menu.descripcion_del_menu }}
+      </a>
+
+      <!-- Menú con submenús -->
+      <div
+        *ngIf="menu.submenus && menu.submenus.length > 0"
+        class="menu-link submenu-toggle"
+        (click)="toggleSubmenu(i)"
+      >
+        <i [ngClass]="menu.icono"></i>
+        {{ menu.descripcion_del_menu }}
+        <span class="arrow" [class.open]="openedSubmenuIndex === i"></span>
+      </div>
+
+      <!-- Submenú animado -->
+      <ul
+        *ngIf="menu.submenus && menu.submenus.length > 0"
+        class="submenu"
+        [class.expand]="openedSubmenuIndex === i"
+      >
+        <li *ngFor="let submenu of menu.submenus" class="submenu-item">
+          <a [routerLink]="submenu.ruta" class="submenu-link">
+            <i [ngClass]="submenu.icono" class="me-2"></i>
+            {{ submenu.descripcion_del_menu }}
+          </a>
+        </li>
+      </ul>
+    </li>
+
+  </ul>
+</nav>

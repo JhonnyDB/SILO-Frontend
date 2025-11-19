@@ -1,0 +1,2446 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<div class="contenedor-indicadores">
+
+  <div class="lista-indicadores">
+      <div class="buscador-indicadores">
+      <div class="icono-buscar">
+        <i class="fa fa-search"></i>
+      </div>
+      <input
+        type="text"
+        placeholder="Buscar indicador..."
+        [(ngModel)]="filtro"
+      />
+      <div class="icono-reset" (click)="selectedIndicator = null" title="Deseleccionar">
+        <i class="fa-solid fa-house"></i>
+      </div>
+    </div>
+
+    <figure
+      *ngFor="let indicator of indicadoresFiltrados"
+      [ngClass]="{ 'night': indicator.isNight }"
+      (click)="selectIndicator(indicator)"
+    >
+      <img [src]="indicator.image" [alt]="indicator.title" />
+      <figcaption>{{ indicator.title }}</figcaption>
+    </figure>
+    <div class="mensaje-no-indicadores" *ngIf="indicadoresFiltrados.length === 0">
+      <i class="fa fa-exclamation-circle icono-advertencia"></i><p>No se encontraron indicadores para Seleccionar.</p>
+    </div>
+  </div>
+
+      <div class="detalle-indicador" *ngIf="selectedIndicator; else seleccionaUno">
+        <div class="tarjeta-indicador">
+          <h2>{{ selectedIndicator.title }}</h2>
+          <div class="contenido-indicador">
+            <div class="texto-indicador">
+              <div class="alineado-izquierda">
+                <div class="subtitulo-datos">Descripcion:</div>
+                  <p class="descripcion-indicador" [innerHTML]="selectedIndicator.description"></p>
+                </div>
+            </div>
+
+            <div class="grafico-indicador" *ngIf="selectedIndicator && (selectedIndicator.id === 1 || selectedIndicator.id === 2 || selectedIndicator.id === 3 || selectedIndicator.id === 4
+              || selectedIndicator.id === 5 || selectedIndicator.id === 6 || selectedIndicator.id === 7 || selectedIndicator.id === 8 || selectedIndicator.id === 9 || selectedIndicator.id === 10 || selectedIndicator.id === 11
+              || selectedIndicator.id === 12 || selectedIndicator.id === 13 || selectedIndicator.id === 14 || selectedIndicator.id === 15 || selectedIndicator.id === 16 || selectedIndicator.id === 17 || selectedIndicator.id === 18
+              || selectedIndicator.id === 19 || selectedIndicator.id === 20 || selectedIndicator.id === 21 || selectedIndicator.id === 22 || selectedIndicator.id === 23 || selectedIndicator.id === 24 || selectedIndicator.id === 25
+              || selectedIndicator.id === 26 || selectedIndicator.id === 27 || selectedIndicator.id === 28 || selectedIndicator.id === 29 || selectedIndicator.id === 31 || selectedIndicator.id === 32 || selectedIndicator.id === 33)">
+            <div class="grafico-container-horizontal">
+                          <div *ngIf="cajasCompletas !== null" class="cajas-info-box">
+                          <i class="fas fa-box icono-caja"></i>
+                            <div class="texto-cajas">
+                              <strong>
+                                {{
+                                      selectedIndicator?.id === 1
+                                    ? 'Cantidad de materiales Unicos para armar cajas:'
+                                    : selectedIndicator?.id === 2
+                                    ? 'Cajas pendientes por armar:'
+                                    : selectedIndicator?.id === 3
+                                    ? 'Materiales Registrados para el armado de cajas:'
+                                    : selectedIndicator?.id === 4
+                                    ? 'Cantidad total de cajas: '
+                                    : selectedIndicator?.id === 5
+                                    ? 'Cantidad de cajas registradas como ENVIO: '
+                                    : selectedIndicator?.id === 6
+                                    ? 'Cantidad de cajas registradas como RECEPCION: '
+                                    : selectedIndicator?.id === 7
+                                    ? 'Cantidad de cajas registradas: '
+                                    : selectedIndicator?.id === 8
+                                    ? 'Cantidad de materiales utilizados: '
+                                    : selectedIndicator?.id === 9
+                                    ? 'Cantidad de tablets registradas: '
+                                    : selectedIndicator?.id === 10
+                                    ? 'Cantidad de tablets asignadas actualmente: '
+                                    : selectedIndicator?.id === 11
+                                    ? 'Cantidad recepcionadas por municipio: '
+                                    : selectedIndicator?.id === 12
+                                    ? 'Jefes Agropecuarios que Recepcionaron: '
+                                    : selectedIndicator?.id === 13
+                                    ? 'Empadronadores que Recepcionaron: '
+                                    : selectedIndicator?.id === 14
+                                    ? 'Cajas que retornaron: '
+                                    : selectedIndicator?.id === 15
+                                    ? 'Numero de departamentos: '
+                                    : selectedIndicator?.id === 17
+                                    ? 'Numero de departamentos: '
+                                    : selectedIndicator?.id === 18
+                                    ? 'Cajas Planificadas: '
+                                    : selectedIndicator?.id === 19
+                                    ? 'Cajas Enviadas: '
+                                    : selectedIndicator?.id === 20
+                                    ? 'Materiales total: '
+                                    : selectedIndicator?.id === 21
+                                    ? 'Materiales total: '
+                                    : selectedIndicator?.id === 22
+                                    ? 'Materiales total: '
+                                    : selectedIndicator?.id === 23
+                                    ? 'Materiales total: '
+                                    : selectedIndicator?.id === 24
+                                    ? 'Materiales total: '
+                                    : selectedIndicator?.id === 25
+                                    ? 'Materiales total: '
+                                    : selectedIndicator?.id === 26
+                                    ? 'Materiales total: '
+                                    : selectedIndicator?.id === 27
+                                    ? 'Materiales total: '
+                                    : selectedIndicator?.id === 28
+                                    ? 'Materiales total: '
+                                    : selectedIndicator?.id === 29
+                                    ? 'Materiales total: '
+                                    : selectedIndicator?.id === 31
+                                    ? 'Cantidad de cajas registradas como RECEPCION: '
+                                    : selectedIndicator?.id === 32
+                                    ? 'Cantidad de cajas registradas como RECEPCION: '
+                                    : selectedIndicator?.id === 33
+                                    ? 'Cantidad de bolsas registradas como RECEPCION: '
+                                    : ''
+                                }}
+                              </strong>
+                            {{ cajasCompletas }}
+                          </div>
+                      </div>
+                      <div class="grafico-box">
+                <div class="grafico-con-leyenda">
+
+                  <div *ngIf="selectedIndicator?.id === 20" style="margin-top: 40px; display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <label for="departamentoSelect">Seleccionar Departamento:</label>
+                    <select id="departamentoSelect" [(ngModel)]="departamentoSeleccionado" (change)="cargarIndicador20()" class="form-select" style="font-weight: bold;">
+                      <option style="font-weight: bold;" [ngValue]="0">-- Todos los Departamentos --</option>
+                      <option style="font-weight: bold;" *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento">
+                        {{ dep.nombre_departamento }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <div *ngIf="selectedIndicator?.id === 21" style="margin-top: 40px; display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <label for="departamentoSelect">Seleccionar Departamento:</label>
+                    <select id="departamentoSelect" [(ngModel)]="departamentoSeleccionado" (change)="cargarIndicador21()" class="form-select" style="font-weight: bold;">
+                      <option style="font-weight: bold;" [ngValue]="0">-- Todos los Departamentos --</option>
+                      <option style="font-weight: bold;" *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento">
+                        {{ dep.nombre_departamento }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <div *ngIf="selectedIndicator?.id === 22" style="margin-top: 40px; display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <label for="departamentoSelect">Seleccionar Departamento:</label>
+                    <select id="departamentoSelect" [(ngModel)]="departamentoSeleccionado" (change)="cargarIndicador22()" class="form-select" style="font-weight: bold;">
+                      <option style="font-weight: bold;" [ngValue]="0">-- Todos los Departamentos --</option>
+                      <option style="font-weight: bold;" *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento">
+                        {{ dep.nombre_departamento }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <div *ngIf="selectedIndicator?.id === 23" style="margin-top: 40px; display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <label for="departamentoSelect">Seleccionar Departamento:</label>
+                    <select id="departamentoSelect" [(ngModel)]="departamentoSeleccionado" (change)="cargarIndicador23()" class="form-select" style="font-weight: bold;">
+                      <option style="font-weight: bold;" [ngValue]="0">-- Todos los Departamentos --</option>
+                      <option style="font-weight: bold;" *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento">
+                        {{ dep.nombre_departamento }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <div *ngIf="selectedIndicator?.id === 24" style="margin-top: 40px; display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <label for="departamentoSelect">Seleccionar Departamento:</label>
+                    <select id="departamentoSelect" [(ngModel)]="departamentoSeleccionado" (change)="cargarIndicador24()" class="form-select" style="font-weight: bold;">
+                      <option style="font-weight: bold;" [ngValue]="0">-- Todos los Departamentos --</option>
+                      <option style="font-weight: bold;" *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento">
+                        {{ dep.nombre_departamento }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <div *ngIf="selectedIndicator?.id === 25" style="margin-top: 40px; display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <label for="departamentoSelect">Seleccionar Departamento:</label>
+                    <select id="departamentoSelect" [(ngModel)]="departamentoSeleccionado" (change)="cargarIndicador25()" class="form-select" style="font-weight: bold;">
+                      <option style="font-weight: bold;" [ngValue]="0">-- Todos los Departamentos --</option>
+                      <option style="font-weight: bold;" *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento">
+                        {{ dep.nombre_departamento }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <div *ngIf="selectedIndicator?.id === 26" style="margin-top: 40px; display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <label for="departamentoSelect">Seleccionar Departamento:</label>
+                    <select id="departamentoSelect" [(ngModel)]="departamentoSeleccionado" (change)="cargarIndicador26()" class="form-select" style="font-weight: bold;">
+                      <option style="font-weight: bold;" [ngValue]="0">-- Todos los Departamentos --</option>
+                      <option style="font-weight: bold;" *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento">
+                        {{ dep.nombre_departamento }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <div *ngIf="selectedIndicator?.id === 27" style="margin-top: 40px; display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <label for="departamentoSelect">Seleccionar Departamento:</label>
+                    <select id="departamentoSelect" [(ngModel)]="departamentoSeleccionado" (change)="cargarIndicador27()" class="form-select" style="font-weight: bold;">
+                      <option style="font-weight: bold;" [ngValue]="0">-- Todos los Departamentos --</option>
+                      <option style="font-weight: bold;" *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento">
+                        {{ dep.nombre_departamento }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <div *ngIf="selectedIndicator?.id === 28" style="margin-top: 40px; display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <label for="departamentoSelect">Seleccionar Departamento:</label>
+                    <select id="departamentoSelect" [(ngModel)]="departamentoSeleccionado" (change)="cargarIndicador28()" class="form-select" style="font-weight: bold;">
+                      <option style="font-weight: bold;" [ngValue]="0">-- Todos los Departamentos --</option>
+                      <option style="font-weight: bold;" *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento">
+                        {{ dep.nombre_departamento }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <div *ngIf="selectedIndicator?.id === 29" style="margin-top: 40px; display: flex; align-items: center; gap: 10px; font-weight: bold;">
+                    <label for="departamentoSelect">Seleccionar Departamento:</label>
+                    <select id="departamentoSelect" [(ngModel)]="departamentoSeleccionado" (change)="cargarIndicador28()" class="form-select" style="font-weight: bold;">
+                      <option style="font-weight: bold;" [ngValue]="0">-- Todos los Departamentos --</option>
+                      <option style="font-weight: bold;" *ngFor="let dep of departamentos" [ngValue]="dep.id_departamento">
+                        {{ dep.nombre_departamento }}
+                      </option>
+                    </select>
+                  </div>
+
+                <ngx-charts-gauge
+                  *ngIf="selectedIndicator?.id === 1"
+                  [results]="gaugeDataAlm"
+                  [min]="0" [max]="100"
+                  [units]="'%'"
+                  [angleSpan]="200" [startAngle]="-100"
+                  [showAxis]="true"
+                  [margin]="[80,10,10,10]"
+                  [animations]="true"
+                  [colorScheme]="colorScheme"
+                  [customColors]="customColorsAlm"
+                  [view]="view">
+                </ngx-charts-gauge>
+
+                  <div class="leyenda-personalizada" *ngIf="selectedIndicator?.id === 1">
+                    <div *ngFor="let item of customColorsAlm" class="leyenda-item">
+                      <span class="color-circulo" [style.background-color]="item.value"></span>
+                      <span class="leyenda-texto">{{ item.name }}</span>
+                    </div>
+                  </div>
+
+          <div class="graficos-fila-indicador1">
+
+            <div class="grafico-con-leyenda" *ngIf="selectedIndicator?.id !== 15 && selectedIndicator?.id !== 17">
+              <ngx-charts-gauge
+                [results]="gaugeData"
+                [min]="0" [max]="100" [units]="'%'"
+                [angleSpan]="200" [startAngle]="-100"
+                [showAxis]="true" [margin]="[80,10,10,10]"
+                [animations]="true"
+                [colorScheme]="colorScheme"
+                [customColors]="customColors"
+                [view]="view">
+              </ngx-charts-gauge>
+
+              <div class="leyenda-personalizada" *ngIf="selectedIndicator?.id !== 15 && selectedIndicator?.id !== 17 && selectedIndicator?.id !== 1 && selectedIndicator?.id !== 7 && selectedIndicator?.id !== 9
+              && selectedIndicator?.id !== 18">
+                <div *ngFor="let item of customColors" class="leyenda-item">
+                  <span class="color-circulo" [style.background-color]="item.value"></span>
+                  <span class="leyenda-texto">{{ item.name }}</span>
+                </div>
+              </div>
+
+              <div class="leyenda-personalizada" *ngIf="selectedIndicator?.id === 1">
+                <div *ngFor="let item of customColors" class="leyenda-item">
+                  <span class="color-circulo" [style.background-color]="item.value"></span>
+                  <span class="leyenda-texto">{{ item.name }}</span>
+                </div>
+              </div>
+
+              <div class="leyenda-personalizada" *ngIf="selectedIndicator?.id === 7">
+                <div *ngFor="let item of customColors" class="leyenda-item">
+                  <span class="color-circulo" [style.background-color]="item.value"></span>
+                  <span class="leyenda-texto">{{ item.name }}</span>
+                </div>
+              </div>
+
+              <div class="leyenda-personalizada" *ngIf="selectedIndicator?.id === 9">
+                <div *ngFor="let item of customColors" class="leyenda-item">
+                  <span class="color-circulo" [style.background-color]="item.value"></span>
+                  <span class="leyenda-texto">{{ item.name }}</span>
+                </div>
+              </div>
+
+              <!-- Leyenda especial para id = 18 -->
+              <div class="leyenda-personalizada" *ngIf="selectedIndicator?.id === 18">
+                <div *ngFor="let item of customColors" class="leyenda-item">
+                  <span class="color-circulo" [style.background-color]="item.value"></span>
+                  <span class="leyenda-texto">{{ item.name }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gauge adicional solo para id = 1 -->
+            <div class="grafico-con-leyenda" *ngIf="selectedIndicator?.id === 1">
+              <ngx-charts-gauge
+                [results]="gaugeDataNoUsado"
+                [min]="0" [max]="100" [units]="'%'"
+                [angleSpan]="200" [startAngle]="-100"
+                [showAxis]="true"
+                [margin]="[80,10,10,10]"
+                [animations]="true"
+                [colorScheme]="colorScheme"
+                [customColors]="customColorsNoUsado"
+                [view]="view">
+              </ngx-charts-gauge>
+
+              <div class="leyenda-personalizada">
+                <div *ngFor="let item of customColorsNoUsado" class="leyenda-item">
+                  <span class="color-circulo" [style.background-color]="item.value"></span>
+                  <span class="leyenda-texto">{{ item.name }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gauge adicional solo para id = 1 -->
+            <div class="grafico-con-leyenda" *ngIf="selectedIndicator?.id === 7">
+              <ngx-charts-gauge
+                [results]="gaugeDataNoDevueltas"
+                [min]="0" [max]="100" [units]="'%'"
+                [angleSpan]="200" [startAngle]="-100"
+                [showAxis]="true"
+                [margin]="[80,10,10,10]"
+                [animations]="true"
+                [colorScheme]="colorScheme"
+                [customColors]="customColorsNoUsado"
+                [view]="view">
+              </ngx-charts-gauge>
+              <div class="leyenda-personalizada">
+                <div *ngFor="let item of customColorsNoUsado" class="leyenda-item">
+                  <span class="color-circulo" [style.background-color]="item.value"></span>
+                  <span class="leyenda-texto">{{ item.name }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gauge adicional solo para id = 1 -->
+            <div class="grafico-con-leyenda" *ngIf="selectedIndicator?.id === 9">
+              <ngx-charts-gauge
+                [results]="gaugeDataNoAsignadas"
+                [min]="0" [max]="100" [units]="'%'"
+                [angleSpan]="200" [startAngle]="-100"
+                [showAxis]="true"
+                [margin]="[80,10,10,10]"
+                [animations]="true"
+                [colorScheme]="colorScheme"
+                [customColors]="customColorsNoUsado"
+                [view]="view">
+              </ngx-charts-gauge>
+              <div class="leyenda-personalizada">
+                <div *ngFor="let item of customColorsNoUsado" class="leyenda-item">
+                  <span class="color-circulo" [style.background-color]="item.value"></span>
+                  <span class="leyenda-texto">{{ item.name }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gauge adicional solo para id = 18 -->
+            <div class="grafico-con-leyenda" *ngIf="selectedIndicator?.id === 18">
+              <ngx-charts-gauge
+                [results]="gaugeDataPendientes"
+                [min]="0" [max]="100" [units]="'%'"
+                [angleSpan]="200" [startAngle]="-100"
+                [showAxis]="true"
+                [margin]="[80,10,10,10]"
+                [animations]="true"
+                [colorScheme]="colorScheme"
+                [customColors]="customColorsPendientes"
+                [view]="view">
+              </ngx-charts-gauge>
+              <div class="leyenda-personalizada">
+                <div *ngFor="let item of customColorsPendientes" class="leyenda-item">
+                  <span class="color-circulo" [style.background-color]="item.value"></span>
+                  <span class="leyenda-texto">{{ item.name }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+                    <div *ngIf="selectedIndicator.id === 1" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Material Planificado</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral.cantidad_planificada }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Rec. Almacen Nac</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral.cantidad_planificada }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Material Utilizado</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral.cantidad_usada }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Material Pendiente</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral.cantidad_pendiente }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 1">
+                      <div *ngFor="let contenedorKey of resumenContenedoresKeys"
+                          style="margin-bottom: 30px; padding: 35px; border: 1px solid #ddd; border-radius: 8px; background-color: #fafafa;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: #333; font-weight: bold;">
+                          {{ contenedorKey }} - Existentes en Produccion: {{ resumenPorContenedor[contenedorKey].sin_produccion }}/{{ resumenPorContenedor[contenedorKey].total }}
+                          ( Utilizado: {{ resumenPorContenedor[contenedorKey].porcentaje_usado }}%)
+                        </h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                          <thead>
+                            <tr style="background-color: #507D4F; color: white; text-transform: uppercase;">
+                              <th style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #ddd;">Material</th>
+                              <th style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #ddd;">Stock en Producción</th>
+                              <th style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #ddd;">Cantidad Planificado</th>
+                              <th style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #ddd;">Cantidad Utilizada</th>
+                              <th style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #ddd;">Cantidad Pendiente</th>
+                              <th style="padding: 8px 12px; text-align: center; border-bottom: 1px solid #ddd;">Ver</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let mat of resumenPorContenedor[contenedorKey].materiales"
+                                [style.background-color]="mat.cantidad_produccion ? '#fffbea' : '#f0f9f0'"
+                                (click)="mostrarDesglose(mat)"
+                                style="transition: all 0.3s; cursor: pointer;"
+                                title="Haz click para ver el desglose"
+                                onmouseout="this.style.backgroundColor= mat.cantidad_produccion ? '#fffbea' : '#f0f9f0';"
+                            >
+                              <td style="padding: 8px 12px; border-bottom: 1px solid #ddd;">{{ mat.nombre_de_material }}</td>
+                              <td style="padding: 8px 12px; border-bottom: 1px solid #ddd; font-weight: bold;">{{ mat.cantidad_produccion }}</td>
+                              <td style="padding: 8px 12px; border-bottom: 1px solid #ddd; font-weight: bold;">{{ mat.cantidad_planificada }}</td>
+                              <td style="padding: 8px 12px; border-bottom: 1px solid #ddd; font-weight: bold;">{{ mat.cantidad_usada }}</td>
+                              <td style="padding: 8px 12px; border-bottom: 1px solid #ddd; font-weight: bold;">{{ mat.cantidad_pendiente }}</td>
+                              <td style="padding: 8px 12px; border-bottom: 1px solid #ddd; text-align: center;">
+                                <div style="display: inline-flex; align-items: center; justify-content: center;
+                                            width: 28px; height: 28px; background-color: #ffffff; border-radius: 50%;
+                                            transition: transform 0.2s;">
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#3B7D44" viewBox="0 0 16 16">
+                                    <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zm-8 4a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>
+                                    <path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+                                  </svg>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 4" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Planificadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumen?.cajas_planificadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Armadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumen?.cajas_armadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumen?.cajas_pendientes }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 5" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Planificadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumen?.cajas_planificadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Enviadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumen?.cajas_enviadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumen?.cajas_pendientes }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 6" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Planificadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_planificadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Recepcionadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_recepcionadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_pendientes }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 31" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Planificadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_planificadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Recepcionadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_recepcionadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_pendientes }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 32" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Planificadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_planificadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Recepcionadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_recepcionadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_pendientes }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 33" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Bolsas Planificadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_planificadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Bolsas Recepcionadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_recepcionadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Bolsas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_pendientes }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 7" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cantidad_cajas_faltantes }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas retornadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cantidad_cajas_devueltas }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 9" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Tablets en Of Nacional</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ tablets_registradas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Tablets Asignadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ tablets_asignadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Tablets Devueltas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ tablets_devueltas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Tablets Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ tablets_disponibles }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 10" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Tablets Asignadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ total_asignadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Tablets Devueltas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ devueltas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Tablets Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ pendientes }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 11" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Planificadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cajas_planificadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Recepcionadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cajas_recepcionadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cajas_pendientes }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 12" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Planificadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_planificadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Recepcionadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_recepcionadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.cajas_pendientes }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 13" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Bolsas Planificadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.bolsas_planificadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Bolsas Recepcionadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.bolsas_recepcionadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Bolsas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ resumenGeneral?.bolsas_pendientes }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+
+                    <div *ngIf="selectedIndicator.id === 18" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Planificadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cajasPlanificadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Armadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cajasArmadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Pendientes</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cajasPendientesPorArmar }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 19" class="resumen-tablas-container">
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Enviadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cajasEnviadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Recepcionadas</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cajasRecepcionadas }}</td></tr>
+                        </tbody>
+                      </table>
+                      <table class="resumen-tabla">
+                        <thead>
+                          <tr><th class="titulo">Cajas Pendientes por Recepcionar</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td class="numero">{{ cajasPendientesPorRecepcionar }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                  <div *ngIf="selectedIndicator.id === 4" style="margin-top: 50px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de cajas armadas en general</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 6" style="margin-top: 50px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de cajas armadas por departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 2" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de cajas pendientes por departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 7" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Cajas retornadas por departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 8" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Material Utilizado por departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 5" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de cajas enviadas por departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 9" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de DMC Asignadas por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoSalidaData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 9" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Comparacion de DMC Asignadas por departamento</h3>
+                    <ngx-charts-bar-vertical
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-vertical>
+                  </div>
+
+
+                  <div *ngIf="selectedIndicator.id === 11" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de cajas recepcionadas por municipio</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 12" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Cajas Recepcionadas por los Jefes Agropecuarios</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 13" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Bolsas Recepcionadas por los Empadronadores</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 14" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Cajas que Retormaron</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 18" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Armadas</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 19" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                   <div *ngIf="selectedIndicator.id === 20" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 21" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 22" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 23" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 24" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 25" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 26" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 27" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 28" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 29" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Enviado por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 31" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Cajas Recepcionadas por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 32" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Cajas Recepcionadas por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div *ngIf="selectedIndicator.id === 33" style="margin-top: 40px; margin-bottom: 40px;">
+                    <h3 style="text-align: center; font-weight: bold;">Porcentaje de Bolsas Recepcionadas por Departamento</h3>
+                    <ngx-charts-bar-horizontal
+                      [results]="departamentoData"
+                      [xAxis]="true"
+                      [yAxis]="true"
+                      [xAxisLabel]="'Porcentaje %'"
+                      [yAxisLabel]="'Departamento'"
+                      [legend]="false"
+                      [showDataLabel]="true"
+                      [animations]="true"
+                      [gradient]="false"
+                      [barPadding]="8"
+                      [roundEdges]="true"
+                      [tooltipDisabled]="false"
+                      [view]="[700, 400]">
+                    </ngx-charts-bar-horizontal>
+                  </div>
+
+                  <div class="lista-materiales" *ngIf="selectedIndicator.id === 9"
+                      style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 20px;">
+                    <div *ngFor="let depto of tabletsPorDepto | keyvalue"
+                        style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.15); min-width: 280px;">
+                      <h3 style="margin-bottom: 15px; color: #272727; font-weight: bold; text-align: center; font-size: 18px;
+                                background-color: #f8d6dd; padding: 6px 12px; border-radius: 8px; display: inline-block;">
+                        {{ depto.key }}
+                      </h3>
+                      <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+                        <thead>
+                          <tr>
+                            <th style="font-weight: bold; background-color: #f9f9f9; border: 1px solid #ddd; padding: 8px; text-align: center;">
+                              Nombre
+                            </th>
+                            <th style="font-weight: bold; background-color: #f9f9f9; border: 1px solid #ddd; padding: 8px; text-align: center; width: 120px;">
+                              Asignado
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let persona of depto.value.personas">
+                            <td style="border: 1px solid #ddd; padding: 6px; text-align: left;">
+                              {{ persona.usuario }}
+                            </td>
+                            <td style="border: 1px solid #ddd; padding: 6px; text-align: center;">
+                              {{ persona.cantidad_tablets_asignadas }}
+                            </td>
+                          </tr>
+                          <tr style="font-weight: bold; background: #def4e2;">
+                            <td style="border: 1px solid #ddd; padding: 6px; text-align: left;">TOTAL</td>
+                            <td style="border: 1px solid #ddd; padding: 6px; text-align: center;">{{ depto.value.total }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                    <div *ngIf="selectedIndicator.id === 9"
+                        style="margin: 40px 0; font-family: Arial, sans-serif; display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+                      <div style="border: 1px solid #dee2e6; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+                        <div style="background-color: #507D4F; color: white; padding: 10px; font-weight: bold; text-align: center;">
+                          Tablets Asignadas
+                        </div>
+                        <table style="border-collapse: collapse; font-size: 15px; width: 100%;">
+                          <thead style="background-color: #f8f9fa;">
+                            <tr>
+                              <th style="padding: 8px; border: 1px solid #dee2e6; text-align: center;">Nro.</th>
+                              <th style="padding: 8px; border: 1px solid #dee2e6;">Tableta</th>
+                              <th style="padding: 8px; border: 1px solid #dee2e6; text-align: center;">Estado</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let item of listadoAsignadas; let idx = index">
+                              <td style="border: 1px solid #dee2e6; padding: 6px; text-align: center;">{{ idx + 1 }}</td>
+                              <td style="border: 1px solid #dee2e6; padding: 6px;">{{ item.nombre_de_material }}</td>
+                              <td style="border: 1px solid #dee2e6; padding: 6px; text-align: center; color: #507D4F;">
+                                <i class="fas fa-check-circle"></i>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div style="border: 1px solid #dee2e6; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+                        <div style="background-color: #dc3545; color: white; padding: 10px; font-weight: bold; text-align: center;">
+                          Tablets No Asignadas
+                        </div>
+                        <table style="border-collapse: collapse; font-size: 15px; width: 100%;">
+                          <thead style="background-color: #f8f9fa;">
+                            <tr>
+                              <th style="padding: 8px; border: 1px solid #dee2e6; text-align: center;">Nro.</th>
+                              <th style="padding: 8px; border: 1px solid #dee2e6;">Tableta</th>
+                              <th style="padding: 8px; border: 1px solid #dee2e6; text-align: center;">Estado</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let item of listadoNoAsignadas; let idx = index">
+                              <td style="border: 1px solid #dee2e6; padding: 6px; text-align: center;">{{ idx + 1 }}</td>
+                              <td style="border: 1px solid #dee2e6; padding: 6px;">{{ item.nombre_de_material }}</td>
+                              <td style="border: 1px solid #dee2e6; padding: 6px; text-align: center; color: #dc3545;">
+                                <i class="fas fa-times-circle"></i>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div style="border: 1px solid #dee2e6; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+                        <div style="background-color: #ffc107d4; color: rgb(255, 255, 255); padding: 10px; font-weight: bold; text-align: center;">
+                          Tablets Devueltas
+                        </div>
+                        <table style="border-collapse: collapse; font-size: 15px; width: 100%;">
+                          <thead style="background-color: #f8f9fa;">
+                            <tr>
+                              <th style="padding: 8px; border: 1px solid #dee2e6; text-align: center;">Nro.</th>
+                              <th style="padding: 8px; border: 1px solid #dee2e6;">Tableta</th>
+                              <th style="padding: 8px; border: 1px solid #dee2e6; text-align: center;">Estado</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let item of listadoDevueltas; let idx = index">
+                              <td style="border: 1px solid #dee2e6; padding: 6px; text-align: center;">{{ idx + 1 }}</td>
+                              <td style="border: 1px solid #dee2e6; padding: 6px;">{{ item.nombre_de_material }}</td>
+                              <td style="border: 1px solid #dee2e6; padding: 6px; text-align: center; color: #ffc107;">
+                                <i class="fas fa-undo-alt"></i>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                  <div *ngIf="selectedIndicator.id === 10" style="margin: 40px 0; font-family: Arial, sans-serif; display: flex; gap: 20px;">
+                    <table style="border-collapse: collapse; font-size: 15px; width: 50%;">
+                      <thead style="background-color: #507D4F; color: white;">
+                        <tr>
+                          <th style="padding: 10px 12px; border: 1px solid #dee2e6; text-align: center;">Nro.</th>
+                          <th style="padding: 10px 12px; border: 1px solid #dee2e6; text-align: center;">Tableta</th>
+                          <th style="padding: 10px 12px; border: 1px solid #dee2e6; text-align: center;">Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let i of [].constructor(maxLength); let idx = index">
+                          <td style="border: 1px solid #dee2e6; padding: 8px 10px; text-align: center;">
+                            {{ listadoPendientes[idx] ? (idx + 1) : '' }}
+                          </td>
+                          <td style="border: 1px solid #dee2e6; padding: 8px 10px;">
+                            {{ listadoPendientes[idx]?.nombre_de_material || '' }}
+                          </td>
+                          <td style="border: 1px solid #dee2e6; padding: 8px 10px; text-align: center;">
+                            {{ listadoPendientes[idx] ? '❓' : '' }}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table style="border-collapse: collapse; font-size: 15px; width: 50%;">
+                      <thead style="background-color: #507D4F; color: white;">
+                        <tr>
+                          <th style="padding: 10px 12px; border: 1px solid #dee2e6; text-align: center;">Nro.</th>
+                          <th style="padding: 10px 12px; border: 1px solid #dee2e6; text-align: center;">Tableta</th>
+                          <th style="padding: 10px 12px; border: 1px solid #dee2e6; text-align: center;">Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let i of [].constructor(maxLength); let idx = index">
+                          <td style="border: 1px solid #dee2e6; padding: 8px 10px; text-align: center;">
+                            {{ listadoDevueltas[idx] ? (idx + 1) : '' }}
+                          </td>
+                          <td style="border: 1px solid #dee2e6; padding: 8px 10px;">
+                            {{ listadoDevueltas[idx]?.nombre_de_material || '' }}
+                          </td>
+                          <td style="border: 1px solid #dee2e6; padding: 8px 10px; text-align: center;">
+                            {{ listadoDevueltas[idx] ? '✔️' : '' }}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                    <div *ngIf="selectedIndicator.id === 15" style="margin: 40px 0; font-family: Arial, sans-serif;">
+                      <div>
+                        <table style="border-collapse: collapse; font-size: 15px; width: auto; min-width: 100%;">
+                          <thead style="background-color: #507D4F; color: white;">
+                            <tr>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Departamento</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Planificado</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Armadas</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Enviadas</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Recepcion.</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Retorn.</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">% Armadas</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">% Enviadas</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">% Recepc.</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">% Retorn.</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Pend. Armar</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Pend. Enviar</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Pend. Recepc.</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Pend. Retorn.</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let item of detalleDepartamental" style="background-color: #f9f9f9;">
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.nombre_departamento }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.cajas_planificadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.cajas_armadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.cajas_enviadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.cajas_recepcionadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.cajas_retorno }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.porcentaje_armadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.porcentaje_enviadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.porcentaje_recepcionadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.porcentaje_retorno }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.cajas_pendientes_armar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.cajas_pendientes_enviar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.cajas_pendientes_recepcionar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item.cajas_pendientes_retorno }}</td>
+                            </tr>
+                            <tr style="background-color: #d1ecf1;">
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">TOTALES</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.cajas_planificadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.cajas_armadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.cajas_enviadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.cajas_recepcionadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.cajas_retorno }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.porcentaje_armadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.porcentaje_enviadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.porcentaje_recepcionadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.porcentaje_retorno }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.cajas_pendientes_armar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.cajas_pendientes_enviar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.cajas_pendientes_recepcionar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador15.cajas_pendientes_retorno }}</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 15" class="chart-container">
+                      <h3 class="chart-title">% Cajas Armadas en las Fechas Establecidas</h3>
+                      <ngx-charts-line-chart
+                        [view]="lineChartView"
+                        [scheme]="'vivid'"
+                        [results]="lineChartData"
+                        [xAxis]="true"
+                        [yAxis]="true"
+                        [legend]="false"
+                        [timeline]="true"
+                        [showXAxisLabel]="true"
+                        [showYAxisLabel]="true"
+                        [xAxisLabel]="'Fechas Establecidas'"
+                        [yAxisLabel]="'% Cajas Armadas'"
+                        [autoScale]="true">
+                      </ngx-charts-line-chart>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 15" class="mt-4" style="font-family: Arial, sans-serif; font-size: 15px;">
+                      <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem; color:#1F2937; text-align:center; text-transform: uppercase;">
+                        Planificación del Armado de Cajas
+                      </h3>
+                      <table style="width: 100%; border-collapse: collapse; border-radius: 8px; overflow: hidden; border: 1px solid #E5E7EB; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                        <thead>
+                          <tr style="background-color: #507D4F; color: #FFFFFF; text-align:center; text-transform: uppercase;">
+                            <th style="padding: 8px; border-bottom: 1px solid #D1D5DB;">Departamento</th>
+                            <th style="padding: 8px; border-bottom: 1px solid #D1D5DB;">Municipio</th>
+                            <th style="padding: 8px; border-bottom: 1px solid #D1D5DB;">Planificadas</th>
+                            <th style="padding: 8px; border-bottom: 1px solid #D1D5DB;">Armadas</th>
+                            <th style="padding: 8px; border-bottom: 1px solid #D1D5DB;">Fecha Inicio</th>
+                            <th style="padding: 8px; border-bottom: 1px solid #D1D5DB;">Fecha Fin</th>
+                            <th style="padding: 8px; border-bottom: 1px solid #D1D5DB;">% Armado</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let item of planificacionArmado; let i = index"
+                              [style.background-color]="i % 2 === 0 ? '#EFF6EE' : '#F5F5F5'"
+                              style="transition: background-color 0.3s; text-align:center;">
+                            <td style="padding: 6px; border-bottom: 1px solid #E5E7EB;">{{ item.departamento || '-' }}</td>
+                            <td style="padding: 6px; border-bottom: 1px solid #E5E7EB;">{{ item.municipio || '-' }}</td>
+                            <td style="padding: 6px; border-bottom: 1px solid #E5E7EB;">{{ item.cantidad_planificada ?? '-' }}</td>
+                            <td style="padding: 6px; border-bottom: 1px solid #E5E7EB;">{{ item.cantidad_armada ?? 0 }}</td>
+                            <td style="padding: 6px; border-bottom: 1px solid #E5E7EB;">{{ item.fecha ? (item.fecha | date:'dd/MM/yyyy') : '-' }}</td>
+                            <td style="padding: 6px; border-bottom: 1px solid #E5E7EB;">{{ item.fecha_fin ? (item.fecha_fin | date:'dd/MM/yyyy') : '-' }}</td>
+                            <td style="padding: 6px; border-bottom: 1px solid #E5E7EB;">{{ item.porcentaje_armado ?? 0 }}%</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div *ngIf="selectedIndicator.id === 17" style="margin: 40px 0; font-family: Arial, sans-serif;">
+                      <div>
+                        <table style="border-collapse: collapse; font-size: 15px; width: auto; min-width: 100%;">
+                          <thead style="background-color: #507D4F; color: white;">
+                            <tr>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Departamento</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Planificado</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Armadas</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Recepcion.</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Enviadas para retorno</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Retorn.</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">% Armadas</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">% Recepc.</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">% Enviadas</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">% Retorn.</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Pend. Armar</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Pend. Enviar</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Pend. Recepc.</th>
+                              <th style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">Pend. Retorn.</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let item of detalleDepartamentalae" style="background-color: #f9f9f9;">
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.nombre_departamento }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.bolsas_planificadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.bolsas_armadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.bolsas_recepcionadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.bolsas_enviadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.bolsas_retorno }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.porcentaje_armadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.porcentaje_recepcionadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.porcentaje_enviadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.porcentaje_retorno }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.bolsas_pendientes_armar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.bolsas_pendientes_enviar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.bolsas_pendientes_recepcionar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ item?.bolsas_pendientes_retorno }}</td>
+                            </tr>
+                            <tr style="background-color: #d1ecf1;">
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">TOTALES</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.bolsas_planificadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.bolsas_armadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.bolsas_recepcionadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.bolsas_enviadas }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.bolsas_retorno }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.porcentaje_armadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.porcentaje_recepcionadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.porcentaje_enviadas }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.porcentaje_retorno }} %</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.bolsas_pendientes_armar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.bolsas_pendientes_enviar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.bolsas_pendientes_recepcionar }}</td>
+                              <td style="padding: 8px 9px; border: 1px solid #dee2e6; font-weight: bold; text-align: center;">{{ totalesIndicador17?.bolsas_pendientes_retorno }}</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="selectedIndicator.id === 5 && cajasPorDepartamentoNac.length > 0"
+                style="display:grid; gap:20px; grid-template-columns:repeat(5, 1fr);">
+              <div *ngFor="let depto of cajasPorDepartamentoNac"
+                  style="background:#f9f9f9; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <h4 style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:10px;
+                    background:#34495e;
+                    color:white;
+                    padding:5px 10px;
+                    border-radius:6px;
+                    text-transform:uppercase;">
+                  {{ depto.nombre_departamento }}
+                </h4>
+                <p style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:15px;
+                    background:#ecf0f1;
+                    padding:8px 12px;
+                    border-radius:6px;">
+                  ENVIADAS: {{ depto.enviadas.length }} <br>
+                  PENDIENTE: {{ depto.pendientes.length }}
+                </p>
+                <div style="display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+                  <div *ngFor="let caja of depto.enviadas"
+                      (click)="verDetalleCajaLogNac(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#e8fbe8; border:1px solid #2ecc71;">
+                    {{ caja.ag_unico }} (Enviado)
+                  </div>
+                  <div *ngFor="let caja of depto.pendientes"
+                      (click)="verDetalleCajaLogNac(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#fdeaea; border:1px solid #e74c3c;">
+                    {{ caja.ag_unico }} (Pendiente)
+                  </div>
+                </div>
+                <div *ngIf="depto.enviadas.length === 0 && depto.pendientes.length === 0"
+                    style="margin-top:10px; font-weight:bold; color:#7f8c8d; text-align:center;">
+                  No hay cajas registradas
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="selectedIndicator.id === 6 && cajasPorDepartamentoLog.length > 0"
+                style="display:grid; gap:20px; grid-template-columns:repeat(5, 1fr);">
+              <div *ngFor="let depto of cajasPorDepartamentoLog"
+                  style="background:#f9f9f9; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <h4 style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:10px;
+                    background:#a15353;
+                    color:white;
+                    padding:5px 10px;
+                    border-radius:6px;
+                    text-transform:uppercase;">
+                  {{ depto.nombre_departamento }}
+                </h4>
+                <p style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:15px;
+                    background:#ecf0f1;
+                    padding:8px 12px;
+                    border-radius:6px;">
+                  RECEPCIONADAS: {{ depto.recepcionadas.length }} <br>
+                  PENDIENTE: {{ depto.pendientes.length }}
+                </p>
+                <div style="display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+                  <div *ngFor="let caja of depto.recepcionadas"
+                        (click)="verDetalleCajaLogDep(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#e8fbe8; border:1px solid #2ecc71;">
+                    {{ caja.ag_unico }} (Recepcionado)
+                  </div>
+                  <div *ngFor="let caja of depto.pendientes"
+                      (click)="verDetalleCajaLogDep(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#fdeaea; border:1px solid #e74c3c;">
+                    {{ caja.ag_unico }} (Pendiente)
+                  </div>
+                </div>
+                <div *ngIf="depto.recepcionadas.length === 0 && depto.pendientes.length === 0"
+                    style="margin-top:10px; font-weight:bold; color:#7f8c8d; text-align:center;">
+                  No hay cajas registradas
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="selectedIndicator.id === 12 && cajasPorDepartamentoJag.length > 0"
+                style="display:grid; gap:20px; grid-template-columns:repeat(5, 1fr);">
+              <div *ngFor="let depto of cajasPorDepartamentoJag"
+                  style="background:#f9f9f9; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <h4 style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:10px;
+                    background:#5380a1;
+                    color:white;
+                    padding:5px 10px;
+                    border-radius:6px;
+                    text-transform:uppercase;">
+                  {{ depto.nombre_departamento }}
+                </h4>
+                <p style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:15px;
+                    background:#ecf0f1;
+                    padding:8px 12px;
+                    border-radius:6px;">
+                  RECEPCIONADAS: {{ depto.recepcionadas.length }} <br>
+                  PENDIENTE: {{ depto.pendientes.length }}
+                </p>
+                <div style="display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+                  <div *ngFor="let caja of depto.recepcionadas"
+                      (click)="verDetalleCajaAG(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#e8fbe8; border:1px solid #2ecc71;">
+                    {{ caja.ag_unico }} (Recepcion)
+                  </div>
+                  <div *ngFor="let caja of depto.pendientes"
+                      (click)="verDetalleCajaAG(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#fdeaea; border:1px solid #e74c3c;">
+                    {{ caja.ag_unico }} (Pendiente)
+                  </div>
+                </div>
+                <div *ngIf="depto.recepcionadas.length === 0 && depto.pendientes.length === 0"
+                    style="margin-top:10px; font-weight:bold; color:#7f8c8d; text-align:center;">
+                  No hay cajas registradas
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="selectedIndicator.id === 13 && cajasPorDepartamentoEmp.length > 0"
+                style="display:grid; gap:20px; grid-template-columns:repeat(5, 1fr);">
+              <div *ngFor="let depto of cajasPorDepartamentoEmp"
+                  style="background:#f9f9f9; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <h4 style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:10px;
+                    background:#5380a1;
+                    color:white;
+                    padding:5px 10px;
+                    border-radius:6px;
+                    text-transform:uppercase;">
+                  {{ depto.nombre_departamento }}
+                </h4>
+                <p style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:15px;
+                    background:#ecf0f1;
+                    padding:8px 12px;
+                    border-radius:6px;">
+                  RECEPCIONADAS: {{ depto.recepcionadas.length }} <br>
+                  PENDIENTE: {{ depto.pendientes.length }}
+                </p>
+                <div style="display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+                  <div *ngFor="let caja of depto.recepcionadas"
+                      (click)="verDetalleCajaAE(caja.ae_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#e8fbe8; border:1px solid #2ecc71;">
+                    {{ caja.ae_unico }} (Recepcion)
+                  </div>
+                  <div *ngFor="let caja of depto.pendientes"
+                      (click)="verDetalleCajaAE(caja.ae_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#fdeaea; border:1px solid #e74c3c;">
+                    {{ caja.ae_unico }} (Pendiente)
+                  </div>
+                </div>
+                <div *ngIf="depto.recepcionadas.length === 0 && depto.pendientes.length === 0"
+                    style="margin-top:10px; font-weight:bold; color:#7f8c8d; text-align:center;">
+                  No hay bolsas registradas
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="selectedIndicator.id === 31 && cajasPorDepartamentoUtca.length > 0"
+                style="display:grid; gap:20px; grid-template-columns:repeat(5, 1fr);">
+              <div *ngFor="let depto of cajasPorDepartamentoUtca"
+                  style="background:#f9f9f9; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <h4 style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:10px;
+                    background:#53a199;
+                    color:white;
+                    padding:5px 10px;
+                    border-radius:6px;
+                    text-transform:uppercase;">
+                  {{ depto.nombre_departamento }}
+                </h4>
+                <p style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:15px;
+                    background:#ecf0f1;
+                    padding:8px 12px;
+                    border-radius:6px;">
+                  RECEPCIONADAS: {{ depto.recepcionadas.length }} <br>
+                  PENDIENTE: {{ depto.pendientes.length }}
+                </p>
+                <div style="display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+                  <div *ngFor="let caja of depto.recepcionadas"
+                        (click)="verDetalleCajaUtca(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#e8fbe8; border:1px solid #2ecc71;">
+                    {{ caja.ag_unico }} (Recepcionado)
+                  </div>
+                  <div *ngFor="let caja of depto.pendientes"
+                      (click)="verDetalleCajaUtca(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#fdeaea; border:1px solid #e74c3c;">
+                    {{ caja.ag_unico }} (Pendiente)
+                  </div>
+                </div>
+                <div *ngIf="depto.recepcionadas.length === 0 && depto.pendientes.length === 0"
+                    style="margin-top:10px; font-weight:bold; color:#7f8c8d; text-align:center;">
+                  No hay cajas registradas
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="selectedIndicator.id === 32 && cajasPorDepartamentoCo.length > 0"
+                style="display:grid; gap:20px; grid-template-columns:repeat(5, 1fr);">
+              <div *ngFor="let depto of cajasPorDepartamentoCo"
+                  style="background:#f9f9f9; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <h4 style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:10px;
+                    background:#49946b;
+                    color:white;
+                    padding:5px 10px;
+                    border-radius:6px;
+                    text-transform:uppercase;">
+                  {{ depto.nombre_departamento }}
+                </h4>
+                <p style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:15px;
+                    background:#ecf0f1;
+                    padding:8px 12px;
+                    border-radius:6px;">
+                  RECEPCIONADAS: {{ depto.recepcionadas.length }} <br>
+                  PENDIENTE: {{ depto.pendientes.length }}
+                </p>
+                <div style="display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+                  <div *ngFor="let caja of depto.recepcionadas"
+                      (click)="verDetalleCajaCO(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#e8fbe8; border:1px solid #2ecc71;">
+                    {{ caja.ag_unico }} (Recepcion)
+                  </div>
+                  <div *ngFor="let caja of depto.pendientes"
+                      (click)="verDetalleCajaCO(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#fdeaea; border:1px solid #e74c3c;">
+                    {{ caja.ag_unico }} (Pendiente)
+                  </div>
+                </div>
+                <div *ngIf="depto.recepcionadas.length === 0 && depto.pendientes.length === 0"
+                    style="margin-top:10px; font-weight:bold; color:#7f8c8d; text-align:center;">
+                  No hay cajas registradas
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="selectedIndicator.id === 33 && cajasPorDepartamentoJefeag.length > 0"
+                style="display:grid; gap:20px; grid-template-columns:repeat(5, 1fr);">
+              <div *ngFor="let depto of cajasPorDepartamentoJefeag"
+                  style="background:#f9f9f9; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <h4 style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:10px;
+                    background:#a15353;
+                    color:white;
+                    padding:5px 10px;
+                    border-radius:6px;
+                    text-transform:uppercase;">
+                  {{ depto.nombre_departamento }}
+                </h4>
+                <p style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:15px;
+                    background:#ecf0f1;
+                    padding:8px 12px;
+                    border-radius:6px;">
+                  RECEPCIONADAS: {{ depto.recepcionadas.length }} <br>
+                  PENDIENTE: {{ depto.pendientes.length }}
+                </p>
+                <div style="display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+                  <div *ngFor="let caja of depto.recepcionadas"
+                      (click)="verDetalleCajaJAG(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#e8fbe8; border:1px solid #2ecc71;">
+                    {{ caja.ag_unico }} (Recepcion)
+                  </div>
+                  <div *ngFor="let caja of depto.pendientes"
+                      (click)="verDetalleCajaJAG(caja.ag_unico)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#fdeaea; border:1px solid #e74c3c;">
+                    {{ caja.ag_unico }} (Pendiente)
+                  </div>
+                </div>
+                <div *ngIf="depto.recepcionadas.length === 0 && depto.pendientes.length === 0"
+                    style="margin-top:10px; font-weight:bold; color:#7f8c8d; text-align:center;">
+                  No hay cajas registradas
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="(selectedIndicator.id === 2 || selectedIndicator.id === 18) && cajasPorDepartamento.length > 0"
+                  style="display:grid; gap:20px; grid-template-columns:repeat(5, 1fr);">
+              <div *ngFor="let depto of cajasPorDepartamento"
+                  style="background:#f9f9f9; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <h4 style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:10px;
+                    background:#507D4F;
+                    color:white;
+                    padding:5px 10px;
+                    border-radius:6px;
+                    text-transform:uppercase;">
+                  {{ depto.nombre_departamento }}
+                </h4>
+                <p style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:15px;
+                    background:#ecf0f1;
+                    padding:8px 12px;
+                    border-radius:6px;">
+                  ARMADAS: {{ depto.armadas.length }} <br>
+                  PENDIENTE: {{ depto.pendientes.length }}
+                </p>
+                <div style="display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+                  <div *ngFor="let caja of depto.armadas"
+                      style="padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#e8fbe8; border:1px solid #2ecc71;">
+                    <i style="margin-right:5px;"></i> {{ caja.ag_unico }} (Armada)
+                  </div>
+                  <div *ngFor="let caja of depto.pendientes"
+                      style="padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#fdeaea; border:1px solid #e74c3c;">
+                    <i style="margin-right:5px;"></i> {{ caja.ag_unico }} (Pendiente)
+                  </div>
+                </div>
+                <div *ngIf="depto.armadas.length === 0 && depto.pendientes.length === 0"
+                    style="margin-top:10px; font-weight:bold; color:#7f8c8d; text-align:center;">
+                  No hay cajas registradas
+                </div>
+              </div>
+            </div>
+
+            <div class="lista-materiales" *ngIf="selectedIndicator.id === 3">
+              <table class="tabla-materiales">
+                <thead>
+                  <tr>
+                    <th>Materiales (RECEPCIONADOS)</th>
+                    <th>Materiales (PENDIENTES)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let i of maxFilas; let idx = index">
+                    <td>
+                      <ng-container *ngIf="materialesRecepcionados[idx]; else noRecepcionados">
+                        <span class="estado-armada">{{ materialesRecepcionados[idx].nombre_de_material }}</span>
+                      </ng-container>
+                    </td>
+                    <td>
+                      <ng-container *ngIf="materialesPendientes[idx]; else noPendientes">
+                        <span class="estado-pendiente">{{ materialesPendientes[idx].nombre_de_material }}</span>
+                      </ng-container>
+                    </td>
+                  </tr>
+                  <tr *ngIf="materialesRecepcionados.length === 0">
+                    <td colspan="1" class="estado-vacio">No hay materiales recepcionados</td>
+                  </tr>
+                  <tr *ngIf="materialesPendientes.length === 0">
+                    <td colspan="1" class="estado-vacio">No hay materiales pendientes</td>
+                  </tr>
+                </tbody>
+              </table>
+              <ng-template #noRecepcionados>
+                <span class="estado-vacio">-</span>
+              </ng-template>
+              <ng-template #noPendientes>
+                <span class="estado-vacio">-</span>
+              </ng-template>
+            </div>
+
+            <div class="lista-materiales" *ngIf="selectedIndicator.id === 8 ">
+              <table class="tabla-materiales">
+                <thead>
+                  <tr>
+                    <th style="font-weight: bold;">MATERIAL</th>
+                    <th style="font-weight: bold;">Cantidad AG (Cajas)</th>
+                    <th style="font-weight: bold;">Cantidad AE (Bolsas)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let material of resumen_material">
+                    <td class="nombre-material">{{ material.nombre_de_material }}</td>
+                    <td class="centrado">{{ material.cantidad_ag }}</td>
+                    <td class="centrado">{{ material.cantidad_ae }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div *ngIf="selectedIndicator.id === 7 && departamentosDetalle.length > 0"
+                style="display:grid; gap:20px; grid-template-columns:repeat(5, 1fr);">
+              <div *ngFor="let dep of departamentosDetalle"
+                  style="background:#f9f9f9; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <h4 style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:10px;
+                    background:#507D4F;
+                    color:white;
+                    padding:5px 10px;
+                    border-radius:6px;
+                    text-transform:uppercase;">
+                  {{ dep.departamento }}
+                </h4>
+                <p style="
+                    font-weight:bold;
+                    font-size:15px;
+                    margin-bottom:15px;
+                    background:#ecf0f1;
+                    padding:8px 12px;
+                    border-radius:6px;">
+                  Deben retornar: {{ dep.deben_retornar }}<br>
+                  Retornaron: {{ dep.retornaron }}
+                </p>
+                <div style="display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+                  <div *ngFor="let caja of dep.devueltas"
+                      (click)="mostrarDetalleFlujo(caja)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#e8fbe8; border:1px solid #2ecc71;">
+                    <i style="margin-right:5px;"></i> {{ caja.codigo_unico_ag }} (completa)
+                  </div>
+                  <div *ngFor="let caja of dep.pendientes"
+                      (click)="mostrarDetalleFlujo(caja)"
+                      style="cursor:pointer; padding:8px 12px; border-radius:6px; font-weight:bold; font-size:15px; background:#fdeaea; border:1px solid #e74c3c;">
+                    <i style="margin-right:5px;"></i> {{ caja.codigo_unico_ag }} (faltan {{ caja.faltantes }})
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lista-cajas" *ngIf="selectedIndicator.id === 20" style="margin-top: 50px;">
+              <table class="tabla-cajas" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead style="background-color: #507D4F; color: white;">
+                  <tr>
+                    <th style="padding: 10px;">Departamento</th>
+                    <th style="padding: 10px;">Material</th>
+                    <th style="padding: 10px;">Cantidad de Envio</th>
+                    <th style="padding: 10px;">Fecha de Envío</th>
+                    <th style="padding: 10px;">Cantidad de Recepcion</th>
+                    <th style="padding: 10px;">Fecha de ultima Recepcion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let mat of detalleMateriales" style="border-bottom: 1px solid #ddd;">
+                    <td>{{ resumen?.departamento ?? 'GENERAL' }}</td>
+                    <td>{{ mat.nombre_material }}</td>
+                    <td>{{ mat.envio }}</td>
+                    <td>{{ mat.fecha_envio | date:'yyyy-MM-dd HH:mm' }}</td>
+                    <td>{{ mat.cantidad_recepcionada }}</td>
+                    <td>{{ mat.fecha_recepcion ? (mat.fecha_recepcion | date:'yyyy-MM-dd HH:mm') : 'Pendiente' }}</td>
+                  </tr>
+                  <tr *ngIf="detalleMateriales.length === 0">
+                    <td colspan="7" style="padding: 15px; color: #507D4F; font-weight: bold;">
+                      No hay materiales para mostrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lista-cajas" *ngIf="selectedIndicator.id === 21" style="margin-top: 50px;">
+              <table class="tabla-cajas" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead style="background-color: #507D4F; color: white;">
+                  <tr>
+                    <th style="padding: 10px;">Departamento</th>
+                    <th style="padding: 10px;">Material</th>
+                    <th style="padding: 10px;">Cantidad de Envio</th>
+                    <th style="padding: 10px;">Fecha de Envío</th>
+                    <th style="padding: 10px;">Cantidad de Recepcion</th>
+                    <th style="padding: 10px;">Fecha de ultima Recepcion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let mat of detalleMateriales" style="border-bottom: 1px solid #ddd;">
+                    <td>{{ resumen?.departamento ?? 'GENERAL' }}</td>
+                    <td>{{ mat.nombre_material }}</td>
+                    <td>{{ mat.envio }}</td>
+                    <td>{{ mat.fecha_envio | date:'yyyy-MM-dd HH:mm' }}</td>
+                    <td>{{ mat.cantidad_recepcionada }}</td>
+                    <td>{{ mat.fecha_recepcion ? (mat.fecha_recepcion | date:'yyyy-MM-dd HH:mm') : 'Pendiente' }}</td>
+                  </tr>
+                  <tr *ngIf="detalleMateriales.length === 0">
+                    <td colspan="7" style="padding: 15px; color: #507D4F; font-weight: bold;">
+                      No hay materiales para mostrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lista-cajas" *ngIf="selectedIndicator.id === 22" style="margin-top: 50px;">
+              <table class="tabla-cajas" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead style="background-color: #507D4F; color: white;">
+                  <tr>
+                    <th style="padding: 10px;">Departamento</th>
+                    <th style="padding: 10px;">Material</th>
+                    <th style="padding: 10px;">Cantidad de Envio</th>
+                    <th style="padding: 10px;">Fecha de Envío</th>
+                    <th style="padding: 10px;">Cantidad de Recepcion</th>
+                    <th style="padding: 10px;">Fecha de ultima Recepcion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let mat of detalleMateriales" style="border-bottom: 1px solid #ddd;">
+                    <td>{{ resumen?.departamento ?? 'GENERAL' }}</td>
+                    <td>{{ mat.nombre_material }}</td>
+                    <td>{{ mat.envio }}</td>
+                    <td>{{ mat.fecha_envio | date:'yyyy-MM-dd HH:mm' }}</td>
+                    <td>{{ mat.cantidad_recepcionada }}</td>
+                    <td>{{ mat.fecha_recepcion ? (mat.fecha_recepcion | date:'yyyy-MM-dd HH:mm') : 'Pendiente' }}</td>
+                  </tr>
+                  <tr *ngIf="detalleMateriales.length === 0">
+                    <td colspan="7" style="padding: 15px; color: #507D4F; font-weight: bold;">
+                      No hay materiales para mostrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lista-cajas" *ngIf="selectedIndicator.id === 23" style="margin-top: 50px;">
+              <table class="tabla-cajas" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead style="background-color: #507D4F; color: white;">
+                  <tr>
+                    <th style="padding: 10px;">Departamento</th>
+                    <th style="padding: 10px;">Material</th>
+                    <th style="padding: 10px;">Cantidad de Envio</th>
+                    <th style="padding: 10px;">Fecha de Envío</th>
+                    <th style="padding: 10px;">Cantidad de Recepcion</th>
+                    <th style="padding: 10px;">Fecha de ultima Recepcion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let mat of detalleMateriales" style="border-bottom: 1px solid #ddd;">
+                    <td>{{ resumen?.departamento ?? 'GENERAL' }}</td>
+                    <td>{{ mat.nombre_material }}</td>
+                    <td>{{ mat.envio }}</td>
+                    <td>{{ mat.fecha_envio | date:'yyyy-MM-dd HH:mm' }}</td>
+                    <td>{{ mat.cantidad_recepcionada }}</td>
+                    <td>{{ mat.fecha_recepcion ? (mat.fecha_recepcion | date:'yyyy-MM-dd HH:mm') : 'Pendiente' }}</td>
+                  </tr>
+                  <tr *ngIf="detalleMateriales.length === 0">
+                    <td colspan="7" style="padding: 15px; color: #507D4F; font-weight: bold;">
+                      No hay materiales para mostrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lista-cajas" *ngIf="selectedIndicator.id === 24" style="margin-top: 50px;">
+              <table class="tabla-cajas" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead style="background-color: #507D4F; color: white;">
+                  <tr>
+                    <th style="padding: 10px;">Departamento</th>
+                    <th style="padding: 10px;">Material</th>
+                    <th style="padding: 10px;">Cantidad de Envio</th>
+                    <th style="padding: 10px;">Fecha de Envío</th>
+                    <th style="padding: 10px;">Cantidad de Recepcion</th>
+                    <th style="padding: 10px;">Fecha de ultima Recepcion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let mat of detalleMateriales" style="border-bottom: 1px solid #ddd;">
+                    <td>{{ resumen?.departamento ?? 'GENERAL' }}</td>
+                    <td>{{ mat.nombre_material }}</td>
+                    <td>{{ mat.envio }}</td>
+                    <td>{{ mat.fecha_envio | date:'yyyy-MM-dd HH:mm' }}</td>
+                    <td>{{ mat.cantidad_recepcionada }}</td>
+                    <td>{{ mat.fecha_recepcion ? (mat.fecha_recepcion | date:'yyyy-MM-dd HH:mm') : 'Pendiente' }}</td>
+                  </tr>
+                  <tr *ngIf="detalleMateriales.length === 0">
+                    <td colspan="7" style="padding: 15px; color: #507D4F; font-weight: bold;">
+                      No hay materiales para mostrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lista-cajas" *ngIf="selectedIndicator.id === 25" style="margin-top: 50px;">
+              <table class="tabla-cajas" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead style="background-color: #507D4F; color: white;">
+                  <tr>
+                    <th style="padding: 10px;">Departamento</th>
+                    <th style="padding: 10px;">Material</th>
+                    <th style="padding: 10px;">Cantidad de Envio</th>
+                    <th style="padding: 10px;">Fecha de Envío</th>
+                    <th style="padding: 10px;">Cantidad de Recepcion</th>
+                    <th style="padding: 10px;">Fecha de ultima Recepcion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let mat of detalleMateriales" style="border-bottom: 1px solid #ddd;">
+                    <td>{{ resumen?.departamento ?? 'GENERAL' }}</td>
+                    <td>{{ mat.nombre_material }}</td>
+                    <td>{{ mat.envio }}</td>
+                    <td>{{ mat.fecha_envio | date:'yyyy-MM-dd HH:mm' }}</td>
+                    <td>{{ mat.cantidad_recepcionada }}</td>
+                    <td>{{ mat.fecha_recepcion ? (mat.fecha_recepcion | date:'yyyy-MM-dd HH:mm') : 'Pendiente' }}</td>
+                  </tr>
+                  <tr *ngIf="detalleMateriales.length === 0">
+                    <td colspan="7" style="padding: 15px; color: #507D4F; font-weight: bold;">
+                      No hay materiales para mostrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lista-cajas" *ngIf="selectedIndicator.id === 26" style="margin-top: 50px;">
+              <table class="tabla-cajas" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead style="background-color: #507D4F; color: white;">
+                  <tr>
+                    <th style="padding: 10px;">Departamento</th>
+                    <th style="padding: 10px;">Material</th>
+                    <th style="padding: 10px;">Cantidad de Envio</th>
+                    <th style="padding: 10px;">Fecha de Envío</th>
+                    <th style="padding: 10px;">Cantidad de Recepcion</th>
+                    <th style="padding: 10px;">Fecha de ultima Recepcion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let mat of detalleMateriales" style="border-bottom: 1px solid #ddd;">
+                    <td>{{ resumen?.departamento ?? 'GENERAL' }}</td>
+                    <td>{{ mat.nombre_material }}</td>
+                    <td>{{ mat.envio }}</td>
+                    <td>{{ mat.fecha_envio | date:'yyyy-MM-dd HH:mm' }}</td>
+                    <td>{{ mat.cantidad_recepcionada }}</td>
+                    <td>{{ mat.fecha_recepcion ? (mat.fecha_recepcion | date:'yyyy-MM-dd HH:mm') : 'Pendiente' }}</td>
+                  </tr>
+                  <tr *ngIf="detalleMateriales.length === 0">
+                    <td colspan="7" style="padding: 15px; color: #507D4F; font-weight: bold;">
+                      No hay materiales para mostrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lista-cajas" *ngIf="selectedIndicator.id === 27" style="margin-top: 50px;">
+              <table class="tabla-cajas" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead style="background-color: #507D4F; color: white;">
+                  <tr>
+                    <th style="padding: 10px;">Departamento</th>
+                    <th style="padding: 10px;">Material</th>
+                    <th style="padding: 10px;">Cantidad de Envio</th>
+                    <th style="padding: 10px;">Fecha de Envío</th>
+                    <th style="padding: 10px;">Cantidad de Recepcion</th>
+                    <th style="padding: 10px;">Fecha de ultima Recepcion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let mat of detalleMateriales" style="border-bottom: 1px solid #ddd;">
+                    <td>{{ resumen?.departamento ?? 'GENERAL' }}</td>
+                    <td>{{ mat.nombre_material }}</td>
+                    <td>{{ mat.envio }}</td>
+                    <td>{{ mat.fecha_envio | date:'yyyy-MM-dd HH:mm' }}</td>
+                    <td>{{ mat.cantidad_recepcionada }}</td>
+                    <td>{{ mat.fecha_recepcion ? (mat.fecha_recepcion | date:'yyyy-MM-dd HH:mm') : 'Pendiente' }}</td>
+                  </tr>
+                  <tr *ngIf="detalleMateriales.length === 0">
+                    <td colspan="7" style="padding: 15px; color: #507D4F; font-weight: bold;">
+                      No hay materiales para mostrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lista-cajas" *ngIf="selectedIndicator.id === 28" style="margin-top: 50px;">
+              <table class="tabla-cajas" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead style="background-color: #507D4F; color: white;">
+                  <tr>
+                    <th style="padding: 10px;">Departamento</th>
+                    <th style="padding: 10px;">Material</th>
+                    <th style="padding: 10px;">Cantidad de Envio</th>
+                    <th style="padding: 10px;">Fecha de Envío</th>
+                    <th style="padding: 10px;">Cantidad de Recepcion</th>
+                    <th style="padding: 10px;">Fecha de ultima Recepcion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let mat of detalleMateriales" style="border-bottom: 1px solid #ddd;">
+                    <td>{{ resumen?.departamento ?? 'GENERAL' }}</td>
+                    <td>{{ mat.nombre_material }}</td>
+                    <td>{{ mat.envio }}</td>
+                    <td>{{ mat.fecha_envio | date:'yyyy-MM-dd HH:mm' }}</td>
+                    <td>{{ mat.cantidad_recepcionada }}</td>
+                    <td>{{ mat.fecha_recepcion ? (mat.fecha_recepcion | date:'yyyy-MM-dd HH:mm') : 'Pendiente' }}</td>
+                  </tr>
+                  <tr *ngIf="detalleMateriales.length === 0">
+                    <td colspan="7" style="padding: 15px; color: #507D4F; font-weight: bold;">
+                      No hay materiales para mostrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="lista-cajas" *ngIf="selectedIndicator.id === 29" style="margin-top: 50px;">
+              <table class="tabla-cajas" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead style="background-color: #507D4F; color: white;">
+                  <tr>
+                    <th style="padding: 10px;">Departamento</th>
+                    <th style="padding: 10px;">Material</th>
+                    <th style="padding: 10px;">Cantidad de Envio</th>
+                    <th style="padding: 10px;">Fecha de Envío</th>
+                    <th style="padding: 10px;">Cantidad de Recepcion</th>
+                    <th style="padding: 10px;">Fecha de ultima Recepcion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let mat of detalleMateriales" style="border-bottom: 1px solid #ddd;">
+                    <td>{{ resumen?.departamento ?? 'GENERAL' }}</td>
+                    <td>{{ mat.nombre_material }}</td>
+                    <td>{{ mat.envio }}</td>
+                    <td>{{ mat.fecha_envio | date:'yyyy-MM-dd HH:mm' }}</td>
+                    <td>{{ mat.cantidad_recepcionada }}</td>
+                    <td>{{ mat.fecha_recepcion ? (mat.fecha_recepcion | date:'yyyy-MM-dd HH:mm') : 'Pendiente' }}</td>
+                  </tr>
+                  <tr *ngIf="detalleMateriales.length === 0">
+                    <td colspan="7" style="padding: 15px; color: #507D4F; font-weight: bold;">
+                      No hay materiales para mostrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+          </div>
+        </div>
+      </div>
+
+    <ng-template #seleccionaUno>
+      <app-mapa-indicador></app-mapa-indicador>
+    </ng-template>
+
+</div>
+
+<app-footer></app-footer>

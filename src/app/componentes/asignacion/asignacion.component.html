@@ -1,0 +1,285 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<div class="contenedor-secciones">
+  <section class="seccion-usuarios" style="padding: 20px 15px;">
+    <div class="header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <h2 class="header-title" style="font-weight: bold; color: #ffffff; font-size: 30px; margin: 0;">SELECCIÓN DE USUARIO</h2>
+      <div class="search-box" style="display: flex; align-items: center; background-color: #e0e0e0; border-radius: 6px; padding: 2px 8px;">
+        <i class="fa-solid fa-magnifying-glass" style="margin-right: 6px; color: #333; font-size: 15px;"></i>
+        <input type="text" id="buscar" placeholder="Buscar..." [(ngModel)]="filtroUsuario"  (ngModelChange)="setFiltroUsuario($event)"
+          style="border: none; background: transparent; outline: none; font-weight: bold; color: #000; font-size: 15px; width: 330px; padding: 6px 10px;" />
+      </div>
+    </div>
+    <div class="carousel-container" style="position: relative; display: flex; align-items: center; justify-content: center;">
+      <button class="nav-btn left"
+              (click)="anteriorUsuario()"
+              [disabled]="inicioCarruselUsuarios === 0"
+              style="position: absolute; left: 0; z-index: 1; background-color: #507D4F; color: white; border: none; padding: 6px 10px; border-radius: 5px; font-size: 15px;">
+        ❮
+      </button>
+      <div class="carousel"
+          style="display: flex; gap: 10px; overflow-x: auto; padding: 8px 30px; scroll-behavior: smooth;">
+        <ng-container *ngFor="let usuario of getUsuariosFiltrados().slice(inicioCarruselUsuarios, inicioCarruselUsuarios + 7)">
+          <div class="card"
+              [class.deshabilitado]="selectedUserId !== null && selectedUserId !== usuario.id_usuario"
+              [class.seleccionado]="selectedUserId === usuario.id_usuario"
+              (click)="selectedUserId === usuario.id_usuario ? cancelarUsuario() : asignarUsuarioPorId(usuario.id_usuario)"
+              style="background-color: #fff; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 6px 10px; cursor: pointer; transition: transform 0.2s; width: 220px; display: flex; align-items: center; justify-content: center;">
+            <div class="content" style="width: 100%;">
+              <h4 style="font-weight: bold; color: #000; font-size: 15px; margin: 0; text-align: center;">
+                {{ usuario.nombre_completo }}
+              </h4>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <button class="nav-btn right"
+              (click)="siguienteUsuario()"
+              [disabled]="inicioCarruselUsuarios + 7 >= getUsuariosFiltrados().length"
+              style="position: absolute; right: 0; z-index: 1; background-color: #507D4F; color: white; border: none; padding: 6px 10px; border-radius: 5px; font-size: 15px;">
+        ❯
+      </button>
+    </div>
+  </section>
+</div>
+
+<div class="contenedor-secciones">
+    <section class="seccion-usuarios">
+      <div class="row d-flex">
+        <div class="col-md-7 flex-grow-1">
+          <div class="header text-center">
+      <h2 class="header-title" style="font-weight: bold; color: #ffffff; font-size: 30px; margin: 0;">SELECCIÓN DE MATERIALES</h2>
+          </div>
+          <br>
+          <div class="material-list">
+            <div class="row">
+              <ng-container *ngFor="let tipo of listaTiposMaterial">
+                <div
+                  class="col-md-4"
+                  *ngIf="['tabletas', 'operativo de campo', 'capacitacion', 'difusion y comunicacion', 'gps cartografia'].includes(
+                    tipo.tipo_de_material.toLowerCase().trim()
+                  )"
+                >
+                  <h4 class="tipo-titulo text-center" style="font-weight: bold;">
+                    {{ tipo.tipo_de_material }}
+                  </h4>
+                  <p class="text-center" style="font-size: 15px; color: gray; font-weight: bold;">
+                    Límite:
+                    <span *ngIf="tipo.tipo_de_material.toLowerCase() === 'operativo de campo'">Sin límite</span>
+                    <span *ngIf="tipo.tipo_de_material.toLowerCase() === 'tabletas'">1</span>
+                    <span *ngIf="tipo.tipo_de_material.toLowerCase() === 'capacitacion'">Sin límite</span>
+                    <span *ngIf="tipo.tipo_de_material.toLowerCase() === 'difusion y comunicacion'">Sin límite</span>
+                    <span *ngIf="tipo.tipo_de_material.toLowerCase() === 'gps cartografia'">Sin límite</span>
+                  </p>
+                  <div *ngIf="tipo.tipo_de_material.toLowerCase().trim() === 'tabletas'" class="mb-1">
+                    <input
+                      type="text"
+                      class="form-control"
+                      style="font-weight: bold;"
+                      placeholder="Buscar tablet..."
+                      [(ngModel)]="filtroTablet"
+                    />
+                  </div>
+                  <div *ngIf="tipo.tipo_de_material.toLowerCase().trim() === 'gps cartografia'" class="mb-1">
+                    <input
+                      type="text"
+                      class="form-control"
+                      style="font-weight: bold;"
+                      placeholder="Buscar GPS..."
+                      [(ngModel)]="filtrogpsCartografia"
+                    />
+                  </div>
+                  <table class="table table-striped">
+                    <thead>
+                      <tr>
+                        <th>Material</th>
+                        <th>Disponible</th>
+                        <th>Cantidad</th>
+                        <th>Agregar</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ng-container
+                        *ngFor="
+                          let material of getMaterialesPorTipo(
+                            tipo.id_tipo_de_material,
+                            tipo.tipo_de_material.toLowerCase().trim() === 'tabletas'
+                              ? filtroTablet
+                              : tipo.tipo_de_material.toLowerCase().trim() === 'gps cartografia'
+                              ? filtrogpsCartografia
+                              : ''
+                          )
+                        "
+                      >
+                        <tr
+                          *ngIf="
+                            getRoleName() === 'Logistico Nacional'
+                              ? (material?.cantidad_almacen || 0) > 0
+                              : (material?.cantidad_departamento_del_usuario || 0) > 0
+                          "
+                        >
+                          <td>{{ material.nombre_de_material }}</td>
+                          <td style="text-align: center; font-weight: bold;">
+                            <span
+                              style="
+                                background-color: #579b67;
+                                color: white;
+                                padding: 4px 8px;
+                                border-radius: 6px;
+                                display: inline-block;
+                                min-width: 40px;
+                              "
+                            >
+                              {{
+                                getRoleName() === 'Logistico Nacional'
+                                  ? (material.cantidad_almacen || 0)
+                                  : (material.cantidad_departamento_del_usuario || 0)
+                              }}
+                            </span>
+                          </td>
+                          <td>
+                            <input
+                              type="number"
+                              class="form-control text-center"
+                              style="font-weight: bold; background-color: antiquewhite;"
+                              [(ngModel)]="material.cantidad"
+                              min="1"
+                              [max]="
+                                getRoleName() === 'Logistico Nacional'
+                                  ? (material.cantidad_almacen || 0)
+                                  : (material.cantidad_departamento_del_usuario || 0)
+                              "
+                              (change)="onQuantityChange(material, tipo.tipo_de_material)"
+                            />
+                          </td>
+                          <td>
+                            <button
+                              class="btn btn-success btn-sm"
+                              (click)="agregarAsignacion(material)"
+                            >
+                              <i class="fa-solid fa-plus"></i>
+                            </button>
+                          </td>
+                        </tr>
+                      </ng-container>
+                    </tbody>
+                  </table>
+                  <div
+                    *ngIf="tipo.tipo_de_material.toLowerCase().trim() === 'tabletas'"
+                    style="font-size: 15px; font-weight: bold; text-align: center; color: brown;"
+                  >
+                    Mostrando
+                    {{
+                      filtroTablet
+                        ? getMaterialesPorTipo(tipo.id_tipo_de_material, filtroTablet).length
+                        : 15
+                    }}
+                    de {{ getTotalTablets(filtroTablet) }} tablets disponibles
+                  </div>
+                  <div
+                    *ngIf="tipo.tipo_de_material.toLowerCase().trim() === 'gps cartografia'"
+                    style="font-size: 15px; font-weight: bold; text-align: center; color: brown;"
+                  >
+                    Mostrando
+                    {{
+                      filtrogpsCartografia
+                        ? getMaterialesPorTipo(
+                            tipo.id_tipo_de_material,
+                            filtrogpsCartografia
+                          ).length
+                        : 15
+                    }}
+                    de {{ getTotalGpsCartografia(filtrogpsCartografia) }} GPS disponibles
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 bg-light p-3 border rounded">
+            <div class="asignacion-container">
+              <div class="detalle">
+                <h3 class="text-center" style="
+                  background-color: #507D4F;
+                  color: white;
+                  font-weight: bold;
+                  font-size: 22px;
+                  padding: 12px 20px;
+                  border-radius: 8px;
+                  margin-top: 20px;
+                  margin-bottom: 15px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 10px;
+                ">
+                  <i class="fa-solid fa-box-open"></i>
+                  Materiales Agregados
+                </h3>
+                <div *ngIf="listaAsignaciones.length > 0; else noMaterial" class="materiales-container">
+                  <div class="material-card" *ngFor="let item of listaAsignaciones; let i = index">
+                    <div class="material-header">
+                      <h4 class="material-nombre">{{ item.nombre_de_material }}</h4>
+                    </div>
+                    <div class="material-footer">
+                      <span class="material-cantidad">
+                        <i class="fa-solid fa-layer-group"></i>‎ ‎ Cantidad: ‎  {{ item.cantidad_asignada }}
+                      </span>
+                      <button class="eliminar-btn" (click)="eliminarAsignacion(i)">
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              <ng-template #noMaterial>
+                <div style="
+                  background-color: #fff8dc;
+                  border: 1px solid #e0d7a3;
+                  padding: 20px;
+                  border-radius: 10px;
+                  text-align: center;
+                  color: #555;
+                  font-weight: bold;
+                  font-size: 16px;
+                  margin-top: 15px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 10px;
+                ">
+                  <i class="fa fa-question-circle icon-question" style="color: #d6a100; font-size: 20px;"></i>
+                  No se ha agregado ningún material
+                </div>
+              </ng-template>
+              </div>
+              <div class="text-center mt-4">
+                <button class="btn completar-btn"
+                        (click)="completarAsignacion()"
+                        [disabled]="selectedUserId === null || listaAsignaciones.length === 0"
+                        style="
+                          background-color: #4f647d;
+                          color: white;
+                          font-weight: bold;
+                          font-size: 1.1rem;
+                          padding: 12px 20px;
+                          border: none;
+                          border-radius: 12px;
+                          width: 100%;
+                          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                          transition: all 0.3s ease;
+                        "
+                        [ngClass]="{ 'disabled-btn': selectedUserId === null || listaAsignaciones.length === 0 }">
+                  <i class="fa-solid fa-check me-2"></i> COMPLETAR ASIGNACIÓN
+                </button>
+              </div>
+            </div>
+        </div>
+      </div>
+    </section>
+</div>
+
+<app-lista-asignacion></app-lista-asignacion>
+
+<app-footer></app-footer>
+

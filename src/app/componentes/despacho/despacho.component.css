@@ -1,0 +1,148 @@
+/* General Styles */
+* {
+  font-family: 'Arial', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: bold !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.container-fluid {
+  padding-left: 2cm;
+  padding-right: 2cm;
+}
+
+.contenedor-button {
+  border-radius: 10px;
+  padding: 8px 24px;
+  width: 120px;
+  font-size: 15px;
+  font-weight: bold;
+  border: 3px solid #528657b1;
+  background-color: #f0f0f0;  /* Verde claro seleccionado */
+  color: rgb(35, 35, 35);
+}
+
+.contenedor-button:hover {
+  background-color: #507d54d3;
+  color: white;
+}
+
+.contenedor-button.active {
+  background-color: #507D4F;
+  color: #ffffff;
+  border: 3px solid #528657b1;
+  box-shadow: #333;
+}
+
+.item-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  max-width: 140px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+  font-weight: bold;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 5px;
+  background-color: #f5f5f5;
+  color: #333;
+  margin: 4px 0;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Bolsa - Verde #507D4F pastel */
+.bolsa-wrapper.active-bolsa {
+  background-color: #a3c3a0cc; /* pastel verde */
+  color: #35532d;
+  border-color: #a3c3a0cc;
+}
+
+/* Centro Operativo - Azul #3070b3 pastel */
+.centro-operativo-wrapper.active-centro {
+  background-color: #9bbce6cc; /* pastel azul */
+  color: #1e3d66;
+  border-color: #9bbce6cc;
+}
+
+/* Caja Extra - Azul grisáceo #4a76a8 pastel */
+.caja-extra-wrapper.active-extra {
+  background-color: #a0b9d6cc; /* pastel azul grisáceo */
+  color: #2d4969;
+  border-color: #a0b9d6cc;
+}
+
+/* Caja Jefe AG - Rojo #b33030 pastel */
+.caja-jefe_ag-wrapper.active-jefe_ag {
+  background-color: #d99493cc; /* pastel rojo suave */
+  color: #601a1a;
+  border-color: #d99493cc;
+}
+
+
+.item-nombre {
+  flex: 1;
+  text-align: center;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.btn-remove {
+  height: 28px;
+  width: 28px;
+  border: none;
+  border-radius: 3px;
+  background-color: #a64b54;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-remove:hover {
+  background-color: #c82333;
+}
+
+.btn-remove i {
+  font-weight: bold;
+  font-size: 1.3rem;
+  line-height: 1;
+  user-select: none;
+}
+
+
+
+.item-default {
+  background-color: #f8f9fa;
+  border-left: 6px solid #507D4F;
+}
+
+.item-activo-caja {
+  background-color: #74747425 !important;
+  border-left: 6px solid #507D4F;
+}
+.item-activo-bolsa {
+  background-color: #74747425 !important;
+  border-left: 6px solid #507D4F;
+}
+.item-activo-yute {
+  background-color: #74747425 !important;
+  border-left: 6px solid #507D4F;
+}
+.item-activo-sobre {
+  background-color: #74747425 !important;
+  border-left: 6px solid #507D4F;
+}

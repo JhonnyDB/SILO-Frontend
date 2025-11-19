@@ -1,0 +1,925 @@
+<app-barra></app-barra>
+
+<app-navegacion></app-navegacion>
+
+
+<div class="container">
+  <h2 class="title"></h2>
+  <div class="content">
+    <div class="filters">
+      <div class="filter-header">
+        <h3><i class="fa fa-search"></i> BUSCAR ...</h3>
+      </div>
+      <div class="filter-item">
+        <input
+          type="text"
+          id="searchText"
+          [(ngModel)]="searchText"
+          (input)="Filtrar_Recepcion_Envio()"
+          placeholder="Buscar por Departamento, Cod. Unico ... etc."
+        />
+      </div>
+      <br><br>
+      <div class="filter-row">
+        <div class="filter-item">
+          <label for="fechaInicio">FECHA INICIO:</label>
+          <input
+            type="date"
+            id="fechaInicio"
+            [(ngModel)]="fechaInicio"
+            (change)="Filtrar_Recepcion_Envio()"
+          />
+        </div>
+        <div class="filter-item">
+          <label for="fechaFin">FECHA FIN:</label>
+          <input
+            type="date"
+            id="fechaFin"
+            [(ngModel)]="fechaFin"
+            (change)="Filtrar_Recepcion_Envio()"
+          />
+        </div>
+        <div class="filter-item">
+          <label for="fechaFin">LIMPIAR</label>
+          <button
+            class="btn-clear-filters"
+            (click)="limpiarFechas()"
+            title="Limpiar fechas"
+          >
+            <i class="fa fa-eraser"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+
+        <div class="row contenedor-control shadow rounded p-4 mx-2" style="background-color: #f8f9fa; font-size: 15px;">
+          <div class="col-md-6 d-flex align-items-center p-4 border-end">
+            <img src="assets/cajas censales.jpg" alt="Caja AG" width="190" style="margin-right: 50px;"/>
+              <div>
+                <h2 class="fw-bold text-white px-2 py-1 mb-3" style="background-color: #dac47f; display: inline-block; font-size: 20px;">
+                  CAJAS CENSALES (AG)
+                </h2>
+                <p class="fw-semibold text-dark mb-3" style="font-size: 15px; text-align: justify;">
+                  Aquí puedes ver el historial detallado del personal que ha recepcionado o enviado las cajas censales (AG),
+                  las cuales contienen el material de cada área agropecuaria.
+                </p>
+                <div class="btn-group">
+                  <button (click)="verAGs()" class="btn-ag-custom btn-ag-ag" style="font-size: 15px;">AGs</button>
+                  <button (click)="verCO()" class="btn-ag-custom btn-ag-co" style="font-size: 15px;">Co</button>
+                  <button (click)="verEX()" class="btn-ag-custom btn-ag-ex" style="font-size: 15px;">Ex</button>
+                </div>
+              </div>
+
+          </div>
+          <div class="col-md-6 d-flex align-items-center p-4">
+            <img src="assets/bolsas censales.jpg" alt="Bolsa AE" width="190" style="margin-right: 50px;"/>
+            <div>
+              <h2 class="fw-bold text-white px-2 py-1 mb-3" style="background-color: #dac47f; display: inline-block; font-size: 20px;">
+                BOLSAS CENSALES (AE)
+              </h2>
+              <p class="fw-semibold text-dark mb-3" style="font-size: 15px; text-align: justify;">
+                Cada bolsa censal (AE) escaneada queda registrada en el sistema. Aquí se muestra el historial de envío o recepción por parte de las Bolsas Censales escaneadas.
+              </p>
+              <div class="btn-group">
+                <button (click)="verAEs()" class="btn-ag-custom btn-ag-ag" style="font-size: 15px;">Ver AEs</button>
+                <button (click)="verJAG()" class="btn-ag-custom btn-ag-jag" style="font-size: 15px;">Jag</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div *ngIf="!modoVista"
+              class="text-center mt-4 p-3 rounded shadow-sm"
+              style="background-color: #e9f0ec; border-left: 5px solid #649a6f; color: #000; font-weight: bold; font-size: 15px;">
+          <i class="fa fa-exclamation-triangle me-2" style="color: #d1a82c; font-size: 18px;"></i>
+          Por favor, seleccione una opción: Ver AEs o AGs escaneadas para mostrar los datos.
+        </div>
+        <br>
+
+        <table *ngIf="modoVista === 'AG'" class="full-width-table">
+            <thead>
+              <tr>
+                <th rowspan="2">Nro.</th>
+                <th rowspan="2">Departamento</th>
+                <th rowspan="2">Cod. Dep</th>
+                <th rowspan="2">Municipio</th>
+                <th rowspan="2">UTCA</th>
+                <th rowspan="2">Codigo Unico AG</th>
+                <th colspan="2">Recepcion</th>
+                <th colspan="2">Envio</th>
+                <th rowspan="2">Estado</th>
+                <th rowspan="2">Historial</th>
+              </tr>
+              <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+              </tr>
+            </thead>
+          <tbody>
+            <ng-container *ngFor="let ag of paginatedEnvio_Recepcion_ag; let i = index">
+            <tr>
+              <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+              <td>{{ ag.estado_actual.departamento || 'N/A' }}</td>
+              <td>{{ ag.estado_actual.codigo_departamental || 'N/A' }}</td>
+              <td>{{ ag.estado_actual.municipio || 'N/A' }}</td>
+              <td>{{ ag.estado_actual.utca || 'N/A' }}</td>
+              <td>{{ ag.codigo_unico_ag || 'N/A' }}</td>
+              <td [ngClass]="{'cell-error': !ag.estado_actual.fecha_recepcion}">
+                {{ ag.estado_actual.fecha_recepcion ? (ag.estado_actual.fecha_recepcion | date:'yyyy-MM-dd') : 'N/A' }}
+              </td>
+              <td [ngClass]="{'cell-error': !ag.estado_actual.hora_recepcion}">
+                {{ ag.estado_actual.hora_recepcion || 'N/A' }}
+              </td>
+              <td [ngClass]="{'cell-error': !ag.estado_actual.fecha_envio}">
+                {{ ag.estado_actual.fecha_envio ? (ag.estado_actual.fecha_envio | date:'yyyy-MM-dd') : 'N/A' }}
+              </td>
+              <td [ngClass]="{'cell-error': !ag.estado_actual.hora_envio}">
+                {{ ag.estado_actual.hora_envio || 'N/A' }}
+              </td>
+              <td>
+                <span
+                  [ngClass]="{
+                    'badge-recepcion': ag.estado_actual.estado_caratula === 'RECEPCION',
+                    'badge-envio': ag.estado_actual.estado_caratula === 'ENVIO',
+                    'badge-otro': ag.estado_actual.estado_caratula !== 'RECEPCION' && ag.estado_actual.estado_caratula !== 'ENVIO'
+                  }"
+                >
+                  {{
+                    ag.estado_actual.estado_caratula === 'RECEPCION' ? 'RECEPCIONADO' :
+                    ag.estado_actual.estado_caratula === 'ENVIO' ? 'ENVIADO' :
+                    'N/A'
+                  }}
+                </span>
+              </td>
+              <td class="text-center">
+                <button
+                  class="ver-historial-btn"
+                  (click)="toggleHistorial(ag)">
+                  <i class="fa" [ngClass]="ag.showHistorial ? 'fa-eye-slash' : 'fa-eye'"></i>
+                  {{ ag.showHistorial ? 'Ocultar' : 'Ver' }}
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="ag.showHistorial">
+              <td colspan="16" style="background-color: #f9f9f9;">
+                <div class="titulo-historial">
+                  HISTORIAL DE USUARIOS
+                </div>
+                <div *ngIf="ag.historial && ag.historial.length > 0; else noHistorial">
+                  <table class="table table-bordered historial-table mt-2">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Nro</th>
+                        <th>Usuario</th>
+                        <th>Cargo</th>
+                        <th>Departamento</th>
+                        <th>Ubicación del Usuario</th>
+                        <th>Mapa</th>
+                        <th>Tipo de Registro</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let h of ag.historial; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ h.usuario }}</td>
+                        <td>{{ h.cargo_silo || 'N/A' }}</td>
+                        <td>{{ h.departamento }}</td>
+                        <td>{{ h.direccion_convertida || '...' }}</td>
+                        <td class="text-center align-middle">
+                          <div style="display: flex; justify-content: center; align-items: center;">
+                            <button
+                              *ngIf="h.ubicacion && h.ubicacion.includes(','); else sinUbicacion"
+                              class="mapa-btn"
+                              [attr.aria-label]="'Ver en Google Maps'"
+                              [title]="'Ver en Google Maps'"
+                              (click)="abrirEnMapa(h.ubicacion)">
+                              <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                            <ng-template #sinUbicacion>
+                              <i class="fas fa-map-marker-alt text-muted" title="Sin ubicación disponible" style="font-size:20px; opacity:0.4;"></i>
+                            </ng-template>
+                          </div>
+                        </td>
+                        <td>{{ h.tipo_de_accion || 'N/A' }}</td>
+                        <td>
+                          {{ h.estado_caratula === 'RECEPCION' ? h.fecha_recepcion : h.fecha_envio }}
+                        </td>
+                        <td>
+                          {{ h.estado_caratula === 'RECEPCION' ? h.hora_recepcion : h.hora_envio }}
+                        </td>
+                        <td>{{ h.estado_caratula }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <ng-template #noHistorial>
+                  <table class="table table-bordered historial-table mt-2">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Nro</th>
+                        <th>Usuario</th>
+                        <th>Cargo</th>
+                        <th>Departamento</th>
+                        <th>Municipio</th>
+                        <th>UTCA</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td colspan="8" class="text-center text-muted">
+                          <i class="fa fa-info-circle"></i> No hay historial disponible para esta carátula.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </ng-template>
+              </td>
+            </tr>
+            </ng-container>
+            <tr *ngIf="paginatedEnvio_Recepcion_ag.length === 0">
+              <td colspan="15" class="no-data-message">
+                <i class="fa fa-question-circle icon-question"></i>
+                No se encontraron registros.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      <table *ngIf="modoVista === 'AE'" class="full-width-table">
+            <thead>
+            <tr>
+              <th rowspan="2">Nro.</th>
+              <th rowspan="2">Departamento</th>
+              <th rowspan="2">Cod. Dep</th>
+              <th rowspan="2">Municipio</th>
+              <th rowspan="2">UTCA</th>
+              <th rowspan="2">Codigo Unico AE</th>
+              <th colspan="2">Recepcion</th>
+              <th colspan="2">Envio</th>
+              <th rowspan="2">Estado</th>
+              <th rowspan="2">Historial</th>
+            </tr>
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let ae of paginatedEnvio_Recepcion_ae; let i = index">
+          <tr>
+            <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+            <td>{{ ae.estado_actual.departamento || 'N/A' }}</td>
+            <td>{{ ae.estado_actual.codigo_departamental || 'N/A' }}</td>
+            <td>{{ ae.estado_actual.municipio || 'N/A' }}</td>
+            <td>{{ ae.estado_actual.utca || 'N/A' }}</td>
+            <td>{{ ae.codigo_unico_ae || 'N/A' }}</td>
+            <td [ngClass]="{'cell-error': !ae.estado_actual.fecha_recepcion}">
+              {{ ae.estado_actual.fecha_recepcion ? (ae.estado_actual.fecha_recepcion | date:'yyyy-MM-dd') : 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !ae.estado_actual.hora_recepcion}">
+              {{ ae.estado_actual.hora_recepcion || 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !ae.estado_actual.fecha_envio}">
+              {{ ae.estado_actual.fecha_envio ? (ae.estado_actual.fecha_envio | date:'yyyy-MM-dd') : 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !ae.estado_actual.hora_envio}">
+              {{ ae.estado_actual.hora_envio || 'N/A' }}
+            </td>
+            <td>
+              <span
+                [ngClass]="{
+                  'badge-recepcion': ae.estado_actual.estado_caratula === 'RECEPCION',
+                  'badge-envio': ae.estado_actual.estado_caratula === 'ENVIO',
+                  'badge-otro': ae.estado_actual.estado_caratula !== 'RECEPCION' && ae.estado_actual.estado_caratula !== 'ENVIO'
+                }"
+              >
+                {{
+                  ae.estado_actual.estado_caratula === 'RECEPCION' ? 'RECEPCIONADO' :
+                  ae.estado_actual.estado_caratula === 'ENVIO' ? 'ENVIADO' :
+                  'N/A'
+                }}
+              </span>
+            </td>
+            <td class="text-center">
+              <button
+                class="ver-historial-btn"
+                (click)="toggleHistorial(ae)">
+                <i class="fa" [ngClass]="ae.showHistorial ? 'fa-eye-slash' : 'fa-eye'"></i>
+                {{ ae.showHistorial ? 'Ocultar' : 'Ver' }}
+              </button>
+            </td>
+          </tr>
+        <tr *ngIf="ae.showHistorial">
+          <td colspan="16" style="background-color: #f9f9f9;">
+            <div class="titulo-historial">
+              HISTORIAL DE USUARIOS
+            </div>
+            <div *ngIf="ae.historial && ae.historial.length > 0; else noHistorial">
+              <table class="table table-bordered historial-table mt-2">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Nro</th>
+                        <th>Usuario</th>
+                        <th>Cargo</th>
+                        <th>Departamento</th>
+                        <th>Ubicación del Usuario</th>
+                        <th>Mapa</th>
+                        <th>Tipo de Registro</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let h of ae.historial; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ h.usuario }}</td>
+                        <td>{{ h.cargo_silo || 'N/A' }}</td>
+                        <td>{{ h.departamento }}</td>
+                        <td>{{ h.direccion_convertida || '...' }}</td>
+                        <td class="text-center align-middle">
+                          <div style="display: flex; justify-content: center; align-items: center;">
+                            <button
+                              *ngIf="h.ubicacion && h.ubicacion.includes(','); else sinUbicacion"
+                              class="mapa-btn"
+                              [attr.aria-label]="'Ver en Google Maps'"
+                              [title]="'Ver en Google Maps'"
+                              (click)="abrirEnMapa(h.ubicacion)">
+                              <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                            <ng-template #sinUbicacion>
+                              <i class="fas fa-map-marker-alt text-muted" title="Sin ubicación disponible" style="font-size:20px; opacity:0.4;"></i>
+                            </ng-template>
+                          </div>
+                        </td>
+                        <td>{{ h.tipo_de_accion || 'N/A' }}</td>
+                        <td>
+                          {{ h.estado_caratula === 'RECEPCION' ? h.fecha_recepcion : h.fecha_envio }}
+                        </td>
+                        <td>
+                          {{ h.estado_caratula === 'RECEPCION' ? h.hora_recepcion : h.hora_envio }}
+                        </td>
+                        <td>{{ h.estado_caratula }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+            </div>
+
+            <ng-template #noHistorial>
+              <table class="table table-bordered historial-table mt-2">
+                <thead class="table-light">
+                  <tr>
+                    <th>Nro</th>
+                    <th>Usuario</th>
+                    <th>Cargo</th>
+                    <th>Departamento</th>
+                    <th>Municipio</th>
+                    <th>UTCA</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="8" class="text-center text-muted">
+                      <i class="fa fa-info-circle"></i> No hay historial disponible para esta carátula.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </ng-template>
+          </td>
+        </tr>
+          </ng-container>
+          <tr *ngIf="paginatedEnvio_Recepcion_ae.length === 0">
+            <td colspan="15" class="no-data-message">
+              <i class="fa fa-question-circle icon-question"></i>
+              No se encontraron registros para las bolsas.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table *ngIf="modoVista === 'CO'" class="full-width-table">
+            <thead>
+            <tr>
+              <th rowspan="2">Nro.</th>
+              <th rowspan="2">Departamento</th>
+              <th rowspan="2">Cod. Dep</th>
+              <th rowspan="2">Municipio</th>
+              <th rowspan="2">UTCA</th>
+              <th rowspan="2">Codigo Unico CO</th>
+              <th colspan="2">Recepcion</th>
+              <th colspan="2">Envio</th>
+              <th rowspan="2">Estado</th>
+              <th rowspan="2">Historial</th>
+            </tr>
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let co of paginatedEnvio_Recepcion_co; let i = index">
+          <tr>
+            <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+            <td>{{ co.estado_actual.departamento || 'N/A' }}</td>
+            <td>{{ co.estado_actual.codigo_departamental || 'N/A' }}</td>
+            <td>{{ co.estado_actual.municipio || 'N/A' }}</td>
+            <td>{{ co.estado_actual.utca || 'N/A' }}</td>
+            <td>{{ co.codigo_unico_co || 'N/A' }}</td>
+            <td [ngClass]="{'cell-error': !co.estado_actual.fecha_recepcion}">
+              {{ co.estado_actual.fecha_recepcion ? (co.estado_actual.fecha_recepcion | date:'yyyy-MM-dd') : 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !co.estado_actual.hora_recepcion}">
+              {{ co.estado_actual.hora_recepcion || 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !co.estado_actual.fecha_envio}">
+              {{ co.estado_actual.fecha_envio ? (co.estado_actual.fecha_envio | date:'yyyy-MM-dd') : 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !co.estado_actual.hora_envio}">
+              {{ co.estado_actual.hora_envio || 'N/A' }}
+            </td>
+            <td>
+              <span
+                [ngClass]="{
+                  'badge-recepcion': co.estado_actual.estado_caratula === 'RECEPCION',
+                  'badge-envio': co.estado_actual.estado_caratula === 'ENVIO',
+                  'badge-otro': co.estado_actual.estado_caratula !== 'RECEPCION' && co.estado_actual.estado_caratula !== 'ENVIO'
+                }"
+              >
+                {{
+                  co.estado_actual.estado_caratula === 'RECEPCION' ? 'RECEPCIONADO' :
+                  co.estado_actual.estado_caratula === 'ENVIO' ? 'ENVIADO' :
+                  'N/A'
+                }}
+              </span>
+            </td>
+            <td class="text-center">
+              <button
+                class="ver-historial-btn"
+                (click)="toggleHistorial(co)">
+                <i class="fa" [ngClass]="co.showHistorial ? 'fa-eye-slash' : 'fa-eye'"></i>
+                {{ co.showHistorial ? 'Ocultar' : 'Ver' }}
+              </button>
+            </td>
+          </tr>
+        <tr *ngIf="co.showHistorial">
+          <td colspan="16" style="background-color: #f9f9f9;">
+            <div class="titulo-historial">
+              HISTORIAL DE USUARIOS
+            </div>
+            <div *ngIf="co.historial && co.historial.length > 0; else noHistorial">
+              <table class="table table-bordered historial-table mt-2">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Nro</th>
+                        <th>Usuario</th>
+                        <th>Cargo</th>
+                        <th>Departamento</th>
+                        <th>Ubicación del Usuario</th>
+                        <th>Mapa</th>
+                        <th>Tipo de Registro</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let h of co.historial; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ h.usuario }}</td>
+                        <td>{{ h.cargo_silo || 'N/A' }}</td>
+                        <td>{{ h.departamento }}</td>
+                        <td>{{ h.direccion_convertida || '...' }}</td>
+                        <td class="text-center align-middle">
+                          <div style="display: flex; justify-content: center; align-items: center;">
+                            <button
+                              *ngIf="h.ubicacion && h.ubicacion.includes(','); else sinUbicacion"
+                              class="mapa-btn"
+                              [attr.aria-label]="'Ver en Google Maps'"
+                              [title]="'Ver en Google Maps'"
+                              (click)="abrirEnMapa(h.ubicacion)">
+                              <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                            <ng-template #sinUbicacion>
+                              <i class="fas fa-map-marker-alt text-muted" title="Sin ubicación disponible" style="font-size:20px; opacity:0.4;"></i>
+                            </ng-template>
+                          </div>
+                        </td>
+                        <td>{{ h.tipo_de_accion || 'N/A' }}</td>
+                        <td>
+                          {{ h.estado_caratula === 'RECEPCION' ? h.fecha_recepcion : h.fecha_envio }}
+                        </td>
+                        <td>
+                          {{ h.estado_caratula === 'RECEPCION' ? h.hora_recepcion : h.hora_envio }}
+                        </td>
+                        <td>{{ h.estado_caratula }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+            </div>
+
+            <ng-template #noHistorial>
+              <table class="table table-bordered historial-table mt-2">
+                <thead class="table-light">
+                  <tr>
+                    <th>Nro</th>
+                    <th>Usuario</th>
+                    <th>Cargo</th>
+                    <th>Departamento</th>
+                    <th>Municipio</th>
+                    <th>UTCA</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="8" class="text-center text-muted">
+                      <i class="fa fa-info-circle"></i> No hay historial disponible para esta carátula.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </ng-template>
+          </td>
+        </tr>
+          </ng-container>
+          <tr *ngIf="paginatedEnvio_Recepcion_co.length === 0">
+            <td colspan="15" class="no-data-message">
+              <i class="fa fa-question-circle icon-question"></i>
+              No se encontraron registros para los Centro Operativos.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table *ngIf="modoVista === 'EX'" class="full-width-table">
+            <thead>
+            <tr>
+              <th rowspan="2">Nro.</th>
+              <th rowspan="2">Departamento</th>
+              <th rowspan="2">Cod. Dep</th>
+              <th rowspan="2">Municipio</th>
+              <th rowspan="2">UTCA</th>
+              <th rowspan="2">Codigo Unico EX</th>
+              <th colspan="2">Recepcion</th>
+              <th colspan="2">Envio</th>
+              <th rowspan="2">Estado</th>
+              <th rowspan="2">Historial</th>
+            </tr>
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let ex of paginatedEnvio_Recepcion_ex; let i = index">
+          <tr>
+            <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+            <td>{{ ex.estado_actual.departamento || 'N/A' }}</td>
+            <td>{{ ex.estado_actual.codigo_departamental || 'N/A' }}</td>
+            <td>{{ ex.estado_actual.municipio || 'N/A' }}</td>
+            <td>{{ ex.estado_actual.utca || 'N/A' }}</td>
+            <td>{{ ex.codigo_unico_extra || 'N/A' }}</td>
+            <td [ngClass]="{'cell-error': !ex.estado_actual.fecha_recepcion}">
+              {{ ex.estado_actual.fecha_recepcion ? (ex.estado_actual.fecha_recepcion | date:'yyyy-MM-dd') : 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !ex.estado_actual.hora_recepcion}">
+              {{ ex.estado_actual.hora_recepcion || 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !ex.estado_actual.fecha_envio}">
+              {{ ex.estado_actual.fecha_envio ? (ex.estado_actual.fecha_envio | date:'yyyy-MM-dd') : 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !ex.estado_actual.hora_envio}">
+              {{ ex.estado_actual.hora_envio || 'N/A' }}
+            </td>
+            <td>
+              <span
+                [ngClass]="{
+                  'badge-recepcion': ex.estado_actual.estado_caratula === 'RECEPCION',
+                  'badge-envio': ex.estado_actual.estado_caratula === 'ENVIO',
+                  'badge-otro': ex.estado_actual.estado_caratula !== 'RECEPCION' && ex.estado_actual.estado_caratula !== 'ENVIO'
+                }"
+              >
+                {{
+                  ex.estado_actual.estado_caratula === 'RECEPCION' ? 'RECEPCIONADO' :
+                  ex.estado_actual.estado_caratula === 'ENVIO' ? 'ENVIADO' :
+                  'N/A'
+                }}
+              </span>
+            </td>
+            <td class="text-center">
+              <button
+                class="ver-historial-btn"
+                (click)="toggleHistorial(ex)">
+                <i class="fa" [ngClass]="ex.showHistorial ? 'fa-eye-slash' : 'fa-eye'"></i>
+                {{ ex.showHistorial ? 'Ocultar' : 'Ver' }}
+              </button>
+            </td>
+          </tr>
+        <tr *ngIf="ex.showHistorial">
+          <td colspan="16" style="background-color: #f9f9f9;">
+            <div class="titulo-historial">
+              HISTORIAL DE USUARIOS
+            </div>
+            <div *ngIf="ex.historial && ex.historial.length > 0; else noHistorial">
+              <table class="table table-bordered historial-table mt-2">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Nro</th>
+                        <th>Usuario</th>
+                        <th>Cargo</th>
+                        <th>Departamento</th>
+                        <th>Ubicación del Usuario</th>
+                        <th>Mapa</th>
+                        <th>Tipo de Registro</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let h of ex.historial; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ h.usuario }}</td>
+                        <td>{{ h.cargo_silo || 'N/A' }}</td>
+                        <td>{{ h.departamento }}</td>
+                        <td>{{ h.direccion_convertida || '...' }}</td>
+                        <td class="text-center align-middle">
+                          <div style="display: flex; justify-content: center; align-items: center;">
+                            <button
+                              *ngIf="h.ubicacion && h.ubicacion.includes(','); else sinUbicacion"
+                              class="mapa-btn"
+                              [attr.aria-label]="'Ver en Google Maps'"
+                              [title]="'Ver en Google Maps'"
+                              (click)="abrirEnMapa(h.ubicacion)">
+                              <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                            <ng-template #sinUbicacion>
+                              <i class="fas fa-map-marker-alt text-muted" title="Sin ubicación disponible" style="font-size:20px; opacity:0.4;"></i>
+                            </ng-template>
+                          </div>
+                        </td>
+                        <td>{{ h.tipo_de_accion || 'N/A' }}</td>
+                        <td>
+                          {{ h.estado_caratula === 'RECEPCION' ? h.fecha_recepcion : h.fecha_envio }}
+                        </td>
+                        <td>
+                          {{ h.estado_caratula === 'RECEPCION' ? h.hora_recepcion : h.hora_envio }}
+                        </td>
+                        <td>{{ h.estado_caratula }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+            </div>
+
+            <ng-template #noHistorial>
+              <table class="table table-bordered historial-table mt-2">
+                <thead class="table-light">
+                  <tr>
+                    <th>Nro</th>
+                    <th>Usuario</th>
+                    <th>Cargo</th>
+                    <th>Departamento</th>
+                    <th>Municipio</th>
+                    <th>UTCA</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="8" class="text-center text-muted">
+                      <i class="fa fa-info-circle"></i> No hay historial disponible para esta carátula.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </ng-template>
+          </td>
+        </tr>
+          </ng-container>
+          <tr *ngIf="paginatedEnvio_Recepcion_co.length === 0">
+            <td colspan="15" class="no-data-message">
+              <i class="fa fa-question-circle icon-question"></i>
+              No se encontraron registros para las Cajas Extras.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table *ngIf="modoVista === 'JAG'" class="full-width-table">
+            <thead>
+            <tr>
+              <th rowspan="2">Nro.</th>
+              <th rowspan="2">Departamento</th>
+              <th rowspan="2">Cod. Dep</th>
+              <th rowspan="2">Municipio</th>
+              <th rowspan="2">UTCA</th>
+              <th rowspan="2">Codigo Unico JAG</th>
+              <th colspan="2">Recepcion</th>
+              <th colspan="2">Envio</th>
+              <th rowspan="2">Estado</th>
+              <th rowspan="2">Historial</th>
+            </tr>
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let jag of paginatedEnvio_Recepcion_jag; let i = index">
+          <tr>
+            <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+            <td>{{ jag.estado_actual.departamento || 'N/A' }}</td>
+            <td>{{ jag.estado_actual.codigo_departamental || 'N/A' }}</td>
+            <td>{{ jag.estado_actual.municipio || 'N/A' }}</td>
+            <td>{{ jag.estado_actual.utca || 'N/A' }}</td>
+            <td>{{ jag.codigo_unico_jag || 'N/A' }}</td>
+            <td [ngClass]="{'cell-error': !jag.estado_actual.fecha_recepcion}">
+              {{ jag.estado_actual.fecha_recepcion ? (jag.estado_actual.fecha_recepcion | date:'yyyy-MM-dd') : 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !jag.estado_actual.hora_recepcion}">
+              {{ jag.estado_actual.hora_recepcion || 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !jag.estado_actual.fecha_envio}">
+              {{ jag.estado_actual.fecha_envio ? (jag.estado_actual.fecha_envio | date:'yyyy-MM-dd') : 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': !jag.estado_actual.hora_envio}">
+              {{ jag.estado_actual.hora_envio || 'N/A' }}
+            </td>
+            <td>
+              <span
+                [ngClass]="{
+                  'badge-recepcion': jag.estado_actual.estado_caratula === 'RECEPCION',
+                  'badge-envio': jag.estado_actual.estado_caratula === 'ENVIO',
+                  'badge-otro': jag.estado_actual.estado_caratula !== 'RECEPCION' && jag.estado_actual.estado_caratula !== 'ENVIO'
+                }"
+              >
+                {{
+                  jag.estado_actual.estado_caratula === 'RECEPCION' ? 'RECEPCIONADO' :
+                  jag.estado_actual.estado_caratula === 'ENVIO' ? 'ENVIADO' :
+                  'N/A'
+                }}
+              </span>
+            </td>
+            <td class="text-center">
+              <button
+                class="ver-historial-btn"
+                (click)="toggleHistorial(jag)">
+                <i class="fa" [ngClass]="jag.showHistorial ? 'fa-eye-slash' : 'fa-eye'"></i>
+                {{ jag.showHistorial ? 'Ocultar' : 'Ver' }}
+              </button>
+            </td>
+          </tr>
+        <tr *ngIf="jag.showHistorial">
+          <td colspan="16" style="background-color: #f9f9f9;">
+            <div class="titulo-historial">
+              HISTORIAL DE USUARIOS
+            </div>
+            <div *ngIf="jag.historial && jag.historial.length > 0; else noHistorial">
+              <table class="table table-bordered historial-table mt-2">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Nro</th>
+                        <th>Usuario</th>
+                        <th>Cargo</th>
+                        <th>Departamento</th>
+                        <th>Ubicación del Usuario</th>
+                        <th>Mapa</th>
+                        <th>Tipo de Registro</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let h of jag.historial; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ h.usuario }}</td>
+                        <td>{{ h.cargo_silo || 'N/A' }}</td>
+                        <td>{{ h.departamento }}</td>
+                        <td>{{ h.direccion_convertida || '...' }}</td>
+                        <td class="text-center align-middle">
+                          <div style="display: flex; justify-content: center; align-items: center;">
+                            <button
+                              *ngIf="h.ubicacion && h.ubicacion.includes(','); else sinUbicacion"
+                              class="mapa-btn"
+                              [attr.aria-label]="'Ver en Google Maps'"
+                              [title]="'Ver en Google Maps'"
+                              (click)="abrirEnMapa(h.ubicacion)">
+                              <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                            <ng-template #sinUbicacion>
+                              <i class="fas fa-map-marker-alt text-muted" title="Sin ubicación disponible" style="font-size:20px; opacity:0.4;"></i>
+                            </ng-template>
+                          </div>
+                        </td>
+                        <td>{{ h.tipo_de_accion || 'N/A' }}</td>
+                        <td>
+                          {{ h.estado_caratula === 'RECEPCION' ? h.fecha_recepcion : h.fecha_envio }}
+                        </td>
+                        <td>
+                          {{ h.estado_caratula === 'RECEPCION' ? h.hora_recepcion : h.hora_envio }}
+                        </td>
+                        <td>{{ h.estado_caratula }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+            </div>
+
+            <ng-template #noHistorial>
+              <table class="table table-bordered historial-table mt-2">
+                <thead class="table-light">
+                  <tr>
+                    <th>Nro</th>
+                    <th>Usuario</th>
+                    <th>Cargo</th>
+                    <th>Departamento</th>
+                    <th>Municipio</th>
+                    <th>UTCA</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="8" class="text-center text-muted">
+                      <i class="fa fa-info-circle"></i> No hay historial disponible para esta carátula.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </ng-template>
+          </td>
+        </tr>
+          </ng-container>
+          <tr *ngIf="paginatedEnvio_Recepcion_co.length === 0">
+            <td colspan="15" class="no-data-message">
+              <i class="fa fa-question-circle icon-question"></i>
+              No se encontraron registros para las Bolsas de Jefes Agropecuarios.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <br>
+
+
+      <div class="pagination-container">
+        <div class="entries-per-page">
+          <label for="entriesPerPage">MOSTRAR:</label>
+          <div class="select-wrapper">
+            <select id="entriesPerPage" [(ngModel)]="numberToShow" (change)="updatePagination()">
+              <option *ngFor="let option of pageOptions" [value]="option">{{ option }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pagination-controls">
+          <button class="pagination-button" (click)="goToFirstPage()" [disabled]="currentPage === 1" title="Primera página">
+            <i class="fa fa-angle-double-left"></i>
+          </button>
+          <button class="pagination-button" (click)="goToPreviousPage()" [disabled]="currentPage === 1" title="Página anterior">
+            <i class="fa fa-angle-left"></i>
+          </button>
+          <button class="pagination-button" (click)="goToNextPage()" [disabled]="currentPage === totalPages" title="Página siguiente">
+            <i class="fa fa-angle-right"></i>
+          </button>
+          <button class="pagination-button" (click)="goToLastPage()" [disabled]="currentPage === totalPages" title="Última página">
+            <i class="fa fa-angle-double-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<br>
+
+
+
+<app-footer></app-footer>

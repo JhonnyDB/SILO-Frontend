@@ -1,0 +1,97 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<br>
+
+<div class="scanner-wrapper">
+
+    <!-- Derecha: Imagen -->
+  <div class="scanner-right">
+
+
+    <img src="assets/pasos_scan.png" alt="Tutorial de escaneo" class="tutorial-image" />
+  </div>
+
+  <!-- Izquierda -->
+  <div class="scanner-left">
+
+    <div class="title-container">
+      <h1 class="title-text">Escanea el Codigo QR</h1>
+    </div>
+
+
+    <div *ngIf="isMobile; else noMobile" class="scanner-container">
+      <button class="scan-button" (click)="startScanner()">
+        <i class="fa-solid fa-camera-retro"></i> Iniciar Escaneo
+      </button>
+
+      <div id="qr-reader" style="margin-top: 1cm;"></div>
+    </div>
+
+      <ng-template #noMobile>
+        <div class="no-mobile">
+          <i class="fa-solid fa-triangle-exclamation">ㅤ</i>
+          El escaneo solo está disponible en dispositivos móviles.
+        </div>
+      </ng-template>
+
+    <div class="subtitle-container">
+      <h1 class="subtitle-text">
+        <i class="fa-solid fa-list-check"></i> Códigos Escaneados
+      </h1>
+    </div>
+
+    <div *ngIf="scannedCodes.length > 0; else noScans">
+      <div class="qr-grid">
+        <div *ngFor="let qr of scannedCodes; let i = index" class="qr-card">
+          <img [src]="qr.image" alt="QR Escaneado" class="qr-image" />
+          <div class="qr-info">
+            <span class="qr-name">{{ qr.name }}</span>
+            <button class="delete-button" (click)="removeCode(i)">
+              <i class="fa-solid fa-trash"></i> ELIMINAR
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <ng-template #noScans>
+        <div class="no-scans-container">
+          <p class="no-scans">No se ha escaneado ningún código aún.</p>
+        </div>
+      </ng-template>
+
+
+    <!-- Acciones -->
+    <div class="qr-actions">
+      <button
+        class="action-button recepcion"
+        (click)="toggleAction('RECEPCION')"
+        [class.active]="selectedAction === 'RECEPCION'"
+        [class.inactive]="selectedAction !== 'RECEPCION'">
+        <i class="fa-solid fa-box"></i> Recepción
+      </button>
+
+      <button
+        class="action-button envio"
+        (click)="toggleAction('ENVIO')"
+        [class.active]="selectedAction === 'ENVIO'"
+        [class.inactive]="selectedAction !== 'ENVIO'">
+        <i class="fa-solid fa-truck"></i> Envío
+      </button>
+    </div>
+
+    <input type="hidden" [(ngModel)]="estado_despacho" />
+
+    <button class="confirm-button" [disabled]="!selectedAction" (click)="sendDespachoToReceptor()">
+      <i class="fa-solid fa-check"></i> Confirmar Acción
+    </button>
+  </div>
+
+
+</div>
+
+
+<br>
+
+<app-footer></app-footer>

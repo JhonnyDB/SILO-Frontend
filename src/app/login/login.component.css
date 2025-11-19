@@ -1,0 +1,449 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* Fondo y Video */
+.background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+}
+
+.background-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+/* Login a la Izquierda */
+.container {
+  background-color: rgb(255, 255, 255);
+  border-radius: 20px;
+  box-shadow: 0 7px 50px 19px rgba(88, 146, 63, 0.35);
+  width: 450px;
+  min-height: auto;
+  position: relative;
+  padding: 30px;
+  left: -10%;
+
+}
+
+/* Información a la Derecha */
+.info-container {
+  width: 40%;
+  text-align: center;
+  color: white;
+}
+
+/* Logo */
+.header-container {
+  position: absolute;
+  border-radius: 10px;
+  top: 50px;
+  right: 50px;
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Espacio entre los logos */
+  padding: 20px;
+  background-color: #2F2F2F; /* Fondo del contenedor */
+}
+
+.logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* Animación de Escritura */
+.typing-title {
+  font-size: 50px;
+  font-weight: bold;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 5px solid white;
+  width: 0;
+  animation: typing 3s steps(30, end) forwards, blink 0.8s infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.logo-censo-box {
+  background-color: #ffffff; /* Azul oscuro */
+}
+
+.logo-sistema-box {
+  background-color: #2F2F2F; /* Rojo oscuro */
+}
+
+.logo_censo {
+  width: 250px;
+  height: auto;
+}
+
+.logo {
+  width: 70px;
+  height: auto;
+}
+
+/* Responsivo para pantallas pequeñas */
+@media (max-width: 768px) {
+  .header-container {
+    top: 10px;
+    right: 10px;
+    padding: 10px 20px;
+  }
+
+  .typing-title {
+    font-size: 24px;
+  }
+
+  .logo {
+    width: 50px;
+  }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Caja de Descripción */
+.description-box {
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 15px;
+  margin-top: 120px;
+  color: white; /* Color del texto */
+  max-width: 400px; /* Ajuste del ancho */
+  margin-left: auto; /* Empuja el contenido a la derecha */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Sombra sutil */
+}
+
+.description-box i {
+  margin-right: 8px;
+  color: #f1c40f; /* Color dorado para resaltar */
+}
+
+/* Para pantallas pequeñas */
+@media (max-width: 768px) {
+  .background-container {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .info-container {
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .container {
+    width: 90%;
+  }
+}
+
+
+/* Para pantallas pequeñas, centrar el login */
+@media (max-width: 768px) {
+  .container {
+      left: 50%;
+      transform: translate(-50%, -50%);
+  }
+}
+
+.title {
+  font-weight: bold;
+  font-size: 40px;
+  text-align: center;
+  background-color: #507D4F;
+  color: white;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+.title i{
+  margin-left: 10px;
+}
+
+
+.description {
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 15px;
+    display: block;
+    text-align: center;
+    font-size: 15px;
+}
+
+.input-container {
+  width: 100%;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Espacio entre el label y el input */
+}
+
+.title-section {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    background-color: #212529;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.input-container input {
+    background-color: #f6f8f5c3;
+    border: none;
+    padding: 10px 15px;
+    font-size: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    width: 100%;
+    outline: none;
+
+}
+
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #666;
+}
+
+.login-button {
+  background-color: #507D4F;
+  color: #fff;
+  font-size: 15px;
+  padding: 10px 45px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-top: 20px;
+  cursor: pointer;
+  display: block;
+  margin-left: auto;
+  margin-right: auto; /* Centrar el botón */
+  transition: all 0.3s ease-in-out;
+}
+
+.login-button i {
+  margin-right: 20px;
+}
+
+/* Efecto hover */
+.login-button:hover {
+  background-color: #4e6c53; /* Un verde más oscuro */
+  transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* Agrega sombra */
+}
+
+/* Efecto cuando se presiona */
+.login-button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 7px 50px 19px rgba(88, 146, 63, 0.35);
+    padding: 30px;
+  }
+
+  .background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .background-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+  }
+
+  .container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centra el contenedor perfectamente */
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 7px 50px 19px rgba(88, 146, 63, 0.35);
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+  }
+
+  .title {
+    font-weight: bold;
+    font-size: 30px;
+    text-align: center;
+    background-color: #567b60;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  .title i {
+    margin-left: 10px;
+  }
+
+  .description {
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 15px;
+    display: block;
+    text-align: center;
+    font-size: 15px;
+  }
+
+  .input-container {
+    width: 100%;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .title-section {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    background-color: #212529;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+  }
+
+  .input-container input {
+    background-color: #f6f8f5c3;
+    border: none;
+    padding: 10px 15px;
+    font-size: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    width: 100%;
+    outline: none;
+  }
+
+  .password-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .password-wrapper input {
+    width: 100%;
+    padding-right: 40px;
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #666;
+  }
+
+  .login-button {
+    background-color: #628767;
+    color: #fff;
+    font-size: 15px;
+    padding: 10px 35px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    cursor: pointer;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .login-button i {
+    margin-right: 15px;
+  }
+
+  /* Efecto hover */
+  .login-button:hover {
+    background-color: #4e6c53;
+    transform: scale(1.05);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Efecto cuando se presiona */
+  .login-button:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (max-width: 768px) {
+  .info-container {
+    display: none !important; /* Oculta completamente la sección */
+  }
+}

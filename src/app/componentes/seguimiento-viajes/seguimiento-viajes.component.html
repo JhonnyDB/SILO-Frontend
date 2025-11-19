@@ -1,0 +1,235 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<div class="container">
+  <h2 class="title">Control de Parque Automotor</h2>
+  <div class="content">
+    <div class="filters">
+      <div class="filter-header">
+        <h3><i class="fa fa-search"></i> BUSCAR ...</h3>
+      </div>
+
+      <!-- Campo de búsqueda de texto -->
+      <div class="filter-item">
+        <input
+          type="text"
+          id="searchText"
+          [(ngModel)]="searchText"
+          (input)="filtrar()"
+          placeholder="Buscar por Nombre, Placa, Chasis... etc."
+        />
+      </div>
+
+      <br><br>
+
+      <!-- Filtros por rango de fechas -->
+      <div class="filter-row">
+        <div class="filter-item">
+          <label for="fechaInicio">FECHA INICIO:</label>
+          <input
+            type="date"
+            id="fechaInicio"
+            [(ngModel)]="fechaInicio"
+            (change)="filtrar()"
+          />
+        </div>
+        <div class="filter-item">
+          <label for="fechaFin">FECHA FIN:</label>
+          <input
+            type="date"
+            id="fechaFin"
+            [(ngModel)]="fechaFin"
+            (change)="filtrar()"
+          />
+        </div>
+        <!-- Botón para limpiar fechas -->
+        <div class="filter-item">
+          <label for="fechaFin">LIMPIAR</label>
+
+          <button
+            class="btn-clear-filters"
+            (click)="limpiarFechas()"
+            title="Limpiar fechas"
+          >
+            <i class="fa fa-eraser"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="table-wrapper">
+      <table class="full-width-table">
+        <thead>
+          <tr>
+            <th>Nro.</th>
+          <!--<th>Nombre</th>-->
+            <th>Placa</th>
+            <!--<th>Chasis</th>-->
+            <th>Marca</th>
+            <!--<th>Color</th>-->
+            <th>Dep. Actual</th>
+            <th>Dep. Destino</th>
+            <th>Ult. Mantenimiento</th>
+            <th>Prox. Mantenimiento</th>
+          </tr>
+        </thead>
+<tbody>
+  <tr *ngFor="let chofer_vehiculo of paginatedChoferesVehiculos; let i = index">
+    <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+    <!--<td>{{ chofer_vehiculo.nombre_completo }}</td>-->
+    <td>{{ chofer_vehiculo.numero_placa }}</td>
+    <!--<td>{{ chofer_vehiculo.numero_chasis }}</td>-->
+    <td>{{ chofer_vehiculo.marca_vehiculo }}</td>
+    <!--<td>{{ chofer_vehiculo.color_vehiculo }}</td>-->
+
+    <!-- Departamento Actual -->
+    <td>
+      <ng-container *ngIf="!editActualState[chofer_vehiculo.numero_placa]; else editActualTpl">
+        <span *ngIf="chofer_vehiculo.departamento_actual; else noActual">
+          {{ chofer_vehiculo.departamento_actual }}
+          <button (click)="editActual(chofer_vehiculo.numero_placa)">Editar</button>
+        </span>
+        <ng-template #noActual>
+          <button (click)="editActual(chofer_vehiculo.numero_placa)">Agregar</button>
+        </ng-template>
+      </ng-container>
+      <ng-template #editActualTpl>
+        <select
+          [value]="chofer_vehiculo.departamento_actual || ''"
+          (change)="actualizarCampo(chofer_vehiculo.numero_placa, 'departamento_actual', $any($event.target).value)"
+          (blur)="cancelarEdicionDestino(chofer_vehiculo.numero_placa)"
+          autofocus
+        >
+          <option value="">-- Seleccione --</option>
+          <option *ngFor="let d of departamentos" [value]="d">{{ d }}</option>
+        </select>
+      </ng-template>
+    </td>
+
+    <!-- Departamento Destino -->
+    <td>
+      <ng-container *ngIf="!editDestinoState[chofer_vehiculo.numero_placa]; else editDestinoTpl">
+        <span *ngIf="chofer_vehiculo.departamento_destino; else noDestino">
+          {{ chofer_vehiculo.departamento_destino }}
+          <button (click)="editDestino(chofer_vehiculo.numero_placa)">Editar</button>
+        </span>
+        <ng-template #noDestino>
+          <button (click)="editDestino(chofer_vehiculo.numero_placa)">Agregar</button>
+        </ng-template>
+      </ng-container>
+      <ng-template #editDestinoTpl>
+        <select
+          [value]="chofer_vehiculo.departamento_destino || ''"
+          (change)="actualizarCampo(chofer_vehiculo.numero_placa, 'departamento_destino', $any($event.target).value)"
+          (blur)="cancelarEdicionDestino(chofer_vehiculo.numero_placa)"
+          autofocus
+        >
+          <option value="">-- Seleccione --</option>
+          <option *ngFor="let d of departamentos" [value]="d">{{ d }}</option>
+        </select>
+      </ng-template>
+    </td>
+
+    <!-- Fecha Último Mantenimiento -->
+    <td>
+      <ng-container *ngIf="!editFechaUltState[chofer_vehiculo.numero_placa]; else editFechaUltTpl">
+        <span *ngIf="chofer_vehiculo.fecha_ultimo_mantenimiento; else noFechaUlt">
+          {{ chofer_vehiculo.fecha_ultimo_mantenimiento | date:'dd/MM/yyyy' }}
+          <button (click)="editFechaUlt(chofer_vehiculo.numero_placa)">Editar</button>
+        </span>
+        <ng-template #noFechaUlt>
+          <button (click)="editFechaUlt(chofer_vehiculo.numero_placa)">Agregar</button>
+        </ng-template>
+      </ng-container>
+      <ng-template #editFechaUltTpl>
+        <input
+          type="date"
+          [value]="chofer_vehiculo.fecha_ultimo_mantenimiento | date:'yyyy-MM-dd'"
+          (change)="actualizarCampo(chofer_vehiculo.numero_placa, 'fecha_ultimo_mantenimiento', $any($event.target).value)"
+          (blur)="cancelarEdicionFechaUlt(chofer_vehiculo.numero_placa)"
+          autofocus
+        />
+      </ng-template>
+    </td>
+
+    <!-- Fecha Próximo Mantenimiento -->
+    <td>
+      <ng-container *ngIf="!editFechaProxState[chofer_vehiculo.numero_placa]; else editFechaProxTpl">
+        <span *ngIf="chofer_vehiculo.fecha_proximo_mantenimiento; else noFechaProx">
+          {{ chofer_vehiculo.fecha_proximo_mantenimiento | date:'dd/MM/yyyy' }}
+          <button (click)="editFechaProx(chofer_vehiculo.numero_placa)">Editar</button>
+        </span>
+        <ng-template #noFechaProx>
+          <button (click)="editFechaProx(chofer_vehiculo.numero_placa)">Agregar</button>
+        </ng-template>
+      </ng-container>
+      <ng-template #editFechaProxTpl>
+        <input
+          type="date"
+          [value]="chofer_vehiculo.fecha_proximo_mantenimiento | date:'yyyy-MM-dd'"
+          (change)="actualizarCampo(chofer_vehiculo.numero_placa, 'fecha_proximo_mantenimiento', $any($event.target).value)"
+          (blur)="cancelarEdicionFechaProx(chofer_vehiculo.numero_placa)"
+          autofocus
+        />
+      </ng-template>
+    </td>
+
+          </tr>
+            <tr *ngIf="paginatedChoferesVehiculos.length === 0">
+              <td colspan="10" class="no-data-message">
+                  <i class="fa fa-question-circle icon-question"></i>
+                  No se encontraron registros de vehiculos y choferes de material.
+              </td>
+            </tr>
+        </tbody>
+      </table>
+      <br>
+
+    <div class="pagination-container">
+      <div class="entries-per-page">
+        <label for="entriesPerPage">MOSTRAR:</label>
+        <div class="select-wrapper">
+          <select id="entriesPerPage" [(ngModel)]="numberToShow" (change)="updatePagination()">
+            <option *ngFor="let option of pageOptions" [value]="option">{{ option }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="pagination-controls">
+        <button
+          class="pagination-button"
+          (click)="goToFirstPage()"
+          [disabled]="currentPage === 1"
+          title="Primera página">
+          <i class="fa fa-angle-double-left"></i>
+        </button>
+        <button
+          class="pagination-button"
+          (click)="goToPreviousPage()"
+          [disabled]="currentPage === 1"
+          title="Página anterior">
+          <i class="fa fa-angle-left"></i>
+        </button>
+        <button
+          class="pagination-button"
+          (click)="goToNextPage()"
+          [disabled]="currentPage === totalPages"
+          title="Página siguiente">   
+          <i class="fa fa-angle-right"></i>
+        </button>
+        <button
+          class="pagination-button"
+          (click)="goToLastPage()"
+          [disabled]="currentPage === totalPages"
+          title="Última página">
+          <i class="fa fa-angle-double-right"></i>
+        </button>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</div>
+<br>
+
+<app-footer></app-footer>

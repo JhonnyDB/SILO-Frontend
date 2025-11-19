@@ -1,0 +1,204 @@
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<div class="container">
+  <h2 class="title"></h2>
+  <div class="content">
+    <div class="filters">
+      <div class="filter-header">
+        <h3><i class="fa fa-search"></i> BUSCAR ...</h3>
+      </div>
+
+      <!-- Campo de búsqueda de texto -->
+      <div class="filter-item">
+        <input
+          type="text"
+          id="searchText"
+          [(ngModel)]="searchText"
+          (input)="Filtrar_Recepcion_Envio()"
+          placeholder="Buscar por Departamento, Cod. Unico ... etc."
+        />
+      </div>
+
+      <br><br>
+
+      <!-- Filtros por rango de fechas -->
+      <div class="filter-row">
+        <div class="filter-item">
+          <label for="fechaInicio">FECHA INICIO:</label>
+          <input
+            type="date"
+            id="fechaInicio"
+            [(ngModel)]="fechaInicio"
+            (change)="Filtrar_Recepcion_Envio()"
+          />
+        </div>
+        <div class="filter-item">
+          <label for="fechaFin">FECHA FIN:</label>
+          <input
+            type="date"
+            id="fechaFin"
+            [(ngModel)]="fechaFin"
+            (change)="Filtrar_Recepcion_Envio()"
+          />
+        </div>
+        <!-- Botón para limpiar fechas -->
+        <div class="filter-item">
+          <label for="fechaFin">LIMPIAR</label>
+          <button
+            class="btn-clear-filters"
+            (click)="limpiarFechas()"
+            title="Limpiar fechas"
+          >
+            <i class="fa fa-eraser"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <!-- Sección de Seleccionar Todos -->
+        <div class="filter">
+          <!-- Sección de Seleccionar Todos -->
+          <div class="filter-left">
+            <div class="filter-item">
+              <button
+                class="btn-todos"
+                [ngClass]="{ 'active': isSelectAllActive }"
+                (click)="toggleSelectAll()"
+                [disabled]="estadoActual !== 'REVISION'">
+                <i class="fa fa-check-square"></i> <span>Todos</span>
+              </button>
+            </div>
+          </div>
+
+
+          <!-- Separador -->
+          <div class="filter-separator"></div>
+
+          <!-- Sección de Recepción y Envío -->
+          <div class="filter-right">
+            <div class="filter-item">
+              <button class="btn-recepcion" [ngClass]="{ 'active': isReceptionActive }" (click)="toggleReception()">
+                <i class="fa fa-download"></i> <span>Ver Recepcionados</span>
+              </button>
+            </div>
+
+            <div class="filter-item">
+              <button class="btn-envio" [ngClass]="{ 'active': isShipmentActive }" (click)="toggleShipment()">
+                <i class="fa fa-truck"></i> <span>Ver Enviados</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Botón Confirmar -->
+          <button class="btn-confi"
+                [class.disabled]="isConfirmButtonDisabled"
+                (click)="confirmAction()">
+              Confirmar
+            </button>
+
+        </div>
+
+        <br>
+
+      <table class="full-width-table">
+        <thead>
+          <tr>
+            <th>Nro.</th>
+            <th>Departamento</th>
+            <th>Municipio</th>
+            <th>UTCA</th>
+            <th>Codigo Unico</th>
+            <th>Accion</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Observaciones</th>
+            <th>Confirmar</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let revision of paginatedEnvio_Recepcion; let i = index">
+            <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+            <td>{{ revision.departamento }}</td>
+            <td>{{ revision.municipio }}</td>
+            <td>{{ revision.utca || 'N/A' }}</td>
+            <td>{{ revision.codigo_unico || 'N/A' }}</td>
+            <td>{{ revision.accion || 'N/A' }}</td>
+            <td [ngClass]="{'cell-error': revision.fecha === null || revision.fecha === 'N/A'}">
+              {{ revision.fecha ? (revision.fecha | date:'yyyy-MM-dd') : 'N/A' }}
+            </td>
+            <td [ngClass]="{'cell-error': revision.hora === null || revision.hora === 'N/A'}">
+              {{ revision.hora ? (revision.hora) : 'N/A' }}
+            </td>
+            <td class="center-buttons" [ngClass]="{'disabled-row': revision.estado_caja !== 'REVISION'}">
+              <button
+                (click)="abrirObservaciones(revision)"
+                class="btn btn-observaciones"
+                [ngClass]="{'btn-observado': revision.estado_observacion === 'OBSERVADO'}"
+                [disabled]="revision.estado_observacion === 'OBSERVADO' || revision.estado_caja !== 'REVISION'">
+                <i class="fa fa-comments"></i>
+                <i class="fa fa-plus"></i>
+              </button>
+            </td>
+            <td  [ngClass]="{'disabled-row': revision.estado_caja !== 'REVISION'}">
+              <button
+                class="btn-confirmar"
+                [ngClass]="{'active': seleccionados.includes(revision)}"
+                (click)="toggleSeleccion(revision)"
+                [disabled]="revision.estado_caja !== 'REVISION'">
+                <i class="fa fa-check"></i>
+              </button>
+            </td>
+            <td>{{ revision.estado_caja }}</td>
+          </tr>
+          <tr *ngIf="paginatedEnvio_Recepcion.length === 0">
+            <td colspan="12" class="no-data-message">
+              <i class="fa fa-question-circle icon-question"></i>
+              No se encontraron registros Pendientes de Recepción o Envío.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <br>
+
+      <div class="pagination-container">
+        <div class="entries-per-page">
+          <label for="entriesPerPage">MOSTRAR:</label>
+          <div class="select-wrapper">
+            <select id="entriesPerPage" [(ngModel)]="numberToShow" (change)="updatePagination()">
+              <option *ngFor="let option of pageOptions" [value]="option">{{ option }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pagination-controls">
+          <button class="pagination-button" (click)="goToFirstPage()" [disabled]="currentPage === 1" title="Primera página">
+            <i class="fa fa-angle-double-left"></i>
+          </button>
+          <button class="pagination-button" (click)="goToPreviousPage()" [disabled]="currentPage === 1" title="Página anterior">
+            <i class="fa fa-angle-left"></i>
+          </button>
+          <button class="pagination-button" (click)="goToNextPage()" [disabled]="currentPage === totalPages" title="Página siguiente">
+            <i class="fa fa-angle-right"></i>
+          </button>
+          <button class="pagination-button" (click)="goToLastPage()" [disabled]="currentPage === totalPages" title="Última página">
+            <i class="fa fa-angle-double-right"></i>
+          </button>
+        </div>
+      </div>
+
+
+    </div>
+
+  </div>
+</div>
+<br>
+
+
+<app-footer></app-footer>

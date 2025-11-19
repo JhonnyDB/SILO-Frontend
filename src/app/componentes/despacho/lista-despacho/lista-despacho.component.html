@@ -1,0 +1,150 @@
+<div class="container">
+  <h2 class="title">Lista de Despachos</h2>
+  <div class="content">
+    <div class="filters">
+      <div class="filter-header">
+        <h3><i class="fa fa-search"></i> BUSCAR ...</h3>
+      </div>
+
+      <!-- Campo de búsqueda de texto -->
+      <div class="filter-item">
+        <input
+          type="text"
+          id="searchText"
+          [(ngModel)]="searchText"
+          (input)="filtrarDespachos()"
+          placeholder="Buscar por Código, Formulario... etc."
+        />
+      </div>
+
+      <br><br>
+
+      <!-- Filtros por rango de fechas -->
+      <div class="filter-row">
+        <div class="filter-item">
+          <label for="fechaInicio">FECHA INICIO:</label>
+          <input
+            type="date"
+            id="fechaInicio"
+            [(ngModel)]="fechaInicio"
+            (change)="filtrarDespachos()"
+          />
+        </div>
+        <div class="filter-item">
+          <label for="fechaFin">FECHA FIN:</label>
+          <input
+            type="date"
+            id="fechaFin"
+            [(ngModel)]="fechaFin"
+            (change)="filtrarDespachos()"
+          />
+        </div>
+        <!-- Botón para limpiar fechas -->
+        <div class="filter-item">
+          <label for="fechaFin">LIMPIAR</label>
+
+          <button
+            class="btn-clear-filters"
+            (click)="limpiarFechas()"
+            title="Limpiar fechas"
+          >
+            <i class="fa fa-eraser"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="table-wrapper">
+      <table class="full-width-table">
+        <thead>
+          <tr>
+            <th>Nro.</th>
+            <th>Número de formulario</th>
+            <th>Departamento</th>
+            <th>Municipio</th>
+            <th>Usuario Responsable</th>
+            <th>Fecha de Envío</th>
+            <th>Cajas</th>
+            <th>Descargar PDF</th>
+            <th>Descargar QR Cajas</th>
+            <th>Descargar QR Bolsas Censales</th>
+
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let despacho of paginatedDespachos; let i = index">
+            <td>{{ (currentPage - 1) * numberToShow + i + 1 }}</td>
+            <td>{{ despacho.Codigo_Formulario }}</td>
+            <td>{{ getDepartamentoNombre(+despacho.id_departamento) }}</td>
+            <td>{{ getMunicipioNombre(+despacho.id_municipio) }}</td>
+            <td>{{ getUsuarioNombre(+despacho.id_usuario) }}</td>
+            <td>{{ despacho.fecha_envio | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ despacho.nro_cajas }}</td>
+            <td class="center-buttons">
+              <button class="btn btn-download" (click)="descargarPDF(despacho)">
+                <i class="fa fa-file-pdf"></i> PDF
+              </button>
+
+            </td>
+            <td class="center-buttons">
+              <button class="btn btn-qr" (click)="descargarQR(despacho)">
+                <i class="fa-solid fa-download"></i> QR Cajas
+              </button>
+            </td>
+            
+            <td class="center-buttons">
+              <button class="btn btn-bolsas" (click)="descargarQRbolsas(despacho)">
+                <i class="fa-solid fa-cloud-arrow-down"></i> QR Bolsas
+              </button>
+            </td>
+          </tr>
+          
+
+          <!-- Mostrar mensaje si no hay despachos -->
+          <tr *ngIf="paginatedDespachos.length === 0">
+            <td colspan="10" class="no-data-message">
+              <i class="fa fa-question-circle icon-question"></i>
+              No se encontraron registros de despachos.
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+      <div class="pagination-wrapper" *ngIf="paginatedDespachos.length > 0">
+        <!-- MOSTRAR: -->
+        <div class="entries-per-page">
+          <label for="entriesPerPage">MOSTRAR:</label>
+          <div class="select-wrapper">
+            <select id="entriesPerPage" [(ngModel)]="numberToShow" (change)="updatePagination()">
+              <option *ngFor="let option of pageOptions" [value]="option">{{ option }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Controles de paginación -->
+        <div class="pagination-container">
+          <div class="pagination-controls">
+            <button class="pagination-button" (click)="goToFirstPage()" [disabled]="currentPage === 1" title="Primera página">
+              <i class="fa fa-angle-double-left"></i>
+            </button>
+            <button class="pagination-button" (click)="goToPreviousPage()" [disabled]="currentPage === 1" title="Página anterior">
+              <i class="fa fa-angle-left"></i>
+            </button>
+            <button class="pagination-button" (click)="goToNextPage()" [disabled]="currentPage === totalPages" title="Página siguiente">
+              <i class="fa fa-angle-right"></i>
+            </button>
+            <button class="pagination-button" (click)="goToLastPage()" [disabled]="currentPage === totalPages" title="Última página">
+              <i class="fa fa-angle-double-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<br>

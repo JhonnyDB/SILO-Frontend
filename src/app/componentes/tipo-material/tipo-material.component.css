@@ -1,0 +1,95 @@
+.main-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem; /* Espacio entre el formulario y las tarjetas */
+  padding: 0 2cm; /* Añade 2 cm de espacio a ambos lados */
+}
+
+.form-control {
+  width: 200%;
+
+}
+
+form .form-group label {
+  text-align: left;
+  display: block; /* Asegura que los label ocupen toda la línea */
+}
+
+
+.form-container {
+  max-width: 550px; /* Tamaño máximo del formulario */
+
+}
+
+.cards-container {
+  flex: 1 1 10%; /* Ocupa el espacio restante */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas por fila */
+  gap: 2rem; /* Espacio entre las tarjetas */
+  justify-content: center;
+
+}
+
+.card {
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.2s;
+
+}
+
+.card:hover {
+  transform: translateY(-5px); /* Efecto visual al pasar el mouse */
+}
+
+.card-inner {
+  position: relative;
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #507D4F;
+  margin: 0.5rem 0;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #000000;
+}
+
+.form-row .h5 {
+  margin-top: 7px;
+  margin-bottom: 7px;
+  font-weight: 700;
+  line-height: 1.9;
+  color: var(--bs-heading-color);
+}
+
+button {
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+@media (max-width: 100px) {
+  .cards-container {
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas en pantallas más pequeñas */
+  }
+}
+
+@media (max-width: 992px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas en pantallas medianas */
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-container {
+    grid-template-columns: repeat(1, 1fr); /* 1 columna en pantallas pequeñas */
+
+  }
+}

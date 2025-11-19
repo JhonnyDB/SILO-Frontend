@@ -1,0 +1,267 @@
+
+  a {
+    transition: .3s;
+  }
+
+  a:hover,
+  a:active,
+  a:focus {
+    outline: none;
+    text-decoration: none;
+  }
+
+  .footer {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #212529;
+    background-size: cover;
+  }
+
+  .footer .title-footer{
+    color: #70b372;
+    font-size: 2cm;
+    line-height: 1.2;
+
+  }
+  .footer .footer-about,
+  .footer .footer-contact,
+  .footer .footer-links,
+  .footer .footer-project {
+    position: relative;
+    margin-bottom: 45px;
+    color: #6c9e6f;
+
+  }
+
+  .footer .footer-about h3,
+  .footer .footer-contact h3,
+  .footer .footer-links h3,
+  .footer .footer-project h3 {
+    position: relative;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: rgb(255, 255, 255);
+  }
+
+  .footer .footer-about h3::after,
+  .footer .footer-contact h3::after,
+  .footer .footer-links h3::after,
+  .footer .footer-project h3::after {
+    position: absolute;
+    content: "";
+    width: 50px;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background: #eeeeee;
+  }
+
+  .footer .footer-social {
+    position: relative;
+    margin-top: 20px;
+
+  }
+
+  .footer .footer-social a {
+    display: inline-block;
+    width: 45px;
+    height: 45px;
+    padding: 11px 0;
+    text-align: center;
+    color: #ffffff;
+    font-size: 15px;
+    border: 3px solid #87191900;
+    border-radius: 35px;
+  }
+
+  .footer .footer-social a:hover {
+    color: #000000;
+    background: #86ad93;
+  }
+
+  .footer .footer-contact p {
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #ffffff;
+  }
+
+  .footer .footer-contact i {
+    margin-right: 10px;
+    font-size: 15px;
+    color: #ffffff;
+  }
+
+  .footer .footer-contact a:last-child i {
+    margin: 0;
+  }
+
+  .footer .footer-contact a:hover i {
+    color: #9db6a6;
+  }
+
+  .footer .footer-links a {
+    display: block;
+    margin-bottom: 6px;
+    padding-left: 15px;
+    font-size: 15px;
+
+    color: #ffffff;
+  }
+
+  .footer .footer-links a:last-child {
+    margin: 0;
+  }
+
+  .footer .footer-links a:hover {
+    color: #a3c7a7;
+  }
+
+  .footer .footer-links a::before {
+    position: absolute;
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    left: 0;
+  }
+
+  .footer .footer-project {
+    float: left;
+    font-size: 0;
+}
+
+.footer .footer-project a {
+    padding: 0 8px 8px 0;
+    display: block;
+    width: 33.33%;
+    float: left;
+    overflow: hidden; /* Asegura que la imagen no se salga del contenedor */
+    height: 100px; /* Establece una altura fija para todas las imágenes */
+}
+
+.footer .footer-project a img {
+    width: 100%;
+    height: 100%; /* Ajusta la imagen para que llene el contenedor */
+    object-fit: cover; /* Recorta la imagen si no coincide con la proporción */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Hace que el borde y el agrandamiento tengan una transición suave */
+}
+
+.footer .footer-project a:hover img {
+    transform: scale(1.05); /* Agranda la imagen un 5% */
+    box-shadow: 0 0 30px rgb(0, 255, 55); /* Borde suave alrededor */
+    /* Puedes ajustar el color y tamaño del borde aquí */
+}
+
+
+  .footer .footer-newsletter {
+    margin-bottom: 35px;
+    max-width: 700px;
+    text-align: center;
+    color: #1B8B41;
+  }
+
+  .footer .footer-newsletter input {
+    height: 35px;
+    border: none;
+    border-radius: 5px;
+    background: white;
+    margin-bottom: 15px;
+  }
+
+  .footer .footer-newsletter .btn {
+    display: block;
+    width: 100%;
+    height: 35px;
+    font-size: 15px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: #70b37f;
+    border-radius: 5px;
+    border: none;
+    transition: .3s;
+  }
+
+  .footer .footer-newsletter .btn:hover {
+    color: #ffffff;
+    background: #5F8665;
+  }
+
+  .footer .footer-newsletter .btn:focus {
+    box-shadow: none;
+  }
+
+
+  .footer .copyright {
+    padding: 25px 0;
+    background: #567B60;
+    color: #050404;
+  }
+
+  .footer .copyright .copy-text p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    color: #ffffff;
+    font-weight: bold;
+  }
+
+  .footer .copyright .copy-text p a {
+    color: #567B60;
+    text-decoration: none;
+  }
+
+  .footer .copyright .copy-text p a:hover {
+    color: #acd9b3;
+  }
+
+  .footer .copyright .copy-menu {
+    position: relative;
+    font-size: 0;
+    text-align: right;
+  }
+
+  .footer .copyright .copy-menu a {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    margin-right: 8px;
+    padding-right: 8px;
+    border-right: 1px solid rgb(255, 255, 255);
+  }
+
+  .footer .copyright .copy-menu a:hover {
+    color: #ffffff;
+  }
+
+  .footer .copyright .copy-menu a:last-child {
+    margin-right: 0;
+    padding-right: 0;
+    border-right: none;
+  }
+
+  @media (max-width: 767.98px) {
+    .footer .copyright .copy-text,
+    .footer .copyright .copy-menu {
+        text-align: center;
+        color: #000;
+    }
+
+    .footer .copyright .copy-text p {
+        margin-bottom: 5px;
+    }
+
+  }
+  .product-image {
+    width: 100%;
+    height: auto; /* Mantiene la proporción de la imagen */
+    border-radius: 5px; /* Bordes redondeados */
+    transition: transform 0.2s; /* Transición suave */
+  }
+
+  .product-image:hover {
+    transform: scale(1.05); /* Escala la imagen al pasar el mouse */
+  }

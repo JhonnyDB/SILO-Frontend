@@ -1,0 +1,176 @@
+<div class="top-bar" style="z-index: 1;">
+  <div class="logo-container" style="z-index: 1;">
+    <a [routerLink]="'/dashboard'" style="cursor: pointer;">
+      <img src="assets/logo_censo_ine.jfif" alt="Logo" class="logo" style="z-index: 1;">
+    </a>
+  </div>
+
+  <h1 class="title" style="font-weight: bold;">
+    SISTEMA WEB LOGÍSTICA
+  </h1>
+
+  <div class="notification-container">
+    <button class="notification-button position-relative" (click)="mostrarCodigosPendientes()">
+      <i class="fas fa-user-check notification-icon" style="font-size: 24px;"></i>
+      <span class="notification-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        {{ totalCodigosPendientes }}
+      </span>
+    </button>
+  </div>
+
+
+  <div class="notification-container position-relative">
+    <button class="notification-button" (click)="mostrarPendientes()">
+      <i class="fas fa-envelope notification-icon" style="font-size: 24px;"></i>
+      <span class="notification-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        {{ totalMaterialesPendientes }}
+      </span>
+    </button>
+  </div>
+
+  <div class="notification-container">
+    <button class="notification-button position-relative" (click)="mostrarAlertas()">
+      <i class="fas fa-bell notification-icon" style="font-size: 24px;"></i>
+      <span class="notification-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        {{ materialesConAlertas.length }}
+      </span>
+    </button>
+  </div>
+
+  <div class="perfil-container" style="position: relative; margin-left: 15px; ">
+      <button pButton type="button" class="perfil-boton" (click)="toggleMenu()"
+      style="font-family: 'Arial', sans-serif; font-weight: bold; background-color: #507D4F; color: white; border: none; padding: 10px 20px; border-radius: 5px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); transition: background-color 0.3s, transform 0.2s;">
+      <i class="fa-solid fa-user-tie" style="margin-right: 10px; font-size: 20px;"></i>
+      {{ getUserName() || 'Perfil' }}
+    </button>
+    <div class="menu-perfil" *ngIf="menuAbierto" style="position: absolute; top: 40px; right: 0; background-color: white; border: 1px solid #ccc; border-radius: 8px; width: auto; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); z-index: 2000; display: flex; flex-direction: column; align-items: flex-end;">
+      <button (click)="mostrarFormularioActualizar()" style="padding: 10px; border: none; background: none; text-align: right; width: 100%; cursor: pointer; font-family: 'Arial', sans-serif; font-weight: bold; color: #333; transition: background-color 0.3s; display: flex; align-items: center; justify-content: flex-end;">
+        Actualizar Contraseña
+        <i class="fa-solid fa-unlock-keyhole" style="margin-left: 10px; font-size: 18px;"></i>
+      </button>
+      <button (click)="cerrarSesion()" style="padding: 10px; border: none; background: none; text-align: right; width: 100%; cursor: pointer; font-family: 'Arial', sans-serif; font-weight: bold; color: #d61b1b; transition: background-color 0.3s; display: flex; align-items: center; justify-content: flex-end;">
+        Cerrar Sesión
+        <i class="fa-solid fa-right-from-bracket" style="margin-left: 10px; font-size: 18px;"></i>
+      </button>
+    </div>
+
+    <style>
+      .menu-perfil button:hover {
+        background-color: #b0cfb5 !important;
+      }
+    </style>
+  </div>
+
+
+  <div class="overlay" *ngIf="formularioVisible" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.7); display: flex; justify-content: center; align-items: center; z-index: 50; font-family: 'Arial', sans-serif; font-weight: bold;">
+    <div class="form-container" style="background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); width: 400px; animation: fadeIn 0.5s ease-in-out;">
+      <h3 style="color: black; font-size: 24px; margin-bottom: 20px;">Actualizar Contraseña</h3>
+      <form (ngSubmit)="updatePassword()">
+        <div class="form-group" style="margin-bottom: 15px;">
+          <label for="currentPassword" style="font-weight: bold; color: black;">Contraseña Actual:</label>
+          <input
+            id="currentPassword"
+            type="password"
+            [(ngModel)]="currentPassword"
+            name="currentPassword"
+            required
+            style="font-weight: bold; width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; font-family: 'Arial', sans-serif; font-size: 18px;"
+          />
+        </div>
+        <div class="form-group" style="margin-bottom: 15px; position: relative;">
+          <label for="confirmPassword" style="font-weight: bold; color: black; display: block; margin-bottom: 5px;">
+            Nueva Contraseña:
+          </label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input
+              id="confirmPassword"
+              [type]="showNewPassword ? 'text' : 'password'"
+              [(ngModel)]="newPassword"
+              name="confirmPassword"
+              required
+              style="font-weight: bold; width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: 'Arial', sans-serif;"
+            />
+            <i class="fa-regular fa-eye"
+              (click)="toggleNewPasswordVisibility()"
+              style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #90c39d; cursor: pointer;">
+            </i>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 15px; position: relative;">
+          <label for="confirmPassword" style="font-weight: bold; color: black; display: block; margin-bottom: 5px;">
+            Confirmar Nueva Contraseña:
+          </label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input
+              id="confirmPassword"
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              [(ngModel)]="confirmPassword"
+              name="confirmPassword"
+              required
+              style="font-weight: bold; width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: 'Arial', sans-serif;"
+            />
+            <i class="fa-regular fa-eye"
+              (click)="toggleConfirmPasswordVisibility()"
+              style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #90c39d; cursor: pointer;">
+            </i>
+          </div>
+        </div>
+        <div class="button-group" style="display: flex; justify-content: space-between; margin-top: 25px;">
+          <button pButton type="button" label="Cancelar" class="p-button-secondary" (click)="cerrarFormulario()" style="font-weight: bold; background-color: #d61b1b; color: #e4e4e4; border: none; padding: 10px 20px; border-radius: 4px; font-size: 18px; box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);">
+            CANCELAR
+          </button>
+          <button pButton type="submit" label="Actualizar" class="p-button-success" style="font-weight: bold; background-color: #507D4Fea; color: white; border: none; padding: 10px 20px; border-radius: 4px; font-size: 18px; box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);">
+            ACTUALIZAR
+          </button>
+        </div>
+      </form>
+    </div>
+</div>
+
+<style>
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(-50px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeOut {
+    0% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+  }
+
+  .overlay {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .overlay.closing {
+    animation: fadeOut 0.5s ease-in-out;
+  }
+</style>
+
+
+
+
+<div *ngIf="cargandoPDF" class="loading-overlay">
+  <div class="spinner"></div>
+  <p>Generando el PDF, por favor espera...</p>
+</div>
+
+<app-pdf
+  *ngIf="mostrarPDF"
+  [materialesConAlertas]="materialesConAlertas"
+  [currentDate]="currentDate">
+</app-pdf>
+
+

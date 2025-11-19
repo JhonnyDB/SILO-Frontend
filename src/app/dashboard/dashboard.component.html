@@ -1,0 +1,56 @@
+<div style="display:flex; min-height:100vh;">
+
+  <div style="width:320px; background:#507d4f; padding:20px 15px; display:flex; flex-direction:column;">
+    <div style="height:250px; margin-bottom:20px; display:flex; align-items:center; justify-content:center; background:#2F2F2F; border-radius:8px;">
+      <img src="assets/SILO.jfif" alt="Logo SILO" style="height:80%; object-fit:contain;">
+    </div>
+    <div style="color:white; font-weight:bold; font-size:15px; margin-bottom:15px; letter-spacing:0.5px; background:#FFF9C4; padding:5px 10px; border-radius:4px; color:#333; text-align: center;">
+      MENÚ DE NAVEGACIÓN
+    </div>
+
+    <div class="apk-download"
+        style="display: flex; justify-content: center; align-items: center; margin-bottom: 15px;">
+      <button
+        (click)="confirmarDescargaApk()"
+        style="display: flex; align-items: center; gap: 8px; background-color: #b34949; color: #fff; border: none; border-radius: 10px; padding: 8px 16px; font-size: 15px; font-weight: bold; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); transition: background-color 0.3s ease, transform 0.2s ease;">
+        <i class="fas fa-download"></i>
+        <span>Apk Silo</span>
+      </button>
+    </div>
+
+    <div *ngFor="let menu of menus" style="margin-bottom:10px;">
+      <div (click)="menu.expanded = !menu.expanded"
+          style="color:white; cursor:pointer; padding:12px 10px; border-radius:6px; background:#3E6B4A; display:flex; align-items:center; justify-content:space-between; font-weight:bold; font-size:15px; transition: background 0.2s;">
+        <span style="display:flex; align-items:center;">
+          <i [ngClass]="menu.icono" style="margin-right:8px; font-size:18px;"></i>
+          {{ menu.descripcion_del_menu }}
+        </span>
+        <span *ngIf="menu.submenus && menu.submenus.length > 0"
+              [style.transform]="menu.expanded ? 'rotate(180deg)' : 'rotate(0deg)'"
+              style="transition: transform 0.2s; display:inline-block; font-size:15px;">&#9660;</span>
+      </div>
+      <div *ngIf="menu.submenus && menu.expanded" style="margin-left:20px; margin-top:5px; display:flex; flex-direction:column;">
+        <a *ngFor="let submenu of menu.submenus"
+          [routerLink]="submenu.ruta"
+          style="display:block; color:rgb(85, 110, 84); padding:8px 12px; text-decoration:none; border-radius:5px; background:#ddf4e2; margin-bottom:3px; margin-top: 3px; font-size:15px; transition: background 0.2s;">
+          <i [ngClass]="submenu.icono" style="margin-right:6px; font-size:15px;"></i>
+          {{ submenu.descripcion_del_menu }}
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="flex:1;">
+    <app-barra></app-barra>
+    <app-landing-page></app-landing-page>
+    <div class="full-width-title">
+      <h2>GESTIÓN DEL SISTEMA</h2>
+    </div>
+    <br><br>
+    <app-geo-departamentos></app-geo-departamentos>
+  </div>
+
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,357 @@
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+
+<app-barra></app-barra>
+<app-navegacion></app-navegacion>
+
+<br><br>
+
+<div class="main-container" style="display: flex; gap: 30px; flex-wrap: wrap;">
+    <!-- Formulario -->
+  <div class="form-container">
+    <form [formGroup]="materialForm" (ngSubmit)="saveMaterial()" class="material-form">
+      <div class="card">
+        <div style="
+          background: linear-gradient(#507D4F);
+          padding: 20px;
+          text-align: center;
+          border-radius: 10px;
+          box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+          margin-bottom: 20px;">
+          <h2 style="
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+            margin: 0;">
+            Gestión de Materiales
+          </h2>
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de Material <span class="text-danger">*</span></label>
+          <select formControlName="id_tipo_de_material" class="form-control">
+            <option value="" disabled selected>Seleccione un tipo de material</option>
+            <option *ngFor="let tipo of tiposDeMaterial" [value]="tipo.id_tipo_de_material">
+              {{ tipo.tipo_de_material }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Código de Material <span class="text-danger">*</span></label>
+          <input formControlName="codigo_de_material" class="form-control" placeholder="Ingrese el código de material" />
+        </div>
+
+        <div class="form-group">
+          <label>Nombre de Material <span class="text-danger">*</span></label>
+          <input formControlName="nombre_de_material" class="form-control" placeholder="Ingrese el nombre de material" />
+        </div>
+
+        <div class="form-group">
+          <label>Detalle de Material <span class="text-danger">*</span></label>
+          <textarea formControlName="detalle_de_material" class="form-control" rows="3" placeholder="Ingrese el detalle del material"></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-guardar">Guardar</button>
+          <button type="button" class="btn btn-cancelar" (click)="resetForm()">Cancelar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <br>
+
+  <div class="cards-container" >
+
+
+  <div [ngStyle]="tableStyles">
+
+    <div
+  style="
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 10px;
+    flex-wrap: wrap;
+  "
+>
+  <!-- TÍTULO -->
+  <label
+    for="limit"
+    style="
+      font-size: 30px;
+      font-weight:900;
+      color: #3f3f3fd6;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0;
+    "
+  >
+    Existencia de Materiales
+  </label>
+
+  <!-- BUSCADOR CON ICONO -->
+  <div style="display: flex; align-items: center;">
+    <!-- ICONO -->
+    <div
+      style="
+        background-color: #507D4F;
+        padding: 12px;
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <i class="fas fa-search" style="color: white; font-size: 18px;"></i>
+    </div>
+
+    <!-- INPUT -->
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      (ngModelChange)="updateFilter()"
+      placeholder="Buscar material..."
+      style="
+        padding: 10px 16px;
+        width: 300px;
+        font-size: 15px;
+        font-weight: bold;
+        border: 2px solid #aec4b1;
+        border-left: none;
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+        outline: none;
+        background-color: #ffffff;
+        transition: all 0.3s ease;
+      "
+    />
+  </div>
+</div>
+
+    <div [ngStyle]="tableContainerStyles">
+        <div style="
+          margin: 24px 0;
+          padding: 12px 18px;
+          border-radius: 10px;
+          background-color: #f9f9f9;
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+          display: flex;
+          gap: 20px;
+          align-items: center;
+          font-weight: bold;
+          font-size: 15px;
+      ">
+        <label for="departamentoFilter">
+          DEPARTAMENTO:
+        </label>
+        <select
+          id="departamentoFilter"
+          class="form-select"
+          [(ngModel)]="departamentoSeleccionado"
+          (change)="filtrarPorDepartamento()"
+          [disabled]="!esLogisticoNacional"
+          style="padding: 10px 14px; font-size: 15px; font-weight: bold; border-radius: 8px; border: 1px solid #ccc; width: 280px; background-color: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);"
+        >
+          <option value="" style="font-weight: bold;">ALMACEN NACIONAL</option>
+          <option
+            *ngFor="let dep of departamentos"
+            [value]="dep.id_departamento"
+            style="font-weight: bold;"
+          >
+            {{ dep.nombre_departamento.toUpperCase() }}
+          </option>
+        </select>
+    </div>
+
+
+    <ngx-datatable
+      [rows]="filteredMateriales"
+      [columns]="columns"
+      [columnMode]="'force'"
+      [headerHeight]="60"
+      [footerHeight]="60"
+      [rowHeight]="50"
+      [reorderable]="true"
+      [limit]="limit"
+      [offset]="offset"
+      [scrollbarH]="true"
+      (page)="onPage($event)"
+      [rowClass]="getRowClass"
+    >
+      <ngx-datatable-column
+          *ngFor="let column of columns"
+          [name]="column.name"
+          [prop]="column.prop"
+          [sortable]="column.sortable"
+          [width]="column.width"
+        >
+        <ng-template ngx-datatable-header-template let-column="column">
+          <div
+            style="background-color: #507D4F; color: #ffffff; padding: 10px; font-weight: bold; text-align: center; text-transform: uppercase; letter-spacing: 1px; font-size: 15px;"
+          >
+            {{ column.name }}
+          </div>
+        </ng-template>
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div
+            [ngStyle]="{
+              'color': 'rgb(0, 0, 0)',
+              'font-weight': 'bold',
+              'background-color':
+                (row['stock'] < 100) ? '#f8d7da' :
+                (row['stock'] === 100) ? '#f1e3a4' : '#ebe2e24b',
+              'padding': '10px'
+            }"
+          >
+            {{ row[column.prop] }}
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+        <ngx-datatable-column name="ACCIONES" [width]="250">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <div style="display: flex; gap: 12px; justify-content: center; align-items: center;">
+              <button
+                (click)="editMaterial(row)"
+                style="
+                  background-color: #f2db7e;
+                  color: #ffffff;
+                  border: none;
+                  padding: 10px 16px;
+                  border-radius: 6px;
+                  font-weight: bold;
+                  font-size: 15px;
+                  display: flex;
+                  align-items: center;
+                  gap: 6px;
+                  transition: all 0.3s ease;
+                "
+                title="Editar material"
+              >
+                <i class="fas fa-pen" style="font-size: 15px;"></i> Editar
+              </button>
+
+              <button
+                (click)="deleteMaterial(row.id_material)"
+                style="
+                  background-color: #b73131;
+                  color: #fff;
+                  border: none;
+                  padding: 10px 16px;
+                  border-radius: 6px;
+                  font-weight: bold;
+                  font-size: 15px;
+                  display: flex;
+                  align-items: center;
+                  gap: 6px;
+                  transition: all 0.3s ease;
+                "
+                title="Eliminar material"
+              >
+                <i class="fas fa-trash" style="font-size: 15px;"></i>
+              </button>
+            </div>
+          </ng-template>
+          <ng-template ngx-datatable-header-template let-column="column">
+            <div style="background-color: #c9e4ce98; color: rgb(56, 56, 56); padding: 10px; font-weight: bold;">
+              {{ column.name }}
+            </div>
+          </ng-template>
+        </ngx-datatable-column>
+      </ngx-datatable>
+    </div>
+
+    <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 20px;">
+        <label
+          for="limit"
+          style="font-size: 18px; font-weight: 600; color: #333; text-transform: uppercase; letter-spacing: 1px;">
+          Mostrar
+        </label>
+
+        <select
+          id="limit"
+          class="form-select"
+          [(ngModel)]="limit"
+          (change)="onLimitChange()"
+          style="padding: 10px 15px; font-size: 16px; width: 160px; border-radius: 6px; border: 1px solid #ddd; background-color: #c9e4ce98; color: #333; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);"
+        >
+          <option *ngFor="let option of [5, 10, 25, 50, 100]" [value]="option">{{ option }}</option>
+        </select>
+      </div>
+
+      <div style="text-align: center; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+
+        <!-- PRIMERA -->
+        <button
+          class="btn"
+          (click)="goToPage(1)"
+          [disabled]="offset === 0"
+          [ngStyle]="{
+            backgroundColor: offset === 0 ? '#e0e0e0' : '#4F7357',
+            color: offset === 0 ? '#aaa' : 'white'
+          }"
+          style="border-radius: 8px; padding: 8px 10px; font-size: 16px; width: 45px; height: 45px;"
+          title="Primera página"
+        >
+          <i class="fas fa-angle-double-left"></i>
+        </button>
+
+        <!-- ANTERIOR -->
+        <button
+          class="btn"
+          (click)="previousPage()"
+          [disabled]="offset === 0"
+          [ngStyle]="{
+            backgroundColor: offset === 0 ? '#e0e0e0' : '#4F7357',
+            color: offset === 0 ? '#aaa' : 'white'
+          }"
+          style="border-radius: 8px; padding: 8px 10px; font-size: 16px; width: 45px; height: 45px;"
+          title="Página anterior"
+        >
+          <i class="fas fa-angle-left"></i>
+        </button>
+
+        <!-- SIGUIENTE -->
+        <button
+          class="btn"
+          (click)="nextPage()"
+          [disabled]="offset + limit >= filteredMateriales.length"
+          [ngStyle]="{
+            backgroundColor: offset + limit >= filteredMateriales.length ? '#e0e0e0' : '#4F7357',
+            color: offset + limit >= filteredMateriales.length ? '#aaa' : 'white'
+          }"
+          style="border-radius: 8px; padding: 8px 10px; font-size: 16px; width: 45px; height: 45px;"
+          title="Página siguiente"
+        >
+          <i class="fas fa-angle-right"></i>
+        </button>
+
+        <!-- ÚLTIMA -->
+        <button
+          class="btn"
+          (click)="goToPage(totalPages)"
+          [disabled]="offset + limit >= filteredMateriales.length"
+          [ngStyle]="{
+            backgroundColor: offset + limit >= filteredMateriales.length ? '#e0e0e0' : '#4F7357',
+            color: offset + limit >= filteredMateriales.length ? '#aaa' : 'white'
+          }"
+          style="border-radius: 8px; padding: 8px 10px; font-size: 16px; width: 45px; height: 45px;"
+          title="Última página"
+        >
+          <i class="fas fa-angle-double-right"></i>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  </div>
+
+</div>
+<br><br>
+
+<app-footer></app-footer>

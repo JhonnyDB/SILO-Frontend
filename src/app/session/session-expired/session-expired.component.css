@@ -1,0 +1,50 @@
+.session-timer {
+  position: fixed;
+  bottom: 10px; /* Coloca el temporizador en la parte inferior */
+  right: 10px; /* Mantiene el temporizador en el lado derecho */
+  background: rgba(0, 0, 0, 0.803);
+  color: white;
+  padding: 10px 10px;
+  border-radius: 5px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Distribuye el espacio entre el texto y el icono */
+  z-index: 1000;
+  transition: all 0.3s ease-in-out;
+  width: auto; /* Ajusta el tamaño automáticamente */
+  pointer-events: auto; /* Permite que los elementos sean interactivos */
+}
+
+.session-timer p {
+  margin: 0; /* Elimina márgenes para centrar mejor el texto */
+  flex-grow: 1; /* Hace que el texto ocupe el espacio disponible */
+  text-align: center; /* Centra el texto */
+  pointer-events: auto; /* Permite que el texto sea interactivo */
+}
+
+/* Estilo para el icono de reloj */
+.session-timer .fas.fa-clock {
+  font-size: 20px;
+  color: white;
+  pointer-events: auto; /* Permite que el icono sea interactivo */
+}
+
+/* Estilo cuando el tiempo esté por terminar (últimos 5 segundos) */
+.session-timer .warning {
+  color: red; /* Cambia el color a rojo cuando el tiempo esté por terminar */
+  animation: blink 1s infinite; /* Agrega animación de parpadeo */
+}
+
+/* Animación de parpadeo para el icono */
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
